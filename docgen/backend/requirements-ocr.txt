@@ -1,0 +1,5 @@
+# Optional: reading scanned PDF files and images (OCR), on this computer only. About 500 MB on disk.
+#   pip install -r requirements-ocr.txt && python -m app.ocr_setup
+rapidocr==3.10.1          # the PaddleOCR models; English is part of the package
+onnxruntime==1.23.2       # runs them on the processor
+pypdfium2==5.15.2         # draws the pages of a PDF

@@ -1,0 +1,106 @@
+# LLM routing configuration.
+#
+# * providers: how to reach a backend. ${VAR} and ${VAR:-default} are read from the environment.
+# * models:    named aliases. Code and prompts never hard-code a model name; they use a route or an alias.
+# * routes:    ordered fallback chains per task type. The first allowed + healthy model wins.
+# * policy:    global rules. A workspace can only narrow these, never widen them.
+#
+# "On demand" online routing: a stage run can pass model_override=<alias> (e.g. online-reasoning).
+# The router honours it only if the workspace allows online models and the data classification permits it.
+
+providers:
+  ollama:
+    type: ollama
+    base_url: ${OLLAMA_BASE_URL:-http://localhost:11434}
+    timeout_s: 3600                  # long sources on a CPU, read for two features at once, can take many minutes before the first word
+    keep_alive: 30m                  # keep the model and its cached prompt in memory between calls
+  openai:
+    type: openai_compatible          # also works for Azure OpenAI, vLLM, LM Studio, Together, Groq ...
+    base_url: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+    api_key_env: OPENAI_API_KEY
+    timeout_s: 180
+  anthropic:
+    type: anthropic
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY
+    timeout_s: 180
+
+  rovo:                              # Atlassian Rovo. See README, "Writing with Rovo"
+    type: rovo_cli
+    command: ${ROVO_COMMAND:-acli rovodev}
+    timeout_s: 1800
+
+models:
+  rovo:
+    provider: rovo
+    model: ${ROVO_MODEL:-auto}       # Rovo chooses the model
+    locality: online
+    context_window: 200000
+    structured_output: prompt
+    whole_document: true             # each request counts against your Rovo credits, so a document is one request
+    source_chars: 120000
+  local-general:
+    provider: ollama
+    model: qwen2.5:14b-instruct      # change to any model you have pulled: `ollama pull qwen2.5:14b-instruct`
+    locality: local
+    context_window: 32768
+    structured_output: schema        # Ollama >= 0.5 accepts a JSON schema in `format`
+  local-code:
+    provider: ollama
+    model: qwen2.5-coder:14b
+    locality: local
+    context_window: 32768
+    structured_output: schema
+  local-small:
+    provider: ollama
+    model: llama3.1:8b
+    locality: local
+    context_window: 16384
+    structured_output: schema
+  # Faster, smaller models. Choose one under "Model" when running step 9 or 13, or move it to the front
+  # of a route below to make it the default. Every statement still needs a valid source to be kept.
+  local-fast:
+    provider: ollama
+    model: qwen3:4b
+    locality: local
+    context_window: 32768
+    structured_output: schema
+    think: false                     # answer directly, without a long hidden reasoning text first
+  local-balanced:
+    provider: ollama
+    model: qwen3:8b
+    locality: local
+    context_window: 32768
+    structured_output: schema
+    think: false
+  online-general:
+    provider: openai
+    model: ${OPENAI_MODEL:-}
+    locality: online
+    context_window: 128000
+    structured_output: schema
+  online-reasoning:
+    provider: anthropic
+    model: ${ANTHROPIC_MODEL:-}
+    locality: online
+    context_window: 200000
+    structured_output: prompt        # JSON enforced via prompt + guard validation
+
+routes:
+  default:                [local-general, local-small, online-general]
+  extraction:             [local-general, local-small]
+  requirements:           [rovo, local-general, online-reasoning]
+  code_analysis:          [local-code, local-general, online-reasoning]
+  api_docs:               [local-code, local-general, online-general]
+  # Rovo comes first in every task that has a choice in the project settings. The next model takes over while it is not set
+  # up or does not answer, and when a project does not allow online models.
+  long_document:          [rovo, local-general, online-reasoning]
+  gap_analysis:           [rovo, local-code, local-general, online-reasoning]
+  diagrams:               [rovo, local-general, online-reasoning]
+  agent:                  [local-general, online-reasoning]
+  probe:                  [local-general, local-code, local-small, online-general, online-reasoning]
+
+policy:
+  allow_online: true                 # global switch; set false to forbid any online model everywhere
+  block_online_for_classifications: [restricted]
+  max_retries_per_model: 2

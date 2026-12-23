@@ -1,0 +1,19 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-dotenv==1.2.4              # reads .env (app/llm/config.py)
+SQLAlchemy==2.0.36
+httpx==0.28.1
+PyYAML==6.0.2
+jsonschema==4.23.0
+redis==5.2.1
+pytest==8.3.4
+pytest-asyncio==0.25.0
+alembic==1.14.0
+pypdf==5.1.0
+python-docx==1.1.2
+openapi-spec-validator==0.7.1   # validates the OpenAPI built in step 11
+Pillow==12.3.0
+cryptography==51.0.1            # the tokens of organisations are kept encrypted
+markdown-it-py==3.0.0            # documents as Confluence pages

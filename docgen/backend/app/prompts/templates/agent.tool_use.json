@@ -1,0 +1,48 @@
+{
+  "id": "agent.tool_use",
+  "version": "1.0.0",
+  "description": "Generic agent step. The model chooses one allowed tool per step or returns a final, cited result. Tool observations become SOURCES with ids TOOL:<n>.",
+  "route": "agent",
+  "system": [
+    "TASK: Achieve INPUTS.goal using only the tools listed in TOOLS. Call one tool per step.",
+    "Use `action: call_tool` with `tool` and `args` that match the tool's input_schema, or `action: final` with `result` when you have enough evidence.",
+    "Never call a tool that is not in TOOLS. Never fabricate tool output. If tools cannot answer, return `final` with UNKNOWN statements and open_questions."
+  ],
+  "user_template": "INPUTS:\n{{inputs}}\n\nTOOLS:\n{{tools}}\n\nSOURCES (observations so far):\n{{sources}}\n\nOUTPUT_SCHEMA:\n{{output_schema}}",
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["action", "reason"],
+    "properties": {
+      "action": {"type": "string", "enum": ["call_tool", "final"]},
+      "reason": {"type": "string"},
+      "tool": {"type": ["string", "null"]},
+      "args": {"type": ["object", "null"]},
+      "result": {
+        "type": ["object", "null"],
+        "additionalProperties": false,
+        "required": ["findings", "open_questions"],
+        "properties": {
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["statement", "citations", "confidence"],
+              "properties": {
+                "statement": {"type": "string"},
+                "citations": {"type": "array", "items": {"type": "string"}},
+                "confidence": {"type": "string", "enum": ["high", "medium", "low", "none"]}
+              }
+            }
+          },
+          "open_questions": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  },
+  "grounding": {"require_citations": true, "unknown_token": "UNKNOWN"},
+  "generation": {"temperature": 0, "max_tokens": 1500},
+  "max_repair_attempts": 2,
+  "cache": false
+}

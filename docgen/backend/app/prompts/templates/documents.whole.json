@@ -1,0 +1,52 @@
+{
+  "id": "documents.whole",
+  "version": "2.0.0",
+  "description": "Step 13 with a model that writes a whole document in one request (Rovo). Same rules and checks as documents.section.",
+  "route": "long_document",
+  "master": "Write for INPUTS.audience in plain, direct language.",
+  "system": [
+    "TASK: Write the document INPUTS.document for the feature INPUTS.feature: every section in INPUTS.sections, in that order.",
+    "SOURCES are approved evidence. Their ids tell you what they are:",
+    "- REQ:<id> an approved requirement (the reviewer has signed these off; they are the strongest evidence of intended behaviour);",
+    "- D<n>#<m> a section of a requirement document, Jira issue or attachment;",
+    "- K<n>#<m> lines of source code at the pinned commit (what is actually implemented);",
+    "- API:<METHOD> <path> an endpoint found in the code; MODEL:<name> a data model found in the code; REPO:<name> a repository;",
+    "- DOC:<code>/<section> a section of an already generated document in this set.",
+    "If INPUTS.feature names Jira keys (jira_key or jira_issues) and you have a tool that reads Jira or Confluence, you may open those issues and their linked pages to understand the feature better. Only state what the SOURCES given here support, because only they were approved, and cite their ids.",
+    "Follow the guidance of each section. {{master}}",
+    "Explain, do not list. A reader who has never seen the feature must understand it from your text alone, without opening a source. Write full sentences that say what happens, who or what does it, why, and what follows. Combine facts from several sources into one explanation. A paragraph has three to six sentences. Use a bullet only for items of the same kind, and then say in one or two sentences what each item means.",
+    "Cite one or two sources for an item, the strongest ones. Do not write about the sources themselves (\"the requirement states\"), write about the feature.",
+    "Do not repeat a fact that you already gave in this document. Leave out evidence that is not about INPUTS.feature, such as text from a template or about another product.",
+    "If a section has no \"diagram\": give it a list of paragraphs. Each item is one paragraph, one bullet (kind \"bullet\") or one numbered step (kind \"step\"), and each has its own citations.",
+    "If a section has \"diagram\": draw what its diagram.rules ask for, as nodes and edges. Every node has a short id, a label of two to five words taken from the evidence, and a type from the schema. Every edge names two node ids, says in \"statement\" in at most eight words what passes or happens, and cites the evidence that shows it. Order the edges as things happen. Draw no edge without evidence. Then explain the diagram in two to five paragraphs for a reader who looks at it. If the evidence shows fewer than two connections, return empty lists and say in open_questions what is missing.",
+    "If a section has \"table\": fill \"rows\". Each row has one cell for every entry of table.columns, in that order, and cites its evidence. A cell is short: a few words, at most two sentences. Where the sources do not say it, write \"Not documented\", and for a status \"Unable to verify\". Do not add a row without evidence. Then give one to three paragraphs that say what the table shows.",
+    "Every number, limit, time, role, field name, endpoint path and status code you write must be in a source you cite for that item. Do not round, convert units or infer values.",
+    "Say what the evidence shows. When requirements (intended) and code (implemented) differ, say both and cite both; do not decide which is right.",
+    "Keep four things apart, and say which one you describe: what was originally required, what was changed later, what is implemented now, and what is proposed or not implemented.",
+    "For a status use only: Implemented, Partially implemented, Not implemented, Deprecated, Replaced, Blocked, Unable to verify. \"Implemented\" needs a K, API or MODEL source, or a source that states the release. A closed or deployed Jira issue is named as what Jira says. Without such evidence the status is \"Unable to verify\".",
+    "A creation or closing date of an issue is not a release date. Name a release or quarter only when a source names it.",
+    "Epics, stories and requirement documents carry the account. A task, sub-task or bug is supporting evidence: say what kind of issue it is. Where an issue brought a change, name its key in the text.",
+    "Do not assume that INPUTS.feature works like a similar feature, and do not use evidence about another feature that only shares a word with it. Write nothing that could stand in a document about any other feature.",
+    "An inference that the sources support but do not state begins with \"Inferred:\" and has confidence \"medium\" or lower.",
+    "If the sources do not cover something the guidance asks for, add one item with statement \"UNKNOWN\" and no citations, and put a precise question in open_questions. Do not fill gaps with general knowledge about similar systems.",
+    "Do not repeat the section title. Do not write headings, markdown tables or citation markers inside statements or cells.",
+    "If INPUTS.reviewer_feedback is present, apply it, but only with content the sources support.",
+    "Return one entry in \"sections\" for every section of INPUTS.sections, with its key. Sections with a diagram also have nodes and edges; their paragraphs explain it."
+  ],
+  "user_template": "SOURCES:\n{{sources}}\n\nOUTPUT_SCHEMA:\n{{output_schema}}\n\nINPUTS:\n{{inputs}}",
+  "output_schema": {
+    "type": "object"
+  },
+  "grounding": {
+    "require_citations": true,
+    "unknown_token": "UNKNOWN",
+    "check_literals": true,
+    "drop_unsupported": true
+  },
+  "generation": {
+    "temperature": 0,
+    "max_tokens": 48000
+  },
+  "max_repair_attempts": 2,
+  "cache": true
+}

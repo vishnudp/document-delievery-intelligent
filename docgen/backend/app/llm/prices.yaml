@@ -1,0 +1,24 @@
+# List prices in US dollars for one million tokens, for the "Usage and cost" page. Change them here when a provider does.
+# They are the standard prices of each provider's own API: no batch or volume discount, no tax.
+#
+# input / output: as they are. cached: input that the provider finds in its prompt cache. cache_write: input that it puts there
+# (left out: the same as input). long: what a request costs when its input is above `over` tokens. later: prices from a date on.
+checked: 2026-12-16
+sources:
+  OpenAI: https://developers.openai.com/api/docs/pricing
+  Google: https://aistudio.google.com/docs/pricing
+  Anthropic: https://platform.claude.com/docs/en/about-claude/pricing
+models:
+  - {id: gpt-6.3-astra, name: GPT-6.3 Astra, provider: OpenAI, input: 8, cached: 0.40, output: 40, long: {over: 272000, input: 16, cached: 0.80, output: 60}}
+  - {id: gpt-6.2-sol, name: GPT-6.2 Sol, provider: OpenAI, input: 2, cached: 0.10, output: 10, long: {over: 272000, input: 4, cached: 0.20, output: 15}}
+  - {id: gpt-6.1-terra, name: GPT-6.1 Terra, provider: OpenAI, input: 1, cached: 0.05, output: 5, long: {over: 272000, input: 2, cached: 0.10, output: 7.5}}
+  - {id: gpt-6-luna, name: GPT-6 Luna, provider: OpenAI, input: 0.10, cached: 0.01, output: 0.50, long: {over: 272000, input: 0.20, cached: 0.02, output: 0.75}}
+  - {id: gemini-4-carbon, name: Gemini 4 Carbon, provider: Google, input: 4, cached: 0.20, output: 20}
+  - {id: gemini-4-neon, name: Gemini 4 Neon, provider: Google, input: 3, cached: 0.15, output: 15}
+  - {id: gemini-4-hydrogen, name: Gemini 4 Hydrogen, provider: Google, input: 1.50, cached: 0.075, output: 7.50}
+  - {id: gemini-3.8-flash, name: Gemini 3.8 Flash, provider: Google, input: 0.75, cached: 0.075, output: 3.75, later: {from: 2027-01-01, input: 1.50, cached: 0.15, output: 7.50}}
+  - {id: gemini-3.5-flash-lite, name: Gemini 3.5 Flash-Lite, provider: Google, input: 0.30, cached: 0.03, output: 2.50}
+  - {id: claude-fable-5-2, name: Claude Fable 5.2, provider: Anthropic, input: 8, cached: 0.20, cache_write: 10, output: 40}
+  - {id: claude-opus-5-5, name: Claude Opus 5.5, provider: Anthropic, input: 4, cached: 0.20, cache_write: 5, output: 20}
+  - {id: claude-sonnet-5-5, name: Claude Sonnet 5.5, provider: Anthropic, input: 2, cached: 0.10, cache_write: 2.50, output: 10}
+  - {id: claude-haiku-5-5, name: Claude Haiku 5.5, provider: Anthropic, input: 0.10, cached: 0.01, cache_write: 0.125, output: 0.50, long: {over: 100000, input: 0.50, cached: 0.05, cache_write: 0.625, output: 2.50}}

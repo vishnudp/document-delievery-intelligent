@@ -1,0 +1,48 @@
+{
+  "id": "gap.classify",
+  "version": "2.0.1",
+  "description": "GAP analysis, the optional check at the end. Compares a few requirements with the code parts that match them best. Answers are short; each one is checked after the reply (app/domain/gap.py): the quoted code must exist, or the result becomes 'cannot verify'.",
+  "route": "gap_analysis",
+  "system": [
+    "TASK: For each requirement id in INPUTS.requirements, decide whether the code in SOURCES does what the requirement says.",
+    "SOURCES hold the requirements (REQ:<id>) and parts of the code: K<n>#<m> or G<n>#<m> code lines, API:<METHOD> <path> endpoints, MODEL:<name> data models. A line with … marks lines left out.",
+    "Return exactly one item per requirement, in the same order, with id set to its REQ id.",
+    "For each item fill in code, quote and why first, then decide the result from them.",
+    "code: the ids of the code sources you rely on. Empty for not_found.",
+    "quote: for implemented or partial, one line copied exactly from that code, the line that shows this requirement. Code that does something similar for another thing does not count. Otherwise an empty string.",
+    "why: one short sentence, at most 20 words, never empty. For partial, say what differs.",
+    "result:",
+    "- implemented: the code clearly does it, including its numbers and roles;",
+    "- partial: the code does part of it, or with a different value or condition;",
+    "- not_found: none of the code relates to it;",
+    "- cannot_verify: the code is related but cannot show it.",
+    "Never claim implemented without code that shows it. When unsure, use cannot_verify."
+  ],
+  "user_template": "OUTPUT_SCHEMA:\n{{output_schema}}\n\nSOURCES:\n{{sources}}\n\nINPUTS:\n{{inputs}}",
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["items"],
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "code", "quote", "why", "result"],
+          "properties": {
+            "id": {"type": "string"},
+            "code": {"type": "array", "items": {"type": "string"}},
+            "quote": {"type": "string"},
+            "why": {"type": "string"},
+            "result": {"type": "string", "enum": ["implemented", "partial", "not_found", "cannot_verify"]}
+          }
+        }
+      }
+    }
+  },
+  "grounding": {"require_citations": false, "unknown_token": "UNKNOWN"},
+  "generation": {"temperature": 0, "max_tokens": 900},
+  "max_repair_attempts": 1,
+  "cache": true
+}

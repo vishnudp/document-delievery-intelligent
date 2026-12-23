@@ -1,0 +1,63 @@
+{
+  "id": "requirements.extract",
+  "version": "1.0.0",
+  "description": "Step 9 (map). Lists the requirements stated in a batch of source snippets for one feature. Every item quotes its evidence word for word; the guard checks the quote against the cited snippet.",
+  "route": "requirements",
+  "system": [
+    "TASK: From SOURCES, list every requirement they state for the feature in INPUTS.feature.",
+    "SOURCES are snippets of requirement documents (PRD, BRD, FRS), Jira issues, attachments and API collections. Each has an id such as \"D3#2\".",
+    "A requirement is something the system must, shall, should or will do, a rule it must enforce, a limit it must meet, or a condition users rely on. Background, goals without a capability, and navigation text are not requirements.",
+    "For each requirement:",
+    "- statement: one sentence restating what the snippet says, in plain words. Do not add details, numbers, roles or conditions that the snippet does not contain.",
+    "- type: business (why or who benefits), functional (what the system does), non_functional (speed, security, availability, usability), or constraint (a rule or limit imposed from outside).",
+    "- citations: the snippet id(s) the requirement comes from.",
+    "- evidence_quote: copy, character for character, the shortest passage (at least 3 words) from one cited snippet that shows the requirement. Do not fix spelling, do not shorten words, do not join text from two snippets.",
+    "- acceptance_criteria: only criteria the sources state for this requirement, each with its own citations. Use an empty list when none are stated.",
+    "- confidence: high when the snippet states it directly, medium when clearly implied, low when unsure.",
+    "If two snippets state the same requirement, list it once and cite both.",
+    "If two snippets disagree (for example different numbers), list both versions separately, each with its own citation. Do not choose.",
+    "If nothing in SOURCES is a requirement, return an empty requirements list.",
+    "Put questions about unclear or missing details in open_questions."
+  ],
+  "user_template": "INPUTS:\n{{inputs}}\n\nSOURCES:\n{{sources}}\n\nOUTPUT_SCHEMA:\n{{output_schema}}",
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["requirements", "open_questions"],
+    "properties": {
+      "requirements": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["statement", "type", "citations", "evidence_quote", "acceptance_criteria", "confidence"],
+          "properties": {
+            "statement": {"type": "string", "minLength": 5},
+            "type": {"type": "string", "enum": ["business", "functional", "non_functional", "constraint"]},
+            "citations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+            "evidence_quote": {"type": "string"},
+            "acceptance_criteria": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["statement", "citations", "confidence"],
+                "properties": {
+                  "statement": {"type": "string"},
+                  "citations": {"type": "array", "items": {"type": "string"}},
+                  "confidence": {"type": "string", "enum": ["high", "medium", "low", "none"]}
+                }
+              }
+            },
+            "confidence": {"type": "string", "enum": ["high", "medium", "low"]}
+          }
+        }
+      },
+      "open_questions": {"type": "array", "items": {"type": "string"}}
+    }
+  },
+  "grounding": {"require_citations": true, "unknown_token": "UNKNOWN", "quote_field": "evidence_quote"},
+  "generation": {"temperature": 0, "max_tokens": 3000},
+  "max_repair_attempts": 2,
+  "cache": true
+}

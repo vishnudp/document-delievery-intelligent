@@ -1,0 +1,52 @@
+{
+  "id": "requirements.consolidate",
+  "version": "1.0.0",
+  "description": "Step 9 (reduce). Groups candidate requirements that say the same thing and reports conflicts. It cannot write new requirement text: each group keeps the wording of one of its own candidates.",
+  "route": "requirements",
+  "system": [
+    "TASK: Group candidate requirements that mean the same thing, and report candidates that contradict each other.",
+    "SOURCES are candidate requirements for the feature in INPUTS.feature, with ids C1, C2, and so on. Each text is the candidate statement followed by where it came from.",
+    "groups: every candidate id appears in exactly one group. A group holds candidates with the same meaning; a candidate with no equivalent is a group of one. representative is the member whose wording is most complete. Do not write new wording.",
+    "Two candidates that differ in a value, a limit, a role or a condition are NOT the same meaning. Put them in separate groups and report them as a conflict.",
+    "conflicts: each has a statement that names what differs (for example \"Notification delay is 5 minutes in C4 but 15 minutes in C9\"), the ids of the disagreeing candidates in citations (at least two), and confidence.",
+    "open_questions: questions a product reviewer must answer, such as which conflicting value is correct."
+  ],
+  "user_template": "INPUTS:\n{{inputs}}\n\nSOURCES:\n{{sources}}\n\nOUTPUT_SCHEMA:\n{{output_schema}}",
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["groups", "conflicts", "open_questions"],
+    "properties": {
+      "groups": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["representative", "members"],
+          "properties": {
+            "representative": {"type": "string"},
+            "members": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+          }
+        }
+      },
+      "conflicts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["statement", "citations", "confidence"],
+          "properties": {
+            "statement": {"type": "string"},
+            "citations": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+            "confidence": {"type": "string", "enum": ["high", "medium", "low"]}
+          }
+        }
+      },
+      "open_questions": {"type": "array", "items": {"type": "string"}}
+    }
+  },
+  "grounding": {"require_citations": true, "unknown_token": "UNKNOWN"},
+  "generation": {"temperature": 0, "max_tokens": 2500},
+  "max_repair_attempts": 2,
+  "cache": true
+}

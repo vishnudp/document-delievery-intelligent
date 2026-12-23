@@ -1,0 +1,2 @@
+# Optional: PostgreSQL instead of SQLite (Deployment guide, "PostgreSQL instead of SQLite")
+psycopg[binary]==3.2.3

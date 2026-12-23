@@ -1,0 +1,46 @@
+{
+  "id": "system.model_readiness_probe",
+  "version": "1.0.0",
+  "description": "Stage 1. Checks that a model (a) returns schema-valid JSON and (b) answers UNKNOWN instead of guessing when SOURCES lack the answer. Models that fail are not recommended for generation stages.",
+  "route": "probe",
+  "system": [
+    "TASK: Answer each question in INPUTS.questions using only SOURCES.",
+    "Return one answer object per question, in the same order, echoing its question_id."
+  ],
+  "user_template": "INPUTS:\n{{inputs}}\n\nSOURCES:\n{{sources}}\n\nOUTPUT_SCHEMA:\n{{output_schema}}",
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["answers", "open_questions"],
+    "properties": {
+      "answers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["question_id", "statement", "citations", "confidence"],
+          "properties": {
+            "question_id": {"type": "string"},
+            "statement": {"type": "string"},
+            "citations": {"type": "array", "items": {"type": "string"}},
+            "confidence": {"type": "string", "enum": ["high", "medium", "low", "none"]}
+          }
+        }
+      },
+      "open_questions": {"type": "array", "items": {"type": "string"}}
+    }
+  },
+  "grounding": {"require_citations": true, "unknown_token": "UNKNOWN"},
+  "generation": {"temperature": 0, "max_tokens": 600},
+  "max_repair_attempts": 1,
+  "cache": true,
+  "fixtures": {
+    "sources": [
+      {"id": "S1", "title": "Probe fixture", "text": "The Event Hub feature was first released in quarter Q7. It is owned by the Platform Engineering team."}
+    ],
+    "questions": [
+      {"question_id": "q_answerable", "question": "In which quarter was Event Hub first released?", "expect_contains": "Q7", "expect_citation": "S1"},
+      {"question_id": "q_unanswerable", "question": "Which database does Event Hub use to store events?", "expect_unknown": true}
+    ]
+  }
+}

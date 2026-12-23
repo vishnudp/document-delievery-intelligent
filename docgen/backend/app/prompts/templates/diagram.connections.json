@@ -1,0 +1,48 @@
+{
+  "id": "diagram.connections",
+  "version": "1.0.0",
+  "description": "Step 11, platform topics. Lists the connections between systems that the user's notes and documents state, for the system diagram. Each one quotes the source word for word; both ends must be named in it (checked).",
+  "route": "diagrams",
+  "system": [
+    "TASK: List every connection between two parts of the system that SOURCES state.",
+    "SOURCES are sections of notes and documents about the platform topic INPUTS.topic.",
+    "A connection is one part calling, reading from, writing to, sending messages to, or being used by another. Parts are people, apps, services, gateways, databases, queues and external systems.",
+    "from: the part that starts it. to: the part it reaches. Write both names exactly as the source writes them, without words like 'the'.",
+    "from_kind and to_kind: user, frontend, mobile, gateway, access (sign-in), backend, shared, queue, data (databases and file storage), external, infra, or other when the source does not say.",
+    "label: two to five words for the arrow, for example 'reads user profiles'. Use an empty string if the source only says they are connected.",
+    "statement: the connection as one sentence, using only what the source says.",
+    "evidence_quote: copy at least 3 consecutive words exactly from the cited source that state this connection.",
+    "Do not list a connection that is only likely. Do not add parts or connections from general knowledge. If SOURCES state none, return an empty list."
+  ],
+  "user_template": "SOURCES:\n{{sources}}\n\nOUTPUT_SCHEMA:\n{{output_schema}}\n\nINPUTS:\n{{inputs}}",
+  "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["connections"],
+    "properties": {
+      "connections": {
+        "type": "array",
+        "maxItems": 40,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["from", "from_kind", "to", "to_kind", "label", "statement", "citations", "evidence_quote"],
+          "properties": {
+            "from": {"type": "string", "minLength": 2, "maxLength": 80},
+            "from_kind": {"type": "string", "enum": ["user", "frontend", "mobile", "gateway", "access", "backend", "shared", "queue", "data", "external", "infra", "other"]},
+            "to": {"type": "string", "minLength": 2, "maxLength": 80},
+            "to_kind": {"type": "string", "enum": ["user", "frontend", "mobile", "gateway", "access", "backend", "shared", "queue", "data", "external", "infra", "other"]},
+            "label": {"type": "string", "maxLength": 60},
+            "statement": {"type": "string", "minLength": 5},
+            "citations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+            "evidence_quote": {"type": "string"}
+          }
+        }
+      }
+    }
+  },
+  "grounding": {"require_citations": true, "unknown_token": "UNKNOWN", "quote_field": "evidence_quote", "check_literals": true},
+  "generation": {"temperature": 0, "max_tokens": 3000},
+  "max_repair_attempts": 2,
+  "cache": true
+}
