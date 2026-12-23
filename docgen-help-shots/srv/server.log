@@ -1,0 +1,90 @@
+INFO:     Started server process [460193]
+INFO:     Waiting for application startup.
+2026-12-23 21:48:06,715 INFO alembic.runtime.migration [-]: Context impl SQLiteImpl.
+2026-12-23 21:48:06,715 INFO alembic.runtime.migration [-]: Will assume non-transactional DDL.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8021 (Press CTRL+C to quit)
+INFO:     127.0.0.1:46534 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46552 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46550 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46564 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46566 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46590 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46602 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46620 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46596 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46632 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46606 - "GET /api/assistant/state?page=projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46638 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46644 - "GET /api/assistant/state?page=projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46582 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46658 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47920 - "GET /api/assistant/state?page=overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47934 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47938 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47976 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47954 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47964 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47962 - "GET /api/assistant/state?page=overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47980 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47992 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48000 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48016 - "GET /api/assistant/state?page=overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39124 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39134 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39150 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39160 - "GET /api/assistant/public/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39168 - "GET /api/assistant/public/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39182 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39184 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39216 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39206 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39214 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39228 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39220 - "GET /api/assistant/state?page=projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39232 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39246 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39260 - "GET /api/assistant/state?page=projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39194 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39276 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40444 - "GET /api/assistant/state?page=overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40458 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40462 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40500 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40474 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40488 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40528 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40508 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40504 - "GET /api/assistant/state?page=overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40518 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40534 - "GET /api/assistant/state?page=overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44430 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44460 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44444 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44470 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44476 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44522 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44546 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44514 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44504 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44530 - "GET /api/assistant/state?page=projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44576 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44580 - "GET /api/assistant/state?page=projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44560 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44492 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44584 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44590 - "GET /api/assistant/state?page=overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44604 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44606 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44626 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44614 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44622 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44662 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44640 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44656 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44636 - "GET /api/assistant/state?page=overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44674 - "GET /api/assistant/state?page=overview HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [460193]

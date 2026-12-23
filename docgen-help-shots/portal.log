@@ -1,0 +1,40 @@
+127.0.0.1 - - [23/Dec/2026 16:16:41] "GET /app/event-hub/ HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:17:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:17:14] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:17:14] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:17:14] code 404, message File not found
+127.0.0.1 - - [23/Dec/2026 16:17:14] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 16:17:47] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:17:47] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:17:47] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:17:47] code 404, message File not found
+127.0.0.1 - - [23/Dec/2026 16:17:47] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 16:18:21] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:18:21] "GET /login.html HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:18:21] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:18:21] code 404, message File not found
+127.0.0.1 - - [23/Dec/2026 16:18:21] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 16:18:41] "GET /app/event-hub/ HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:18:41] "GET /style.css HTTP/1.1" 304 -
+127.0.0.1 - - [23/Dec/2026 16:18:41] "GET /guard.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:20:04] "GET /app/event-hub HTTP/1.1" 301 -
+127.0.0.1 - - [23/Dec/2026 16:20:04] "GET /app/event-hub/ HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:20:04] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:20:04] "GET /guard.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:20:04] code 404, message File not found
+127.0.0.1 - - [23/Dec/2026 16:20:04] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 16:20:50] "GET /app/event-hub/ HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:20:50] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:20:50] "GET /guard.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:20:50] code 404, message File not found
+127.0.0.1 - - [23/Dec/2026 16:20:50] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 16:24:46] "GET /app/event-hub HTTP/1.1" 301 -
+127.0.0.1 - - [23/Dec/2026 16:24:46] "GET /app/event-hub/ HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:24:46] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:24:46] "GET /guard.js HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:24:46] code 404, message File not found
+127.0.0.1 - - [23/Dec/2026 16:24:46] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 16:24:49] "GET /app/event-hub/help.html HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:24:53] "GET /app/event-hub/1.html HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:24:56] "GET /app/event-hub/2.html HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 16:24:59] "GET /app/event-hub/3.html HTTP/1.1" 200 -

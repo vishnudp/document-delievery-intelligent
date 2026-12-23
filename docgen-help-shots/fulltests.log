@@ -1,0 +1,51 @@
+........................................................................ [  9%]
+........................................................................ [ 18%]
+F....................................................................... [ 27%]
+........................................................................ [ 36%]
+........................................................................ [ 45%]
+........................................................................ [ 54%]
+........................................................................ [ 63%]
+........................................................................ [ 72%]
+........................................................................ [ 81%]
+........................................................................ [ 90%]
+........................................................................ [ 99%]
+........                                                                 [100%]
+=================================== FAILURES ===================================
+___________________ test_rollback_is_recorded_not_performed ____________________
+
+dp = <class 'tests.test_delivery_foundation.DI'>
+
+    def test_rollback_is_recorded_not_performed(dp):
+        d = dp
+        good, bad = add(d, DiDeployment(environment="production", service="pay", version="1.1.0", deployed_at=NOW - timedelta(days=2), created_by="ci"),
+                        DiDeployment(environment="production", service="pay", version="1.2.0", status="failed", deployed_at=NOW - timedelta(hours=2),
+                                     created_by="ci", failure_reason="Readiness probe failed after 300 s"))
+        post(d, f"/deployments/{bad}/rollback", {"reason": "abc"}, user=REVIEWER, status=403)
+        out = post(d, f"/deployments/{bad}/rollback", {"reason": "Payments failing"}, user=DEV, status=201).json()
+        assert (out["rollback"]["version"], out["rollback"]["status"], out["rollback"]["rollback_of"], out["rollback"]["source"]) == ("1.1.0", "succeeded", bad, "rollback")
+        assert out["rolled_back"]["status"] == "rolled_back" and out["rolled_back"]["failure_reason"] == "Readiness probe failed after 300 s"
+        post(d, f"/deployments/{bad}/rollback", {"reason": "again"}, user=DEV, status=409)
+        recent = get(d, "/deployments/recent", environment="production")["deployments"]
+        assert [x["version"] for x in recent] == ["1.1.0", "1.2.0", "1.1.0"] and recent[0]["rollback_of"] == bad
+        post(d, f"/deployments/{good}/rollback", {"reason": "nothing before it"}, user=DEV, status=422)
+        post(d, f"/deployments/{good}/rollback", {"reason": "same", "to_version": "1.1.0"}, user=DEV, status=422)
+        with d.c.session_factory() as db:
+            ev = db.scalars(select(AuditEvent).where(AuditEvent.action == "di.deployment.rollback")).one()
+            assert (ev.detail["from_version"], ev.detail["to_version"]) == ("1.2.0", "1.1.0")
+        rep = ins(d, "deployment_intelligence")
+        rb = section(rep, "rollbacks")
+>       assert [(r["from_version"], r["to_version"]) for r in rb] == [("1.2.0", "1.1.0")] and 1.9 <= rb[0]["hours"] <= 2.1
+E       AssertionError: assert ([('1.2.0', '1.1.0')] == [('1.2.0', '1.1.0')]
+E         
+E         Use -v to get more diff and 2.2 <= 2.1)
+
+tests/test_devops_deploy.py:110: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.10/site-packages/starlette/testclient.py:40
+  /home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen/backend/.venv/lib/python3.10/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_devops_deploy.py::test_rollback_is_recorded_not_performed
+1 failed, 799 passed, 1 warning in 2912.66s (0:48:32)

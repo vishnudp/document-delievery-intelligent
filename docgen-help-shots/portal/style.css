@@ -1,0 +1,11 @@
+body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#1d2433;background:#f4f6fa}
+header{background:#1f4e8c;color:#fff;display:flex;gap:1.4rem;align-items:center;padding:.7rem 1.5rem}
+header strong{font-size:1.05rem;margin-right:1rem}header a{color:#fff;text-decoration:none}
+main{max-width:960px;margin:1.5rem auto;background:#fff;border:1px solid #d9dee8;border-radius:8px;padding:1.5rem 2rem}
+.row{display:flex;gap:1rem;align-items:end;margin:1rem 0}label{display:block;font-size:.85rem;color:#4b5568}
+input,select{font:inherit;padding:.4rem .5rem;border:1px solid #b9c1cf;border-radius:4px}
+button{font:inherit;padding:.45rem 1.1rem;border:0;border-radius:4px;background:#1f4e8c;color:#fff;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.card{border:1px solid #d9dee8;border-radius:6px;overflow:hidden}
+.card div.pic{height:70px;background:linear-gradient(135deg,#f6a54a,#e8772e)}.card p{margin:.5rem .8rem}.muted{color:#5b6577;font-size:.85rem}
+.login{max-width:340px;margin:3rem auto}.login input{width:100%;box-sizing:border-box;margin-bottom:.8rem}.robot{display:flex;gap:.5rem;align-items:center;border:1px solid #b9c1cf;border-radius:4px;padding:.6rem;margin-bottom:1rem;background:#fafbfd}
+.login .robot input{width:auto;margin:0}.login .robot label{margin:0}

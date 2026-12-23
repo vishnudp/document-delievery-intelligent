@@ -1,0 +1,13 @@
+Leaderboard for departments - Product requirements
+
+1. Purpose
+Departments want to see how their learners progress compared with other departments, to plan training.
+
+2. Requirements
+FR-01: The system shall show a leaderboard of departments ranked by completed courses in the current quarter.
+FR-02: A department administrator can see the learners of their own department, but not of other departments.
+FR-03: The leaderboard is updated every night.
+NFR-01: The leaderboard page loads in under 2 seconds for 300 departments.
+
+3. Open questions
+Q-01: Do retired courses count towards the ranking?

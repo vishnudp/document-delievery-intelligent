@@ -1,0 +1,31 @@
+const L = require("./lib.cjs");
+(async () => {
+  const p = await L.page("demo.admin", { width: 1300, height: 860 }, 1);
+  await L.go(p, "platform/organisations", 3000, "main");
+  await p.locator("main button", { hasText: "Add organisation" }).click(); await p.waitForTimeout(1500);
+  const f = p.locator("dialog[open], [role=dialog]").first();
+  await f.locator("input:not([type]), input[type=text]").nth(0).fill("Northwind");
+  await f.locator("input[type=file]").first().setInputFiles("/home/vishnu/docgen-help-shots/files/logo2.png");
+  await f.locator("input[placeholder='At least 10 characters']").fill("Demo-pass-2026");
+  const texts = f.locator("input:not([type]), input[type=text]"); const n = await texts.count();
+  for (let i = 0; i < n; i++) { const lab = await texts.nth(i).evaluate(e => e.closest("label")?.innerText.split("\n")[0] || ""); if (lab === "User name") await texts.nth(i).fill("nw.admin"); if (lab === "Display name") await texts.nth(i).fill("Northwind admin"); }
+  await f.locator("button, a", { hasText: "Add another model" }).first().click(); await p.waitForTimeout(1500);
+  const d = p.locator("dialog[open], [role=dialog]").first();
+  const sels = d.locator("select"); await sels.nth(sels.count ? 1 : 1).selectOption({ label: "qwen3:8b, 5.2 GB" }); await p.waitForTimeout(500);
+  const nm = d.locator("label", { hasText: "Name in the app" }).locator("input"); await nm.fill("Qwen 8B").catch(async () => { console.log("name via sibling"); });
+  const box = await p.evaluate(() => { const all = [...document.querySelectorAll("dialog *, [role=dialog] *")];
+    const a = all.find(e => e.children.length === 0 && e.textContent.trim() === "Models it may use"); const b = [...document.querySelectorAll("dialog button, [role=dialog] button")].find(e => e.textContent.trim() === "Add organisation");
+    a.scrollIntoView(); const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); const dl = (document.querySelector("dialog[open]") || document.querySelector("[role=dialog]")).getBoundingClientRect();
+    return { top: ra.top + scrollY - 16, bottom: rb.bottom + scrollY + 20, left: dl.left, right: dl.right, vh: innerHeight }; });
+  console.log(JSON.stringify(box));
+  await p.setViewportSize({ width: 1300, height: Math.ceil(box.bottom - box.top) + 400 }); await p.waitForTimeout(800);
+  const box2 = await p.evaluate(() => { const all = [...document.querySelectorAll("dialog *, [role=dialog] *")];
+    const a = all.find(e => e.children.length === 0 && e.textContent.trim() === "Models it may use"); const b = [...document.querySelectorAll("dialog button, [role=dialog] button")].find(e => e.textContent.trim() === "Add organisation");
+    a.scrollIntoView(); const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); const dl = (document.querySelector("dialog[open]") || document.querySelector("[role=dialog]")).getBoundingClientRect();
+    return { x: Math.max(0, dl.left), y: ra.top - 16, width: dl.width, height: rb.bottom - ra.top + 36 }; });
+  await p.screenshot({ path: "/home/vishnu/docgen-help-shots/out/12c-add-model.png", clip: box2 });
+  await d.locator("button, a", { hasText: /^Cancel$/ }).first().click(); await p.waitForTimeout(800);
+  await d.locator("button", { hasText: /^Add organisation$/ }).click(); await p.waitForTimeout(3000);
+  console.log((await p.locator("main").innerText()).slice(0, 800));
+  await L.done();
+})().catch((e) => { console.error(e); process.exit(1); });

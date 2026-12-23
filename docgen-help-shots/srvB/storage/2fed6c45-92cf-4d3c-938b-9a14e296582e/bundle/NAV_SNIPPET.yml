@@ -1,0 +1,5 @@
+# Add to mkdocs.yml nav (not changed automatically):
+- Features:
+    - Event Hub:
+        - Key links: features/event-hub/key-links.md
+        - SRS: features/event-hub/srs.md

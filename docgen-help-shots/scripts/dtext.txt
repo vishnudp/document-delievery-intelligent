@@ -1,0 +1,289 @@
+===== d12-account | The account menu with the organisation and project roles, and Log out
+  before: An administrator gives these roles in the project's **Settings** (top menu), **People and roles**, in the same place as the roles of the pipeline. A role of the pipeline, for example reviewer, does not give delivery righ
+  1. Your role in the organisation and your roles in the project that is open.
+  2. **Log out**.
+===== d01a-off | A project where Delivery Intelligence is off
+  before: ![You are at step 1 of 8](img/flow-d1.svg)
+  1. Press **Delivery Intelligence** at the top (the middle of the three parts, after Requirement Intelligence). It opens on the list of delivery projects. Press **Open** on a project, or choose it unde
+===== d01b-switch | The setting Delivery core being switched on
+  before: 2. If it says *Delivery intelligence is off for this project*, a delivery manager or an administrator presses **Open the settings to switch it on**.
+  1. In *Modules*, press **Change** next to **Delivery core** and choose **On**.
+  2. Press **Save**.
+===== d02-profile | How the project is run, with five places marked
+  before: Open the **Settings** tab of Delivery.
+  1. **Operating model**: platform-native, spreadsheet-driven, external tools (Jira and others) or hybrid.
+  2. **Methodology**: Scrum, Kanban, waterfall, hybrid or your own.
+  3. **Business unit** the project belongs to. Settings of that unit then apply to the project.
+  4. The people in the main roles: delivery manager, project owner, technical lead and others.
+  5. Press **Save**.
+===== d03a-periods | Periods with four places marked
+  before: Open the **Work** tab.
+  1. Add a period: kind, name, the quarter it belongs to, dates and capacity in hours. Press **Add**.
+  2. Press **Start** when the period begins. It becomes *active*.
+  3. **Change scope** of an active sprint: see below.
+  4. **Propose closing** when a period ends: choose where open items go. The proposal waits in **Decisions**; when it is approved, open items move, the period closes and a snapshot of it is kept.
+===== d03b-scope | Changing the scope of Sprint 1
+  before: Once a sprint or phase is active, items are not moved into or out of it directly: the change is proposed and decided.
+  1. Tick what to take in and what to take out, choose where removed items go, and write why.
+  2. Press **Propose**. Items taken into an active period are marked *Taken in after the period started*.
+===== d04-items | Work items with three places marked
+  before: ![You are at step 4 of 8](img/flow-d4.svg)
+  1. Find items by period, status, title or key.
+  2. **Parent**: the epic of a story, or the story of a task. The list offers only what the kind may belong to (see *The plan* below). A task needs no sprint: it is in the sprint of its story.
+  3. Add an item: title, kind, parent, T-shirt size, story points, estimate in hours, sprint, quarter, assignee. Press **Add**. Keys such as `DDMD-4` are made from the project's initials.
+  4. The **Parent** column shows where each item belongs. Press a key to open the item; the status can be changed directly in the list.
+===== d05-effort | An open item with its effort and dependencies
+  before: ![You are at step 5 of 8](img/flow-d5.svg)
+  1. **Effort**: hours, date and category (development, code review, manual QA and others). Press **Record**. A date in the future is refused.
+  2. **Dependencies**: choose the kind (blocks, depends on, relates), type the key of the other item and press **Add**. A dependency that would make a circle is refused.
+===== d06-health | Project data health with four places marked
+  before: Open the **Overview** tab.
+  1. The score from 0 to 100%, its grade and its confidence.
+  2. **Check now** computes it again.
+  3. **How it is calculated**: every part with its formula and weight.
+  4. **Findings** name the items they are about. *Assumptions* and *Limitations* below say what the figure cannot know.
+===== d07a-register | The register of decisions
+  before: ![You are at step 7 of 8](img/flow-d7.svg)
+  1. The number next to **Decisions** counts what waits for a person.
+  2. Show what is open, carried out, rejected, or all.
+  3. Press a decision to open it.
+===== d07b-decision | A decision waiting for approval
+  before: 3. Press a decision to open it.
+  1. What exactly will change.
+  2. **Approve**: the app carries out exactly this.
+  3. **Change before approving**: approve a smaller version.
+  4. **Reject**, with a reason. **Defer** keeps it for later.
+===== d07c-modify | Approving a changed version
+  before: 4. **Reject**, with a reason. **Defer** keeps it for later.
+  1. Write the reason.
+  2. Untick what you do not approve.
+  3. Press **Approve the changed version**. Both the proposal and what you approved are kept.
+===== d08-outcome | A carried-out decision with its outcome form
+  before: Open the decision under **Carried out**.
+  1. **Result**: what the app did.
+  2. **How did it turn out?** Better than expected, as expected, worse or unknown, with a note.
+  3. Press **Record**.
+===== d14a-plan | The plan by quarter and sprint
+  before: ### By quarter and sprint
+  1. **How the plan and estimation work**: the same explanation, inside the app, with the project's own sizing table.
+  2. Three views: by quarter and sprint, by epic, and estimation.
+  3. Filters: quarter, sprint, epic, status, kind, assignee, *Only flagged* and a search. **Clear filters** shows everything again.
+  4. The quarter: its epics by size, and what is committed to its sprints, each against the capacity. Orange means nearly full; red means over.
+  5. The epics of the quarter: size, size in hours, what their stories add up to, effort and flags.
+===== d14b-sprint | One sprint with its stories and tasks
+  before: 5. The epics of the quarter: size, size in hours, what their stories add up to, effort and flags.
+  1. The sprint: committed hours against capacity, done, points, effort (development and QA), remaining hours, and items without an estimate.
+  2. A story with its tasks below it. Press ▾ to fold it.
+  3. **18 Σ**: the story's estimate is the sum of its tasks. **T** means "from its T-shirt size".
+  4. *unplanned*: the item was taken into the sprint after it started, by an approved scope change.
+  5. Flags: *No estimate*, *Parts above size*, *Parts below size*, *Over estimate*. Hold the pointer on a flag to see what it means.
+===== d15-epics | The plan by epic
+  before: ### By epic
+  1. The epic's T-shirt size and its hours.
+  2. Its stories against the size, and its effort against the estimate.
+  3. *Parts below size*: the stories add up to much less than the size. Either stories are still missing, or the size was too big.
+===== d16a-edit | Changing estimates in place
+  before: #### Edit estimates
+  1. **Edit estimates** lists every item: its quarter and sprint, size, points and hours, the estimate the plan uses now, the first estimate, how often it was re-estimated, and the effort so far.
+  2. Filter by quarter, kind, *Not finished*, *Without an estimate* or *Re-estimated*, or search by key or title.
+  3. Change the T-shirt size (its hours are shown next to it)...
+  4. ...or the story points or hours. A changed row is highlighted.
+  5. When the item's sprint is **active** or **closed**, the item is committed, so you must say why the estimate changes (*scope change*, *underestimated*, *technical discovery* and so on; setting *esti
+  6. **Save** the row, or **Undo** to drop the change. The first estimate never changes; every save is kept as a re-estimate.
+===== d16b-item-history | The estimate history of one item
+  before: 6. **Save** the row, or **Undo** to drop the change. The first estimate never changes; every save is kept as a re-estimate.
+  1. **Show** in the *History* column opens the item's estimates: when, size, points, hours, the reason, the sprint's status at that moment, who and the note.
+  2. *first estimate* is the original; each later line is a *re-estimate*.
+===== d16c-history | Estimates quarter by quarter
+  before: #### History by quarter
+  1. Per quarter: items estimated, the sum of their first estimates, the sum of their estimates now, and the change in hours and per cent.
+  2. How many re-estimates there were, how many were made while the item was committed, how many went up and down, and the reasons.
+  3. The bars compare the first estimate (grey) with the estimate now (blue) for each quarter.
+  4. **Re-estimates by quarter**: every change, from and to (size · points · hours), the reason, the sprint's status then, who and the note. Closed quarters start folded.
+===== d16d-deviation | Effort against estimate
+  before: #### Deviation report
+  1. How many finished items stayed within the tolerance (setting *estimation.size_tolerance*), and how many went over or under.
+  2. Items outside the tolerance with no variance reason yet, and the reasons given so far.
+  3. **Download the deviation report (CSV)**: one line per item with its quarter, sprint, size, first estimate, estimate, effort, deviation and reasons.
+  4. **By quarter**: estimate against effort, deviation in hours and per cent, the share within tolerance, and the reasons. Press a quarter to filter the items.
+  5. **By T-shirt size**: which sizes are estimated too low or too high. Here M took 36% more than estimated.
+===== d16e-deviation-items | Deviation per item
+  before: 5. **By T-shirt size**: which sizes are estimated too low or too high. Here M took 36% more than estimated.
+  1. Show all counted items, only those outside the tolerance, those not explained, or those over or under the estimate.
+  2. The deviation per item; orange is outside the tolerance. An open item that already took more than its estimate is counted too, marked *open, already over*.
+  3. **Add a reason** says why effort differed (setting *estimation.variance_reasons*), with the hours it explains. A task is counted with its story when the story has an estimate.
+===== d16-estimation | Estimation by T-shirt size
+  before: #### By T-shirt size and review
+  1. Finished items with effort, how many met their estimate, and effort against estimate overall.
+  2. Per size: the median effort of finished items against the table.
+  3. **Run the estimation review** to propose a new sizing table when sizes are off. The proposal goes to **Decisions**:
+===== d17-calibrate | The proposal to calibrate the sizing table
+  before: 3. **Run the estimation review** to propose a new sizing table when sizes are off. The proposal goes to **Decisions**:
+  1. The proposal, for example *M 16 → 23 h*, with the finished items as evidence.
+  2. Only a person with the permission *Approve sizing models and calibration* (the delivery manager) can approve it. Approving changes the project's sizing table; finished work keeps its figures. If so
+===== d28-similar | An estimate suggested from similar finished items
+  before: When you add or edit an item, **Suggest from similar finished items** compares its title and description with the finished items, and suggests hours and a size from the ones that look most alike. No model is used: words 
+  1. **Suggest from similar finished items**, in *this project* or in *all projects of the organisation* you may see.
+  2. The suggestion: the middle (median) of the effort the similar items took (their estimate when no effort was recorded), the nearest size in the sizing table, and how sure it is: *high* with four or 
+  3. The similar items with their similarity, estimate, effort and the difference between them.
+===== d09-workflows | Workflows
+  before: | Data health review | the project | the data health score | if the score is below 0.7; then *Accept the data* |
+  1. A workflow with its steps. Each step says what it checks and what happens when the check fails.
+  2. Workflows that are run for a sprint or quarter ask for it first. Choose it, then press **Start**.
+  3. A step that proposes a real change, such as closing the sprint, puts it in **Decisions**. The change is made only when it is approved.
+===== d09b-runs | Runs of workflows
+  before: 3. A step that proposes a real change, such as closing the sprint, puts it in **Decisions**. The change is made only when it is approved.
+  1. A run, with the sprint or quarter it is for and everything it did.
+  2. A waiting run shows **Open the decision it waits for**. When that decision is approved, the workflow goes on; when it is rejected, it stops.
+===== d18-import | Preview of an uploaded spreadsheet
+  before: Upload the same source again later: rows are matched by their ID, an empty cell leaves the field as it is, and items no longer in the file are kept, marked or archived as the source says. Never deleted.
+===== d30-import-more | Templates, Jira sources, effort upload and conflicts
+  before: ### Templates, Jira, effort and conflicts
+  1. **Templates**: download an empty sheet for work items or for effort, with the right column names.
+  2. **Jira sources** (module *Ticketing*): give a name and a JQL query, then **Pull**. The issues come through the project's Jira connection and land in the same preview as a spreadsheet; nothing chang
+  3. **Effort upload**: a sheet of *Item ID*, *Person*, *Date*, *Hours*. The preview marks each row as new, duplicate or error; **Propose** puts the effort in Decisions.
+  4. **Conflicts**: fields that this hub owns (setting `sync.hub_owned_fields`) are not overwritten by an import; each skipped change is listed here.
+===== d19-connectors | Connectors with their schedule
+  before: Delivery → **Import** → **Connectors**. They read (only *Write back*, below, writes, and only after approval). Without credentials on the server each one uses demonstration data and says *mock*; with credentials (see *Se
+  1. **Connectors**: what each system brings. SonarQube brings quality measures and CI/CD brings deployments straight away. GitHub Issues, Azure DevOps and ServiceNow bring work items into the same prev
+  2. Each connector has a **name**, its **settings** (a SonarQube project key, a repository `owner/name`, an Azure DevOps project and query, a ServiceNow table and query) and a **schedule**: by hand, ev
+  3. **Test** checks the connection without bringing anything in: *live* or *mock*, whether the system answered, how many records it could read, and how long it took. Use it after putting credentials on
+  4. **Pull now** pulls at once. A CI/CD run is recorded once, in the environment its name points to (`deploy-uat` → *uat*); give *environments* (`deploy-stg=staging`) when the names differ.
+  5. **Add a connector**, **Edit** or **Delete** it. Deleting a connector keeps what it brought. Jira sources are listed here too, so they can be scheduled.
+===== d19b-connector-form | Adding a connector
+  before: 5. **Add a connector**, **Edit** or **Delete** it. Deleting a connector keeps what it brought. Jira sources are listed here too, so they can be scheduled.
+===== d29-connectors-more | Jenkins and HR connectors
+  before: CI/CD can also come from **Jenkins** (setting *job*, for example `learn/deploy`; server settings `JENKINS_BASE_URL`, `JENKINS_USER`, `JENKINS_TOKEN`) and **GitLab** (setting *project*, for example `group/learn`; `GITLAB_
+  1. A Jenkins connector, pulled by hand.
+  2. An HR connector, pulled every day, so leave follows the HR system.
+===== d30-write-back | Changes to write back
+  before: Items that came from Jira or Azure DevOps can be changed here (title, status, estimate) and the change written back to the source, so both stay the same. This is off by default: switch on the setting `sync.write_back` (a
+  1. **Write back to Jira and Azure DevOps** lists the items changed here since the last pull.
+  2. **Changes**: each field, from the value in the source to the value here.
+  3. Tick the items and **Propose writing back**. It waits in Decisions and always needs a person (action *sync.write_back*). Once approved the fields are written; *Last write* shows when. An item chang
+===== d17a-dashboard | Figures and the sprints chart
+  before: Overview shows a dashboard above the forecast. Every figure is read from the records by fixed rules; no model is used.
+  1. **Figures**: share of the scope done (by estimate, with the hours), decisions waiting, open critical and high bugs, and the share of deployments that succeeded in the last 30 days.
+  2. **Sprints: committed and finished**: for each of the last eight sprints, the estimate in the sprint (blue) and the estimate of what was finished in it (orange). Point at a sprint (or move to it wit
+  3. **Table**: every chart can be shown as a table, with the same figures.
+===== d17b-sprint-tooltip | The figures of one sprint
+  before: 3. **Table**: every chart can be shown as a table, with the same figures.
+===== d17c-status-deploys | Work by status, open work by kind, deployments and code quality
+  before: ![The figures of one sprint](img/d17b-sprint-tooltip.webp)
+  1. **Work by status** and **Open work by kind**: counts of items (cancelled items left out).
+  2. **Deployments, last 30 days**: per environment, succeeded (✓, green) and failed (✕, red), from CI/CD connectors, the API or by hand.
+  3. **Code quality**: the latest value of each SonarQube measure and the quality gate.
+===== d22-burndown | Sprint burndown
+  before: Under the dashboard, **Sprint burndown** draws one sprint day by day.
+  1. The line under the title says what was committed, what is done and what is left today.
+  2. Choose a sprint; the running sprint is chosen first.
+  3. **Burndown** shows the hours left each working day against the *ideal* (dashed): a straight line from the committed hours to zero on the last day. **Burn-up** shows the work done rising towards the
+===== d22b-burnup | Sprint burn-up
+  before: 3. **Burndown** shows the hours left each working day against the *ideal* (dashed): a straight line from the committed hours to zero on the last day. **Burn-up** shows the work done rising towards the scope.
+===== d19-forecast | Delivery forecast
+  before: Overview → **Delivery forecast** → choose a quarter or release → **Forecast**. The velocity comes from the work finished in the last closed sprints. You see the likely finish with an earliest and latest date, and a colou
+===== d23-monte-carlo | Range of simulated futures
+  before: The forecast also plays the rest of the work out 2,000 times (setting `forecast.simulations`). Each simulated future takes, sprint after sprint, the velocity of one of the closed sprints at random. This shows how sure a 
+  1. **Range of 2,000 simulated futures**: how many futures finish in each week.
+  2. Half of the futures are done by the first date (*50%*), 85% by the second and 95% by the third. **Chance to be done by** the end date is the share of futures that finish in time.
+  3. The dashed lines mark the 50%, 85% and 95% dates. **Table** shows the same counts.
+===== d18-what-if | What-if scenarios side by side
+  before: Under the forecast, **What if…** works the forecast out again with a change, without changing anything in the project and without advice in Decisions.
+  1. **What if…**: for the period chosen above (or the whole project).
+  2. **Work added (h)**: hours added, or taken out with a minus. **Capacity change (%)**: +20 for one more person in a team of five, −20 for two people of ten on leave. Give the scenario a **name** and 
+  3. Each scenario is a row next to *As planned*: remaining work, velocity, sprints left, likely finish and range, how many days earlier or later than planned, and the health colour. **Clear** starts ag
+===== d24-what-if-people | What if an item is taken out and a person leaves
+  before: A scenario can also take out single items and change single people:
+  1. **Items taken out**: keys separated by commas (for example `DDMD-18`). Their open hours leave the remaining work; an unknown key is reported.
+  2. **People**: choose a person of the team, or *someone new*, and the change: *leaves (−100%)*, *half time (−50%)*, *joins* and so on. Each choice becomes a chip; × removes it. A person's share of the
+  3. The row shows the new velocity and finish, **85% sure** (from the simulated futures) and the **Chance by end date**.
+===== d20-team | Team and the capacity of a sprint
+  before: Delivery → **Team**. Add the people of the project with their role, hours per day and the share of their time on this project (*share 0.5* is half time).
+  1. **Edit** or **Remove** a person. A person with recorded effort cannot be removed; untick *active* instead.
+  2. **Capacity of a sprint**: choose a sprint. Capacity is *(working days − days off) × hours per day × share × focus factor*. The focus factor is a setting (`capacity.focus_factor`, 0.8).
+  3. Enter days off per person. **Use X h** copies the computed capacity onto the sprint.
+  4. **Load** compares what is assigned to each person with their capacity.
+===== d27-leave | Leave of the team
+  before: Leave is a period with dates for one person: vacation, sick leave, training. Its working days inside a sprint (weekends and holidays left out) are taken off that person's capacity there; the capacity table shows them in 
+  1. **Leave** in the capacity of a sprint: the days of leave of each person in that sprint.
+  2. **Leave**: every period of the chosen year.
+  3. **From where**: added by hand, uploaded as CSV, or from the **HR system**. Leave from the HR system is changed in the HR system only: the next pull adds, changes or removes it here.
+  4. **Add leave**: person, from, to, days (empty means every working day; *0.5* for half a day) and kind. **Upload leave as CSV** takes `person,from,to,days,kind`; the person is the name in the team, a
+===== d21-holidays | Holiday calendar of the project
+  before: Each person can have a **team** (for example *Payments*) and a **location** (for example *Bengaluru*). The team chooses the sizing table of the person's items (below, *Sizing tables per kind and per team*); the location 
+  1. **Holiday calendar**: the project's own days. The organisation's calendar (Organisation settings → Delivery → *Holiday calendar*) applies to every project.
+  2. Each holiday has a date, a name and a location. A holiday without a location applies to everybody. Saturdays and Sundays are not counted, as they are not working days anyway.
+  3. **Add holiday**, **Delete**, or **Import a calendar** as CSV (`date,name,location`, up to 2,000 rows; rows already there are skipped, wrong rows are listed).
+===== d21-tests | Test cases, results and defects
+  before: Delivery → **Quality and testing** (modules *QA*, *Automation testing*, *SonarQube*). Release readiness, UAT sign-off and deployments are on **DevOps and release** (modules *Release*, *UAT*, *CI/CD*).
+  1. **Test cases**: add, edit or archive a case, with the story it covers and its priority. A case with results is archived, not deleted.
+  2. **Record a result**: passed, failed or blocked. For a failure, tick *raise a defect*: a bug is created under the covered story.
+  3. **Upload JUnit XML** from Playwright, Selenium, Cypress, pytest or Newman. Each test becomes an automated case with its result.
+  4. **Defects**: the open bugs, with their severity.
+===== d23-codequality | Code quality
+  before: The figures come from the agent **Daily test progress** (`test_progress`). It uses no language model: every number is counted from the records and can be checked. Run it from **Agents** with a sprint and a day; with *pro
+===== d22-readiness | Release readiness with its gates and UAT sign-off
+  before: Delivery → **DevOps and release**, at the top.
+  1. Choose a release. Each **gate** shows its result, what is needed and how it was worked out. The gates are settings (`qa.gate_*`): pass rate, open critical defects, scope done, coverage, UAT and sta
+  2. **Check and propose the release**: when every gate passes, approving the release is proposed in Decisions. It always needs a person. If the results change before approval, the decision is stale and
+  3. **UAT sign-off**: add a stakeholder (a member of the project). Each stakeholder approves or rejects for themselves; a rejection needs a note.
+  4. **Deployments**: record a deployment per environment, with version, status and build.
+===== d24-meeting | A meeting with the items found in its notes
+  before: Delivery → **Meetings**. Record a meeting with its notes, or upload a Teams transcript (`.vtt`).
+  1. **View** a meeting. Lines that start with *Action*, *TODO* or `[ ]` become action items; *Decision* or *Agreed* become decisions; *Risk* or *Blocker* become risks. `@name` or *owner: name* gives th
+  2. Tick the actions to keep and **Propose as work items**. After approval in Decisions they become tasks in the project.
+  3. A Teams webhook (setting `notify.teams_webhook`) posts a notice to a channel whenever a decision waits for a person.
+===== d25-meeting-model | Actions suggested by the local model
+  before: The rules find only lines written in a fixed way. **Ask the local model** reads the notes for actions written in plain sentences, such as *Ben will add tests by 8 January*. The model runs on this server (setting `ai.mode
+  1. **Suggested by the local model**: which model and when. Every suggestion is checked: its quote must be in the notes, the owner must be an attendee or in the team, and the due date must be after the
+  2. Each suggestion is marked *model*, with its owner, due date and the line it was read from.
+  3. Tick the ones to keep and **Propose as work items**. As with the rules, they become tasks only after approval in Decisions.
+  4. **Ask the local model again** replaces the suggestions.
+===== d25-report | A sprint report
+  before: Delivery → **Reports**. The maturity assessment and the retrospective are on Delivery → **Agile process**.
+  1. **Write a report** for a sprint, quarter, release or the whole project. Every figure comes from the records; the text is written by rules, not by a model, so it is the same each time.
+  2. **View**, **Download** (Markdown), **Rewrite** after the data changed, or **Propose** it for approval. An approved report is marked so; if the data changes, the approval goes stale.
+===== d20-report-published | A report published to Confluence
+  before: An approved report can become a page in Confluence. Publishing is an action of the register (*report.publish*) and always needs an approval.
+  1. **Publish to Confluence** asks for the space key (or uses the setting `reports.confluence_space`; `reports.confluence_parent` puts pages under a parent page). It waits in Decisions. Once approved t
+  2. **Publish again** after a later approval updates the same page. When Confluence did not answer, the row says *publishing failed* and **Try publishing again** writes the page without a new approval.
+===== d26-report-summary | A report with a summary in words
+  before: **Add a summary in words** asks the local model to write a short paragraph from the figures of the report, under *Summary in words*. The rest of the report stays as the rules wrote it.
+  1. **summary by model** marks a report with such a paragraph, and the paragraph says which model wrote it.
+  2. **Summary in words again** writes it again, for example after *Write again*.
+===== d26-trends | Trends across quarters
+  before: The paragraph is checked before it is kept: every number in it must be in the report. A summary with a number that is not (an invented figure) is refused and nothing changes. Approval of the report covers the summary too
+===== d27-baselines | Baselines of a quarter
+  before: Per quarter: committed hours (from the baseline, or the estimate), delivered hours, effort against estimate, say/do ratio and velocity.
+  1. **Freeze a baseline**: a snapshot of the committed scope of a quarter or sprint. It is proposed in Decisions.
+  2. **Compare**: what was added, removed or re-estimated since the baseline, and the say/do ratio.
+===== d28b-sizing | Versions of the sizing table
+  before: 2. **Compare**: what was added, removed or re-estimated since the baseline, and the say/do ratio.
+===== d28-maturity | Delivery maturity assessment
+  before: Every change of the T-shirt sizing table (by hand or by calibration) keeps the old table as a version. **Restore** an older version; it always needs approval.
+===== d31-maturity-compare | Maturity across projects
+  before: Organisation administrators see **Maturity across projects** under Organisation → Delivery:
+===== d29-finance | Finance of a project
+  before: Delivery → **Finance** (only with the right *finance_view*, held by delivery managers).
+  1. Cost and revenue come from recorded effort × the rate of each person. A rate is chosen for the person, else their role, else the default; a project rate goes before an organisation rate.
+  2. **Budget** (setting `finance.budget`), burn, estimate at completion, margin and a health colour (amber from `finance.amber_burn`).
+  3. **Hours without a rate** shows effort that is not costed yet.
+  4. **Rates** of the project: add, change or remove.
+===== d10-settings | A setting with where its value comes from
+  before: - **Automatic**: the app acts by itself and records it. Only for changes that allow it; advice and the continuation of a workflow always need a person.
+  1. The setting, here the default policy.
+  2. **Comes from**: the platform, the organisation, a business unit or this project.
+  3. **Change** sets a value for this project; **Inherit** removes it again. A value locked above shows **Cannot change here**.
+===== d11-organisation | Delivery settings of the organisation
+  before: **Organisation**, **Delivery** (organisation administrators):
+  1. **Settings that projects inherit**: open it to set a value for the whole organisation or one unit. **Lock** stops lower levels from changing a value. For example, switch **Delivery core** on for ev
+  2. Business units and departments.
+  3. Add a unit, inside another one if needed.
+===== d31-portfolio | Portfolio of the organisation
+  before: The same page also holds:
+===== d32-designer | Workflow designer, integrations and rates
+  before: - **Portfolio**: every project you may see, grouped by business unit, client and vendor, with its latest data health and forecast.
+===== d13-platform | Plans and what each organisation may use
+  before: **Platform**, **Delivery plans** (administrator of the platform):
+  1. Which modules each plan contains. Modules marked * are not built yet.
+  2. The plan of each organisation, and what it may use. *No restriction* means every module that is built.

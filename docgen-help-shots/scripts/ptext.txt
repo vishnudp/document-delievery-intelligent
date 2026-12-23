@@ -1,0 +1,141 @@
+===== 01a-projects | The Projects page with the button Create project marked
+  before: Press **Documentation Pipeline** at the top. It opens on its list of projects.
+  1. Press **Create project**.
+===== 01b-new | The form for a new project with three places marked
+  before: 1. Press **Create project**.
+  1. Type the name of the project. Product, client, vendor and description are optional.
+  2. Under **Document and publish**, choose the first release (quarter) to document. The fields under **Plan and deliver** are for Delivery Intelligence; you can leave them as they are.
+  3. Press **Create project**. A page says that the project is ready. Press **Open in the Documentation Pipeline**.
+===== 02-features | Choosing features from Jira, with four places marked
+  before: Open **Features and documents** in the menu.
+  1. Press **Features from Jira**.
+  2. Choose the quarter.
+  3. Tick the features.
+  4. Press **Create documents**. A new run opens at step 5 of the pipeline.
+===== 02b-quarters | The quarter list, and the link to the features Jira has for a quarter that is still empty
+  before: **To see what you have for a quarter:**
+  1. Choose the quarter. The number is how many of its features are in your list.
+  2. When it is 0, press this link to choose from the features Jira has for that quarter.
+===== 03-documents | Step 5 of the pipeline, with the list of documents marked
+  before: ![You are at step 3 of 10](img/flow-3.svg)
+  1. Tick the documents you want. **Recommended** is already chosen.
+  2. Press **Confirm documents**.
+===== 04a-repositories | Step 6 of the pipeline, adding repositories
+  before: **First, add the code.**
+  1. Paste the link of a repository under its kind, such as frontend or backend.
+  2. Press **Add repository**. With **Set branch** you can choose another branch.
+  3. Press **Discover sources again**. The app looks for documents in Jira and Confluence.
+  4. To use your own files for a feature instead, open the feature, choose **Uploaded files only** beside **Read from**, and press **Upload files**.
+===== 04b-sources | The list of sources, with the column Use and the column Found because marked
+  before: **Then, check what was found.** This decides how good the documents will be.
+  1. Untick everything that is about another feature.
+  2. "Found because" helps you decide. Look closely at sources marked "Suggested": only their title fits.
+===== 04d-swagger | The part Swagger and Postman, with the link field, Add link and the upload marked
+  before: **For API documentation, add Swagger or Postman.** This is optional.
+  1. Paste the link of the Swagger page or of its JSON or YAML file, or a Postman collection link.
+  2. Press **Add link**. It appears in the list above with its number of operations.
+  3. If the link needs a sign-in or is inside your office network, press **Upload Swagger or Postman file** instead.
+===== 04c-confirm | The button Confirm sources at the end of the page
+  before: **Last, finish the step.**
+  1. Press **Confirm sources** at the end of the page.
+===== 05-approve-sources | Gate A, with the summary, the comment and the button Approve marked
+  before: ![You are at step 5 of 10](img/flow-5.svg)
+  1. Check the summary of each feature.
+  2. Write a comment, if you like.
+  3. Press **Approve**. The versions of the sources are now fixed, and the app reads them.
+===== 06a-requirements | Gate B, with a contradiction and the buttons Accept and Reject marked
+  before: ![You are at step 6 of 10](img/flow-6.svg)
+  1. Decide each contradiction: which of the two is correct?
+  2. **Accept** or **Reject** requirements. **Edit wording** changes the text. What you do not reject is accepted when you approve.
+===== 06b-approve | The decision at the end of Gate B
+  before: 2. **Accept** or **Reject** requirements. **Edit wording** changes the text. What you do not reject is accepted when you approve.
+  1. Write a comment, if you like.
+  2. Press **Approve**.
+===== 07-write | Step 13, with the choice of the model and the button Generate documents marked
+  before: ![You are at step 7 of 10](img/flow-7.svg)
+  1. Keep the model, or choose another one.
+  2. Press **Generate documents**. This can take hours with a local model. You can close the page, but do not restart the backend.
+===== 08a-review | Step 15, with Preview, Edit and Approve marked in the row of a document
+  before: ![You are at step 8 of 10](img/flow-8.svg)
+  1. **Preview** opens the document. Read it.
+  2. **Edit** lets you correct it yourself, without a model.
+  3. **Approve** it when it is right.
+===== 08b-edit | The editor, with four places marked
+  before: **To correct a text,** press **Edit**:
+  1. Choose the section.
+  2. Press **Edit** next to a paragraph and change the text.
+  3. Press **Apply**.
+  4. Press **Save as draft**, or **Save and approve**.
+===== 09a-publish | The list of all documents, with three places marked
+  before: Open **Features and documents** in the menu.
+  1. Tick the documents.
+  2. Press **Show selected in the docs site**.
+  3. Press **Open docs site**. It opens in a new window, so your list stays open.
+===== 09b-docs | The home page of the docs site
+  before: This is what readers see:
+===== 10a-gap | The GAP analysis, with five places marked
+  before: Open **Pipeline** in the menu and choose **GAP analysis** at the end of the list of steps. Then open a feature.
+  1. Choose **Without Playwright** or **With Playwright**. With it, the running portal is opened as well.
+  2. Choose the repositories and their branches.
+  3. Type words to look for, if the code uses other names than the feature.
+  4. Choose how much the model should check.
+  5. Press **Generate GAP analysis**.
+===== 10b-gap-result | The result of a GAP analysis
+  before: When it has finished, you see the results in groups:
+===== 10c-actions | The three buttons under a result
+  before: Then decide for each result what happens with it:
+===== 10d-ticket | A prepared ticket
+  before: - **Dismiss / false positive** takes the result out of the gaps, with your reason.
+===== 11a-portal | The settings of a portal, with three places marked
+  before: **First, once for the project:** open **Settings**, **Portals**.
+  1. Enter the name and the address of the portal.
+  2. Choose how each role opens it. A new role opens it **as a visitor**: no account and no sign-in. For screens behind a sign-in, press **Sign in**. This saves the settings too. To go back, press **Ope
+  3. Without a sign-in, press **Save settings**.
+===== 11f-sign-in | Signing in to the portal inside the app, with three places marked
+  before: 3. Without a sign-in, press **Save settings**.
+  1. Enter the user name and the password of a **test account** and press **Fill in**.
+  2. In the picture, tick "I'm not a robot" if it is there, and press the log in button of the portal.
+  3. When the app says that the page no longer asks for a sign-in, press **Save the sign-in**.
+===== 11b-setup | What Playwright does for a feature, with five places marked
+  before: **Then, for each feature:** open **Pipeline**, choose **User Manual and Gap Analysis with Playwright** at the end of the list of steps, and open the feature.
+  1. Tick **Use Playwright for this feature**.
+  2. Choose what it is used for.
+  3. Choose the portal and the role.
+  4. Enter the start pages of the feature, one on each line. A visitor cannot open pages that ask for a log in. Leave the field empty, and the app starts at the home page of the portal.
+  5. Press **Save**.
+===== 11c-add | The tab User Manual/Gap Analysis with Playwright and its button, marked
+  before: 5. Press **Save**.
+  1. Choose the tab **User Manual/Gap Analysis with Playwright**.
+  2. Press **Add User Manual/Gap Analysis**. It takes about 5 seconds for each page.
+===== 11d-result | The finished manual and the pictures of the screens, with four places marked
+  before: The document also shows your last GAP analysis **with Playwright**. To have it inside from the start, run the GAP analysis (step 10) with **With Playwright** first, and then add the document.
+  1. Open the manual, read it, and approve it there.
+  2. Press **Show in the docs site**.
+  3. After a new GAP analysis with Playwright, press **Make a new version with the newest screens and GAP analysis**. Approve this version too, and show it in the docs site.
+  4. Look at the screens that were read, and at the screen check below them.
+===== 11e-manual | A screen in the manual, with what can be done on it
+  before: This is a part of the manual:
+===== 02c-files-or-jira | Step 2, with the choice for all features and the column Documents
+  before: 3. Go on as usual. Step 6 reads nothing from Jira and Confluence for these features. Code, Swagger and Postman work as before.
+===== 04f-files | Step 3, with one feature that uses Jira and one that uses an uploaded file
+  before: ![Step 2, with the choice for all features and the column Documents](img/02c-files-or-jira.webp)
+===== 04g-files-step6 | Step 6, with a feature that uses uploaded files only
+  before: ![Step 3, with one feature that uses Jira and one that uses an uploaded file](img/04f-files.webp)
+===== 14-top | The top line with Platform, Organisation and Project, each with its choice
+  before: The top line says where you are. The name of each level stands above its choice, and the level you are on is highlighted.
+===== 04e-scan | Step 8, with the text of a scan on the left and the page on the right
+  before: 4. Compare the numbers, dates and names. Approve a requirement in step 10 only when it agrees with the page.
+===== 12e-general | Name, logo and address of an organisation
+  before: 4. **Projects:** create the first one, as in step 1 at the top of this page.
+===== 12a-connections | The connections of an organisation
+  before: ![Name, logo and address of an organisation](img/12e-general.webp)
+===== 12d-menu | The menu of each project
+  before: For administrators of the organisation, under **Organisation**, **Menu**. Each project has a line, and each item of its menu a tick.
+===== 12b-platform | All organisations on the platform
+  before: 2. Give that person the first password. They connect their own Jira and GitHub; the connections of other organisations are never used.
+===== 12f-public | The public site with the logo of the organisation
+  before: **Public links change with the second organisation.** From then on they name the organisation and the project, for example `https://docs.example.com/igot/portal/` instead of `https://docs.example.com/portal/`. This happe
+===== 12c-add-model | Adding a model while editing an organisation
+  before: 5. Press **Save** in the window of the organisation. Its projects can then choose the model under **Settings**, **Models**.
+===== 13-roles | What each role may do
+  before: 3. If no role fits, add one under **Add a role**, for example "Client reviewer", who sees drafts and approves documents but changes nothing.
