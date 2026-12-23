@@ -1,0 +1,20 @@
+# secrets and local data never go into the image
+**/.env
+**/.env.*
+**/*.db
+**/*.db-*
+**/*.db.*
+**/storage
+**/public_site
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/dist
+**/dist-docs
+deploy/data
+deploy/public
+**/playwright-sign-ins
+**/ocr-models
+**/secrets.key
+.git
