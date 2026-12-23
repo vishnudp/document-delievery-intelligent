@@ -1,0 +1,20 @@
+/* Sections that fold, with Expand all and Collapse all */
+.folds__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem; margin: 0.5rem 0 0.75rem; }
+.folds__bar > span { margin-right: auto; }
+.folds__all { padding: 0.35rem 0.8rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.folds__all:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.folds__all:disabled { opacity: 0.45; cursor: default; }
+.folds { display: grid; gap: 0.6rem; }
+.fold { border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.fold--open { box-shadow: var(--shadow-1); }
+.fold__head { margin: 0; font-size: 1rem; }
+.fold__toggle { display: flex; align-items: baseline; gap: 0.75rem; width: 100%; padding: 0.85rem 1.1rem 0.85rem 2.6rem; border: 0; background: none; color: var(--ink);
+  font: inherit; font-weight: 600; text-align: left; cursor: pointer; position: relative; }
+.fold__toggle::before { content: ""; position: absolute; left: 1.1rem; top: 50%; width: 0.55rem; height: 0.55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(-45deg); transition: transform .15s; color: var(--muted); }
+.fold__toggle[aria-expanded="true"]::before { transform: translateY(-60%) rotate(45deg); }
+.fold__toggle:hover { background: var(--tint); }
+.fold__toggle:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+.fold__note { font-weight: 400; }
+.fold__body { padding: 0.25rem 1.1rem 1.1rem; border-top: 1px solid var(--rule); }
+.fold__body > :first-child { margin-top: 0.75rem; }

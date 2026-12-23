@@ -1,0 +1,24 @@
+/* Search above a list, and the pager under it */
+.listing__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0 0 1rem; }
+.listing__search {
+  flex: 1 1 20rem; max-width: 32rem; padding: 0.6rem 0.8rem 0.6rem 2.3rem; font: inherit; color: inherit; border: 1px solid var(--rule); border-radius: 10px;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") 0.75rem center / 1rem no-repeat;
+}
+.listing__search:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30, 58, 138, .15); }
+.hero .listing__tools { margin: 0.6rem 0 0; }
+.hero .listing__search { background-color: var(--surface); }
+
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 1rem 0 0.5rem; font-size: 0.9rem; }
+.pager__count { color: var(--muted); }
+.pager__pages { display: flex; align-items: center; gap: 0.25rem; }
+.pager__btn { min-width: 2.1rem; height: 2.1rem; padding: 0 0.55rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.pager__btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.pager__btn[aria-current] { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+.pager__btn:disabled { opacity: 0.4; cursor: default; }
+.pager__gap { padding: 0 0.25rem; color: var(--muted); }
+.pager__per { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--muted); }
+.pager__per select { padding: 0.3rem 0.4rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
+/* in a page header beside the Create button: as wide as the header allows */
+.library-page__head > div:has(> .listing__tools) { flex: 1 1 auto; min-width: 0; }
+.hero .listing__tools { max-width: 40rem; }
+.hero .listing__search { flex: 1 1 auto; min-width: min(26rem, 100%); max-width: none; }

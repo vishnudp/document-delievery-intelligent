@@ -1,0 +1,75 @@
+/* The one screen of every reusable insight (Insight.tsx). Colours come from the theme tokens, so dark mode follows. */
+.ins { margin-bottom: 1.6rem; }
+.ins-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.6rem 1rem; margin: 0.6rem 0; }
+.ins-title { margin: 0; font-size: 1.15rem; }
+.ins-head p { margin: 0.2rem 0 0; max-width: 46rem; }
+.ins-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem; }
+.ins-controls label { display: grid; gap: 0.15rem; font-size: 0.82rem; color: var(--muted); }
+.ins-controls select, .ins-controls input[type="date"], .ins-controls input[type="text"], .ins-controls input[type="number"] { min-width: 9rem; }
+.ins-controls .ins-check { display: flex; align-items: center; gap: 0.35rem; padding-bottom: 0.45rem; }
+.ins-summary { margin: 0.3rem 0 0.8rem; font-weight: 500; max-width: 70rem; }
+
+.ins-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.7rem; margin: 0.4rem 0 0.8rem; }
+.ins-tile { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.75rem 0.9rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); min-width: 0; }
+.ins-tile span { font-size: 0.8rem; color: var(--muted); }
+.ins-tile strong { font-size: 1.45rem; line-height: 1.2; overflow-wrap: anywhere; }
+.ins-tile small { color: var(--muted); font-size: 0.76rem; }
+.ins-tile--good { border-left: 4px solid var(--done, #0f7a35); }
+.ins-tile--warn { border-left: 4px solid var(--warn, #b26a00); }
+.ins-tile--bad { border-left: 4px solid var(--fault, #c0392b); }
+
+.ins-findings { list-style: none; padding: 0; margin: 0 0 0.8rem; display: grid; gap: 0.35rem; }
+.ins-finding { padding: 0.45rem 0.7rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); font-size: 0.9rem; }
+.ins-finding--problem { border-color: color-mix(in srgb, var(--fault, #c0392b) 45%, var(--rule)); }
+.ins-finding--warning { border-color: color-mix(in srgb, var(--warn, #b26a00) 45%, var(--rule)); }
+
+.ins-section { margin: 1.1rem 0 0.4rem; }
+.ins-h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+.ins-desc { margin: 0 0 0.4rem; }
+.ins-table td, .ins-table th { vertical-align: top; }
+.ins-table td.num, .ins-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ins-notes { margin: 0.8rem 0 0.3rem; font-size: 0.88rem; }
+.ins-notes summary { cursor: pointer; }
+.ins-foot { margin-top: 0.8rem; }
+.ins-off { margin-top: 1.2rem; font-size: 0.9rem; }
+.ins-off summary { cursor: pointer; color: var(--muted); }
+.ins-off li { margin: 0.25rem 0; }
+.ins-records { margin-top: 1.4rem; padding-top: 0.8rem; border-top: 1px solid var(--rule); }
+.ins-records h3 { font-size: 1rem; margin: 0 0 0.5rem; }
+/* a titled insights section is a card that folds, like the quarters of the Plan */
+.ins-records.ins-fold { margin-top: 1.25rem; padding: 0.4rem 0.9rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
+.ins-fold--open { box-shadow: var(--shadow-1, 0 1px 3px rgba(0,0,0,.08)); padding-bottom: 0.9rem !important; }
+.ins-fold__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 0.75rem; margin: 0; font-size: 1.15rem; }
+.ins-fold--open .ins-fold__head { margin-bottom: 0.5rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); }
+.ins-fold__hint { font-weight: 400; font-size: 0.85rem; }
+/* inside it, each part is a card of its own, on a light tint so the cards stand out */
+.ins-fold--open { background: var(--paper, #f5f6f8) !important; }
+.ins-fold--open .ins-fold__head { background: none; }
+.ins-fold .ins-section { margin: 0.75rem 0 0; padding: 0.7rem 0.9rem 0.8rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-1, 0 1px 2px rgba(0,0,0,.05)); }
+.ins-fold .ins-section .ins-h3 { margin-top: 0; }
+.ins-fold .ins-section > :last-child { margin-bottom: 0; }
+.ins-form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; margin: 0.4rem 0 0.8rem; }
+.ins-form label { display: grid; gap: 0.15rem; font-size: 0.82rem; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .ins-controls { width: 100%; }
+  .ins-controls label { flex: 1 1 8rem; }
+  .ins-controls select, .ins-controls input { min-width: 0; width: 100%; }
+  .ins-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Engineering Intelligence: the insights of a tab grouped by area (A. Repository … E. Engineering productivity) */
+.ins-groups { display: grid; gap: .35rem; margin-bottom: .75rem; }
+.ins-group { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; }
+.ins-group-label { font-size: .78rem; font-weight: 600; color: var(--muted, #5b6472); min-width: 13.5rem; }
+.ins-group .tabs { margin: 0; }
+@media (max-width: 640px) { .ins-group-label { min-width: 0; width: 100%; } }
+
+/* record forms under an insight: a long option (a deployment, a release) must not push the page wider than a phone */
+.ins label { min-width: 0; max-width: 100%; }
+.ins select, .ins input, .ins textarea { max-width: 100%; }
+.ins select { text-overflow: ellipsis; }
+.ins-form > label, .ins-form select { min-width: 0; max-width: 100%; }
+@media (max-width: 640px) { .ins-form select, .ins-form input { width: 100%; } }
+.ins-tile { min-width: 0; }
+.ins-tile small, .ins-summary, .ins-finding { overflow-wrap: anywhere; }

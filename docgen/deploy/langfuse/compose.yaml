@@ -1,0 +1,117 @@
+# Langfuse on this computer, for the figures behind "Usage and cost". Start it with ./start.sh, which makes the passwords first.
+#
+# After https://github.com/langfuse/langfuse/blob/main/docker-compose.yml (MIT). Differences: only the web page can be reached, and only from
+# this computer; the AI gateway is left out; usage reports to Langfuse are off; every part has a limit, so that it leaves the memory and the
+# processor to the local model.
+name: docgen-langfuse
+
+x-small: &small
+  restart: unless-stopped
+  cpu_shares: 128        # when the processor is busy, others come first (normal is 1024)
+
+services:
+  worker:
+    <<: *small
+    image: docker.langfuse.com/langfuse/langfuse-worker:${LANGFUSE_IMAGE_TAG:-4}
+    mem_limit: 1g
+    cpus: 1
+    depends_on: &parts
+      postgres: {condition: service_healthy}
+      minio: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      clickhouse: {condition: service_healthy}
+    environment: &env
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:${LANGFUSE_PORT:-3000}}
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?run start.sh}@postgres:5432/postgres
+      SALT: ${SALT:?run start.sh}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?run start.sh}
+      TELEMETRY_ENABLED: "false"
+      CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?run start.sh}
+      CLICKHOUSE_CLUSTER_ENABLED: "false"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_AUTH: ${REDIS_AUTH:?run start.sh}
+      LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+      LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+      LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
+      LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?run start.sh}
+      LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
+      LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+      LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
+      LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+      LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+      LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: minio
+      LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?run start.sh}
+      LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://minio:9000
+      LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+      LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
+  web:
+    <<: *small
+    image: docker.langfuse.com/langfuse/langfuse:${LANGFUSE_IMAGE_TAG:-4}
+    mem_limit: 1536m
+    cpus: 1
+    depends_on: *parts
+    ports: ["127.0.0.1:${LANGFUSE_PORT:-3000}:3000"]
+    environment:
+      <<: *env
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?run start.sh}
+      AUTH_DISABLE_SIGNUP: "true"
+      LANGFUSE_INIT_ORG_ID: docgen
+      LANGFUSE_INIT_ORG_NAME: Documentation pipeline
+      LANGFUSE_INIT_PROJECT_ID: ${LANGFUSE_PROJECT_ID:-docgen}
+      LANGFUSE_INIT_PROJECT_NAME: Documentation pipeline
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:?run start.sh}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_SECRET_KEY:?run start.sh}
+      LANGFUSE_INIT_USER_EMAIL: ${LANGFUSE_USER:-admin@docgen.local}
+      LANGFUSE_INIT_USER_NAME: Administrator
+      LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_PASSWORD:?run start.sh}
+  clickhouse:
+    <<: *small
+    image: docker.io/clickhouse/clickhouse-server:26.3.62.3
+    user: "101:101"
+    mem_limit: 2g
+    cpus: 1
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?run start.sh}
+    volumes: ["clickhouse:/var/lib/clickhouse", "clickhouse_logs:/var/log/clickhouse-server"]
+    healthcheck: {test: "wget --no-verbose --tries=1 --spider http://localhost:8123/ping || exit 1", interval: 5s, timeout: 5s, retries: 30}
+  minio:
+    <<: *small
+    image: cgr.dev/chainguard/minio
+    mem_limit: 512m
+    cpus: 0.5
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?run start.sh}
+    volumes: ["minio:/data"]
+    healthcheck: {test: ["CMD", "mc", "ready", "local"], interval: 3s, timeout: 5s, retries: 30}
+  redis:
+    <<: *small
+    image: docker.io/redis:7
+    mem_limit: 256m
+    cpus: 0.5
+    command: ["--requirepass", "${REDIS_AUTH:?run start.sh}", "--maxmemory-policy", "noeviction"]
+    volumes: ["redis:/data"]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 3s, timeout: 10s, retries: 30}
+  postgres:
+    <<: *small
+    image: docker.io/postgres:17
+    mem_limit: 512m
+    cpus: 0.5
+    environment: {POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?run start.sh}", TZ: UTC, PGTZ: UTC}
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 3s, timeout: 3s, retries: 30}
+
+volumes:
+  clickhouse: {}
+  clickhouse_logs: {}
+  minio: {}
+  redis: {}
+  postgres: {}

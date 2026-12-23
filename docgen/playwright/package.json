@@ -1,0 +1,11 @@
+{
+  "name": "docgen-playwright",
+  "private": true,
+  "description": "The Playwright MCP server that the app starts to look at a portal. Optional: npm ci in this folder.",
+  "dependencies": {
+    "@playwright/mcp": "0.0.87"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

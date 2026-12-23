@@ -1,0 +1,11 @@
+# Example for https with two addresses. Caddy gets the certificates by itself when both names lead to this server.
+# Replace the names, then: caddy run --config deploy/Caddyfile
+
+docs.example.com {
+	reverse_proxy 127.0.0.1:8081
+}
+
+docgen-admin.example.com {
+	# everything here needs an account. Better still: let it be reached only from the office network or VPN
+	reverse_proxy 127.0.0.1:8080
+}

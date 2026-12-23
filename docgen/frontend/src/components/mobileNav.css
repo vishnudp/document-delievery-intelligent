@@ -1,0 +1,76 @@
+/* The menu at the bottom of a phone (MobileNav.tsx), and the top bar and breadcrumb made for a narrow screen. Wide screens never see .mnav. */
+.mnav, .mnav__sheet, .mnav__scrim { display: none; }
+
+@media (max-width: 760px) {
+  /* ---------- bottom bar */
+  .mnav { position: fixed; z-index: 950; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; align-items: stretch;
+    padding: 0.3rem 0.3rem calc(0.3rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--rule);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, .08); }
+  .mnav__item { all: unset; box-sizing: border-box; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+    padding: 0.35rem 0.15rem; border-radius: 12px; color: var(--muted); cursor: pointer; text-align: center; -webkit-tap-highlight-color: transparent; }
+  .mnav__item[aria-current] { color: var(--primary); }
+  .mnav__item[aria-current] .mnav__glyph { background: var(--tint); }
+  .mnav__item:focus-visible, .mnav__tile:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .mnav__glyph { position: relative; display: grid; place-items: center; width: 3rem; height: 1.9rem; border-radius: 999px; transition: background .15s; }
+  .mnav__icon { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mnav__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.7rem; font-weight: 600; line-height: 1.1; }
+  .mnav__badge { position: absolute; top: -0.2rem; right: 0.3rem; min-width: 1.05rem; height: 1.05rem; padding: 0 0.25rem; border-radius: 999px; background: #d9480f; color: #fff;
+    font-size: 0.65rem; font-weight: 700; line-height: 1.05rem; text-align: center; box-sizing: border-box; }
+  .mnav__dot { position: absolute; top: 0.1rem; right: 0.7rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #d9480f; }
+
+  /* ---------- More: a sheet from the bottom */
+  .mnav__scrim { display: block; position: fixed; inset: 0; z-index: 940; background: rgba(15, 23, 42, .45); animation: mnav-fade .15s ease-out; }
+  .mnav__sheet { display: block; position: fixed; z-index: 945; left: 0; right: 0; bottom: 0; max-height: 75vh; overflow-y: auto;
+    padding: 0.5rem 1rem calc(5.2rem + env(safe-area-inset-bottom)); background: var(--surface); border-radius: 18px 18px 0 0;
+    box-shadow: 0 -8px 30px rgba(15, 23, 42, .25); animation: mnav-up .18s ease-out; }
+  .mnav__grip { width: 2.5rem; height: 0.3rem; margin: 0.2rem auto 0.6rem; border-radius: 999px; background: var(--rule); }
+  .mnav__h { margin: 0.6rem 0 0.5rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .mnav__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .mnav__tile { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.7rem 0.3rem; border-radius: 12px; border: 1px solid var(--rule);
+    background: var(--surface); color: var(--ink); text-decoration: none; text-align: center; }
+  .mnav__tile[aria-current] { border-color: var(--primary); background: var(--tint); color: var(--primary); }
+  .mnav__tile .mnav__label { white-space: normal; font-size: 0.78rem; }
+  @keyframes mnav-up { from { transform: translateY(30%); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes mnav-fade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* room for the bar: the page, and the floating buttons above it */
+  body.has-mnav .main, body.has-mnav .landing { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)) !important; }
+  body.has-mnav .as-fab { bottom: calc(4.8rem + env(safe-area-inset-bottom)); right: 12px; }
+  body.has-mnav .as-panel:not(.as-panel--full) { bottom: calc(4.6rem + env(safe-area-inset-bottom)); max-height: calc(100vh - 6rem - env(safe-area-inset-bottom)); }
+
+  /* ---------- top bar: logo, home, title and account in one row; the menu moved to the bottom */
+  body.has-mnav .topbar--app { position: sticky; top: 0; z-index: 900; display: grid; align-items: center; gap: 0 0.5rem;
+    grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "logo home brand account" "where where where where" "ws ws ws ws";
+    padding: 0.55rem 0.75rem 0; background: var(--surface); }
+  body.has-mnav .topbar--app .topbar__rest { display: contents; }
+  body.has-mnav .topbar--app .topnav, body.has-mnav .topbar--app .verticals, body.has-mnav .topbar--app .topbar__ws .live { display: none; }
+  body.has-mnav .topbar--app .org-logo { grid-area: logo; }
+  body.has-mnav .topbar--app .home-link { grid-area: home; }
+  body.has-mnav .topbar--app .brand { grid-area: brand; min-width: 0; overflow: hidden; }
+  body.has-mnav .topbar--app .brand > span:last-child { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; }
+  body.has-mnav .topbar--app .topbar__account { grid-area: account; margin: 0; gap: 0.35rem; min-height: 0; }
+  body.has-mnav .topbar--app .topbar__ws { grid-area: ws; margin: 0; }
+  body.has-mnav .topbar--app .topbar__ws:not(:has(select)) { display: none; }
+  body.has-mnav .topbar--app .run-switch { width: 100%; max-width: none; margin-bottom: 0.5rem; }
+  body.has-mnav .topbar--app :is(.org-logo, .home-link, .theme-fab--bar > button, .profile > summary) { width: 2.3rem; height: 2.3rem; min-width: 0; }
+
+  /* ---------- breadcrumb: one row of chips under the title, scrolls sideways when long */
+  body.has-mnav .topbar--app .where { grid-area: where; margin-top: 0.55rem !important; margin: 0 -0.75rem; padding: 0.45rem 0.75rem 0.55rem; border-top: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--tint) 55%, var(--surface)); overflow-x: auto; scrollbar-width: none; }
+  body.has-mnav .topbar--app .where::-webkit-scrollbar { display: none; }
+  body.has-mnav .where ol { flex-wrap: nowrap; align-items: center; gap: 0; padding: 0; border: 0; }
+  body.has-mnav .where li { display: flex; align-items: center; flex: none; min-width: 0; }
+  body.has-mnav .where li + li { padding-left: 1.1rem; }
+  body.has-mnav .where li + li::before { bottom: auto; top: 50%; transform: translateY(-50%); left: 0.3rem; font-size: 1.1rem; line-height: 1; }
+  body.has-mnav .where li:last-child { flex: 1 1 auto; }
+  body.has-mnav .where__level { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body.has-mnav .where button, body.has-mnav .topbar .where select { height: 2rem; max-width: 11rem; padding: 0 0.65rem; font-size: 0.85rem; border-radius: 999px; }
+  body.has-mnav .topbar .where li:last-child select { width: 100%; max-width: none; min-width: 9rem; }
+  body.has-mnav .where button:has(+ .where__other) { border-radius: 999px 0 0 999px; }
+  body.has-mnav .topbar .where select.where__other { border-radius: 0 999px 999px 0; }
+
+  /* the help and organisation menus under the top bar: one row of chips that scrolls */
+  body.has-mnav .helpnav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-inline: 0.75rem; }
+  body.has-mnav .helpnav::-webkit-scrollbar { display: none; }
+  body.has-mnav .helpnav a { flex: none; }
+}
