@@ -89,6 +89,18 @@ class Settings(BaseSettings):
     pagerduty_token: str | None = None             # a read-only REST API key
     alert_webhook_secret: str | None = None        # alerts pushed to /api/hooks/alerts/{project}/{tool} must send it; empty: off
     launchdarkly_base_url: str | None = None       # empty: https://app.launchdarkly.com (e.g. https://app.eu.launchdarkly.com)
+    # QA Intelligence (app/tools/qa_management.py), read only: test cases and executions of Xray (Jira) and Zephyr Scale
+    xray_client_id: str | None = None              # Xray Cloud API key (Settings → API keys); with the secret below
+    xray_client_secret: str | None = None
+    xray_base_url: str | None = None               # empty: https://xray.cloud.getxray.app (EU: https://eu.xray.cloud.getxray.app)
+    zephyr_token: str | None = None                # Zephyr Scale Cloud API access token
+    zephyr_base_url: str | None = None             # empty: https://api.zephyrscale.smartbear.com/v2
+    # Design tools (app/tools/design.py), read only: frames of Figma files and items of Miro boards that name a story or requirement
+    figma_token: str | None = None                 # a personal access token with file_content:read
+    miro_token: str | None = None                  # an access token with boards:read
+    # Automation (app/delivery/automation.py): n8n, Temporal or another engine is told of platform events by a signed webhook.
+    # The address is a delivery setting (automation.webhook_url); this secret signs every call (header X-Docgen-Signature). Empty: nothing is sent.
+    automation_webhook_secret: str | None = None
     # Continuous documentation (app/docops): the secret of the GitHub webhook POST /api/hooks/github/{project}. Empty: the webhook is off,
     # and merged pull requests are found through Delivery Intelligence's GitHub connector and the scheduled check instead.
     github_webhook_secret: str | None = None

@@ -641,6 +641,29 @@ class Requirement(Base):
     review_note: Mapped[str] = mapped_column(Text, default="")
 
 
+class Clarification(Base):
+    """Requirement runs, between steps 9 and 10: the answer to one open question of a feature, who gave it, when and how.
+    An answer can add a requirement (origin human); a question can also be marked as not needed. The answers stay when
+    step 9 runs again: the requirements they added are added again (app/requirements/clarify.py)."""
+
+    __tablename__ = "clarifications"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    run_id: Mapped[str] = mapped_column(ForeignKey("pipeline_runs.id", ondelete="CASCADE"), index=True)
+    feature_id: Mapped[str] = mapped_column(ForeignKey("features.id", ondelete="CASCADE"), index=True)
+    question: Mapped[str] = mapped_column(Text)
+    outcome: Mapped[str] = mapped_column(String(20))               # answered | not_needed
+    answer: Mapped[str] = mapped_column(Text, default="")
+    answered_by: Mapped[str] = mapped_column(String(200), default="")  # the stakeholder who answered
+    channel: Mapped[str] = mapped_column(String(20), default="")       # meeting | email | call | chat | document | other
+    answered_on: Mapped[str] = mapped_column(String(10), default="")   # YYYY-MM-DD
+    statement: Mapped[str | None] = mapped_column(Text, nullable=True)  # the requirement the answer adds
+    req_type: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    req_id: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    recorded_by: Mapped[str] = mapped_column(String(120))
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime(), default=utcnow)
+
+
 # ============================================================================ steps 11-19
 
 class Analysis(Base):

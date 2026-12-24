@@ -938,6 +938,39 @@ def org_home(request: Request, db: Session = Depends(get_db), tid: str = Depends
     return home.home(db, c.settings, tid, request.state.user, bool(request.state.tenant_admin))
 
 
+@organisation.get("/home/waiting")
+def org_waiting(request: Request, db: Session = Depends(get_db), tid: str = Depends(get_tenant_id), c: Container = Depends(get_container)):
+    """Waiting for me: the approvals across the three parts that this person may give, the oldest first: run steps waiting for review,
+    open Delivery decisions (not their own proposals) and documentation update proposals. Read only. Returns {count, by_part, items}."""
+    from app.delivery import inbox
+    return inbox.waiting(db, c.settings, tid, request.state.user, bool(request.state.tenant_admin))
+
+
+@organisation.get("/home/mywork")
+def org_my_work(request: Request, db: Session = Depends(get_db), tid: str = Depends(get_tenant_id), c: Container = Depends(get_container)):
+    """My work: the open work items assigned to this person across their projects (blocked, running sprint and overdue first), and `lead`:
+    what Home shows first for them, "approvals" or "work". Read only. Returns {count, items, lead}."""
+    from app.delivery import inbox
+    return inbox.my_work(db, c.settings, tid, request.state.user, bool(request.state.tenant_admin))
+
+
+@organisation.get("/home/start")
+def org_start(db: Session = Depends(get_db), tid: str = Depends(get_tenant_id), c: Container = Depends(get_container)):
+    """First steps: connect Jira, add people, create a project, run requirements and documentation, plan a sprint; each with `done` and the
+    `href` of its page, ticked from what is recorded. Read only. Returns {done, total, steps}."""
+    from app.delivery import start
+    return start.first_steps(db, c.settings, tid)
+
+
+@project.get("/trace")
+def trace_hub(ws_id: str, db: Session = Depends(get_db), c: Container = Depends(get_container)):
+    """The traceability hub: for every story and bug, its requirement, designs, code, builds, tests, deployments and incidents, how far it
+    got (`reached`, one of `steps`) and what is missing (`gaps`); with a summary and the approved requirements no story names. Read only."""
+    _see(db, c, ws_id, "delivery")
+    from app.delivery import trace_hub as th
+    return th.hub(db, ws_id)
+
+
 @project.get("/sync/changes")
 def sync_changes(ws_id: str, db: Session = Depends(get_db), c: Container = Depends(get_container)):
     """Items changed in the hub since the last pull from Jira or Azure DevOps (two-way sync, advanced level)."""
@@ -1081,7 +1114,9 @@ _MODULE = {"sonarqube": "sonarqube", "cicd": "cicd", "jenkins": "cicd", "gitlab"
            "docker_registry": "builds", "kubernetes": "service_versions", "argocd": "service_versions", "launchdarkly": "feature_flags",
            # Production and incidents (app/delivery/intel/prod_*.py)
            "datadog": "observability", "prometheus": "observability", "grafana": "observability", "pagerduty": "incidents",
-           "servicenow_changes": "incidents"}
+           "servicenow_changes": "incidents",
+           # QA Intelligence and design links (app/delivery/intel/qa_management.py, design.py)
+           "xray": "qa", "zephyr": "qa", "figma": "delivery", "miro": "delivery"}
 
 
 class ScheduleIn(BaseModel):

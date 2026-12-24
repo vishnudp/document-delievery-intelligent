@@ -17,6 +17,7 @@ from app.domain.features import in_scope, label
 from app.models import GapCode, PipelineRun, Requirement, RequirementSet, Source, SourceDocument
 from app.pipeline import engine, scans
 from app.pipeline.handlers.stage08_extract import file_of
+from app.requirements import clarify
 from app.roles import require
 
 router = APIRouter(prefix="/api/runs/{run_id}", tags=["steps 8-10"])
@@ -193,3 +194,62 @@ def resolve_conflict(run_id: str, fid: str, index: int, body: ConflictIn, db: Se
                  resolution=body.resolution, prefer=body.prefer)
     db.commit()
     return cf
+
+
+# ------------------------------------------------------------------ Clarify open questions (between steps 9 and 10)
+
+class ClarifyIn(BaseModel):
+    question: str = Field(min_length=3, max_length=4000)
+    outcome: Literal["answered", "not_needed"] = "answered"
+    answer: str = Field(default="", max_length=4000)
+    answered_by: str = Field(default="", max_length=200)
+    channel: Literal["", "meeting", "email", "call", "chat", "document", "other"] = ""
+    answered_on: str = Field(default="", pattern=r"^(\d{4}-\d{2}-\d{2})?$")
+    statement: str | None = Field(default=None, min_length=5, max_length=2000)
+    req_type: Literal["business", "functional", "non_functional", "constraint"] = "functional"
+
+
+@router.get("/clarifications")
+def clarifications(run_id: str, db: Session = Depends(get_db)):
+    """Clarify open questions, between Consolidate the requirements (step 9) and Approve the requirements (step 10): each feature's open
+    questions with their answers. Returns `features` (feature, questions: question, asked, answer), `open`, `answered`, `why_locked` (why
+    answers cannot be changed now, or null) and `channels`.
+    """
+    _run(db, run_id)
+    return clarify.view(db, run_id)
+
+
+@router.post("/features/{fid}/clarifications")
+def clarify_question(run_id: str, fid: str, body: ClarifyIn, db: Session = Depends(get_db), actor: str = Depends(get_actor)):
+    """Records the answer to one open question of a feature; needs the work permission. Body: `question` (as listed), `outcome` (answered or
+    not_needed), `answer` (or why it is not needed), `answered_by` (the stakeholder), `channel` (meeting, email, call, chat, document or
+    other), `answered_on` (YYYY-MM-DD) and, to add a requirement, `statement` and `req_type`. The requirement is proposed: the product
+    owner accepts or rejects it in step 10. Recording the same question again replaces the answer. No model is asked.
+    """
+    _run(db, run_id)
+    require(db, run_id, actor, "work", "record answers to open questions")
+    try:
+        c = clarify.record(db, run_id, fid, actor, question=body.question, outcome=body.outcome, answer=body.answer,
+                           answered_by=body.answered_by, channel=body.channel, answered_on=body.answered_on,
+                           statement=body.statement, req_type=body.req_type if body.statement else None)
+    except LookupError as e:
+        raise HTTPException(404, str(e)) from e
+    except clarify.CannotClarify as e:
+        raise HTTPException(409 if e.locked else 422, str(e)) from e
+    db.commit()
+    return {"id": c.id, "req_id": c.req_id, "source": clarify.source_text(c)}
+
+
+@router.delete("/clarifications/{cid}")
+def reopen_question(run_id: str, cid: str, db: Session = Depends(get_db), actor: str = Depends(get_actor)):
+    """Takes an answer back: the question is open again, and the requirement the answer added is removed."""
+    _run(db, run_id)
+    require(db, run_id, actor, "work", "reopen a question")
+    try:
+        clarify.remove(db, run_id, cid, actor)
+    except LookupError as e:
+        raise HTTPException(404, str(e)) from e
+    except clarify.CannotClarify as e:
+        raise HTTPException(409, str(e)) from e
+    db.commit()
+    return {"ok": True}

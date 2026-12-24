@@ -63,6 +63,12 @@ def test_menu_of_each_project(two):  # noqa: F811
     assert {p["id"]: p["off"] for p in put(item="gap", on=True).json()["projects"]} == {ws: ["pipeline"], more: []}
     assert put(project_ids=[two.ws], item="gap", on=False).status_code == 404       # of the other organisation
     assert put(item="nothing", on=False).status_code == 422
+    # a Delivery tab is hidden the same way, one project or all
+    assert "delivery.finance" in [t["key"] for t in two.ada.get("/api/organisation/menu").json()["tabs"]]
+    off = {p["id"]: p["off"] for p in put(project_ids=[ws], item="delivery.finance", on=False).json()["projects"]}
+    assert off == {ws: ["pipeline", "delivery.finance"], more: []}
+    assert {p["id"]: p["off"] for p in put(project_ids=[ws], item="delivery.finance", on=True).json()["projects"]} == {ws: ["pipeline"], more: []}
+    assert put(item="delivery.overview", on=False).status_code == 422          # Overview and Settings always stay
     ben = login(TestClient(two.app), "ben")
     assert put(ben, item="gap", on=False).status_code == 403
     # saving the project leaves its menu alone

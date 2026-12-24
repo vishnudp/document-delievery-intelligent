@@ -165,15 +165,17 @@ def drop_logo(db: Session = Depends(get_db), tid: str = Depends(get_tenant_id), 
 
 @router.get("/menu")
 def project_menus(db: Session = Depends(get_db), tid: str = Depends(get_tenant_id)):
-    """Lists the menu items a project can show (key, title, about) and, for every project of the organisation, which items are switched off."""
+    """Lists the menu items a project can show (key, title, about), the Delivery tabs that can be hidden one by one (`tabs`: key "delivery.<tab>",
+    title) and, for every project of the organisation, which items and tabs are switched off."""
     return {"items": [{"key": k, "title": t, "about": a, "inside": project_menu.INSIDE.get(k)} for k, t, a in project_menu.ITEMS],
+            "tabs": [{"key": f"delivery.{k}", "title": t} for k, t in project_menu.TABS],
             "projects": [{"id": w.id, "name": w.name, "archived": w.archived, "off": project_menu.whole(w.menu_off)}
                          for w in db.scalars(select(Workspace).where(Workspace.tenant_id == tid).order_by(Workspace.archived, func.lower(Workspace.name)))]}
 
 
 class MenuIn(BaseModel):
     project_ids: list[str] | None = Field(default=None, max_length=5000)      # None: every project
-    item: str = Field(max_length=20)
+    item: str = Field(max_length=40)          # a menu key, or a Delivery tab: "delivery.<tab>"
     on: bool
 
 
@@ -182,7 +184,7 @@ def switch_menu(body: MenuIn, db: Session = Depends(get_db), tid: str = Depends(
     """Switches one menu item on or off in some or all projects of the organisation. Body: `item` (menu key), `on`, and `project_ids` (omit for
     every project). Returns the menu overview as the menu endpoint does.
     """
-    if body.item not in project_menu.KEYS:
+    if body.item not in project_menu.ALL_KEYS:
         raise HTTPException(422, "There is no such menu item.")
     q = select(Workspace).where(Workspace.tenant_id == tid)
     found = list(db.scalars(q if body.project_ids is None else q.where(Workspace.id.in_(body.project_ids))))

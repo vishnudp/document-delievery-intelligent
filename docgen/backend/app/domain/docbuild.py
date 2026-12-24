@@ -291,7 +291,18 @@ def c_decisions(rf: dict) -> list[dict]:
 
 
 def c_questions(rf: dict) -> list[dict]:
-    return [bullet(q) for q in rf.get("open_questions", [])] or [para("None.")]
+    out = [bullet(q) for q in rf.get("open_questions", [])] or [para("None.")]
+    if rf.get("clarifications"):     # Clarify open questions: what was asked, the answer and who gave it, when and how
+        out.append({"type": "note", "text": "**Answered before the requirements were approved**"})
+        rejected = set(rf.get("rejected", []))
+        for c in rf["clarifications"]:
+            if c["outcome"] == "not_needed":
+                out.append(bullet(f"{c['question']} Not needed: {c['answer']}"))
+                continue
+            added = "" if not c.get("req_id") else (f" The requirement it proposed, {c['req_id']}, was rejected by the reviewer."
+                                                    if c["req_id"] in rejected else f" This adds requirement {c['req_id']}.")
+            out.append(bullet(f"{c['question']} Answer ({c['source']}): {c['answer']}{added}"))
+    return out
 
 
 def d_sections(a) -> dict[str, list[dict]]:

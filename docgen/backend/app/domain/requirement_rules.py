@@ -66,7 +66,10 @@ def meeting_questions(doc: dict) -> list[str]:
     from app.requirements import meeting_rules
     secs = doc["sections"]
     found = meeting_rules.extract("\n".join(" ".join((s["text"] or "").split()) or "-" for s in secs))
-    return [f"{q['text']} (asked in {doc['title']}, {secs[q['line'] - 1]['heading']})" for q in found["questions"]]
+    def where(line: int) -> str:     # a heading may repeat the meeting's name ("Meeting X 2026-11-14, line 5"): say it once
+        h = secs[line - 1]["heading"]
+        return h[len(doc["title"]):].lstrip(" ,") if h.startswith(doc["title"]) else h
+    return [f"{q['text']} (asked in {doc['title']}, {where(q['line'])})" for q in found["questions"]]
 
 
 def why_not_read(doc: dict) -> str | None:
@@ -240,7 +243,39 @@ def conflicts(reps: list[dict]) -> list[tuple[dict, dict]]:
                 both_rules = _STRONG.search(a["statement"]) and _STRONG.search(b["statement"])
                 if (va and vb and va != vb) or (na != nb and both_rules):
                     out.append((a, b))
+    # the same limit worded differently: "within 1 hour after a course is completed" against "within 24 hours after the course".
+    # Both give a measure of the same kind (a time, a size, a share), most of their other words are the same, and the measures differ.
+    seen = {(id(a), id(b)) for a, b in out}
+    measured = [(r, _measures(r["statement"]), _words(_VALUE.sub(lambda m: f" {_unit(m.group(2))[0]} ", r["statement"]))) for r in reps]
+    measured = [m for m in measured if m[1]]
+    for i, (a, ma, wa) in enumerate(measured):
+        for b, mb, wb in measured[i + 1:]:
+            if (id(a), id(b)) in seen or a.get("citations", [None])[:1] == b.get("citations", [None])[:1]:
+                continue
+            shared = wa & wb
+            kinds = set(ma) & set(mb)
+            if kinds and len(shared) >= 4 and len(shared) / len(wa | wb) >= 0.6 and any(ma[k] != mb[k] for k in kinds):
+                out.append((a, b))
     return out
+
+
+_UNITS = {"second": ("time", 1), "sec": ("time", 1), "minute": ("time", 60), "min": ("time", 60), "hour": ("time", 3600), "hr": ("time", 3600),
+          "day": ("time", 86400), "week": ("time", 604800), "month": ("time", 2592000), "year": ("time", 31536000),
+          "kb": ("size", 1e3), "mb": ("size", 1e6), "gb": ("size", 1e9), "%": ("share", 1), "percent": ("share", 1)}
+
+
+def _unit(u: str) -> tuple[str, float]:
+    u = u.lower().rstrip("s") if u.lower() not in ("%",) else u
+    return _UNITS.get(u, (u, 1))
+
+
+def _measures(s: str) -> dict[str, frozenset[float]]:
+    """The measures of a sentence by kind, in one unit: {"time": {3600.0}}."""
+    out: dict[str, set[float]] = defaultdict(set)
+    for v, u in _VALUE.findall(_OWN_ID.sub("", s)):
+        kind, factor = _unit(u)
+        out[kind].add(float(v) * factor)
+    return {k: frozenset(v) for k, v in out.items()}
 
 
 def choose(groups: list[list[dict]], limit: int) -> list[list[dict]]:

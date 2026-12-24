@@ -99,6 +99,11 @@ def _clean(action: Action, payload: dict) -> dict:
 def _event(db: Session, d: DiDecision, kind: str, actor: str, **detail) -> None:
     db.add(DiDecisionEvent(tenant_id=d.tenant_id, decision_id=d.id, kind=kind, actor=actor, detail=detail))
     audit(db, f"di.decision.{kind}", tenant_id=d.tenant_id, workspace_id=d.project_id, actor=actor, decision=d.id, number=d.number, what=d.action)
+    try:                    # the automation webhook (n8n, Temporal), sent after the commit; never fails the decision
+        from app.delivery.notify import decision_event
+        decision_event(db, d, kind)
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def propose(db: Session, tenant_id: str, project_id: str, action_key: str, payload: dict, *, actor: str, title: str, summary: str = "",
@@ -123,7 +128,7 @@ def propose(db: Session, tenant_id: str, project_id: str, action_key: str, paylo
     if mode == "auto":
         _carry_out(db, d, a, clean, actor, auto=True)
     else:
-        from app.delivery.meetings import notify_decision   # Teams, only when a webhook is set
+        from app.delivery.meetings import notify_decision   # Teams and Slack, only when a webhook is set
         notify_decision(db, d)
     return d
 

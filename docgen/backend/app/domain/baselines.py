@@ -53,6 +53,7 @@ def source_snapshot(db: Session, run_id: str) -> dict:
 
 
 def requirement_snapshot(db: Session, run_id: str) -> dict:
+    from app.requirements import clarify
     out = []
     for f in in_scope(db, run_id):
         rs = db.scalar(select(RequirementSet).where(RequirementSet.feature_id == f.id))
@@ -65,6 +66,11 @@ def requirement_snapshot(db: Session, run_id: str) -> dict:
                     "rejected": [r.req_id for r in db.scalars(select(Requirement).where(
                         Requirement.feature_id == f.id, Requirement.status == "rejected"))],
                     "conflicts": rs.conflicts if rs else [], "open_questions": rs.open_questions if rs else []})
+        # Clarify open questions: answered questions are decisions now; kept only when there are any, so older snapshots stay the same
+        if answers := clarify.for_snapshot(db, run_id, f.id):
+            asked = {a["question"] for a in answers}
+            out[-1]["open_questions"] = [q for q in out[-1]["open_questions"] if q not in asked]
+            out[-1]["clarifications"] = answers
     return {"features": out}
 
 

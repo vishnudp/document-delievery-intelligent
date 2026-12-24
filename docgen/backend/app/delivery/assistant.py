@@ -961,6 +961,8 @@ EXAMPLES = {
     "delivery.sprint_report": ("Generate the sprint closure report.", "Generate the quarter estimation effectiveness report.", "Generate a report.",
                                "Generate the release readiness report.", "Write the quarter report"),
     "delivery.item": ("Show DDMD-12", "Details of DDMD-4"),
+    "delivery.traceability": ("Trace DDMD-7 from requirement to production.", "Which stories have no test or deployment?", "Show the traceability hub.",
+                              "What is missing between requirements and production?"),
     "delivery.decision": ("Show decision #5", "What is decision 3 about?"),
 }
 
@@ -1132,3 +1134,31 @@ cap("analytics.query", "Counts, totals and averages (free-form analytics)", _ana
      r"\b(by|per|grouped by|broken down by|split by) (status|kind|type|assignee|owner|priority|severity|size|environment|result|month|category|action|risk|module)\b"),
     kind="analytics", weight=0.95, suggestions=("How many open bugs per priority?",), pages=("delivery/overview", "delivery/work"),
     description="Counts, totals and averages of work items, effort, deployments, test results and decisions, grouped and filtered as asked")
+
+
+def _trace(a: Ask) -> Result:
+    """The traceability hub (app/delivery/trace_hub.py): requirement → design → code → build → test → deployment → production, for the items
+    named in the question, else for what has something missing."""
+    from app.delivery import trace_hub
+    h = trace_hub.hub(a.db, a.project_id)
+    s, rows = h["summary"], h["rows"]
+    named = [r for r in rows if r["key"] in a.items] if a.items else []
+    pick = named or [r for r in rows if r["gaps"]][:15]
+    last = lambda r: r["reached"] or "nothing yet"  # noqa: E731
+    out = [{"item": r["key"], "title": r["title"][:70], "status": r["status"], "reached": last(r), "missing": ", ".join(r["gaps"]) or "–"} for r in pick]
+    if named:
+        text = "; ".join(f"{r['key']} reaches {last(r)}" + (f", missing: {', '.join(r['gaps'])}" if r["gaps"] else ", nothing missing") for r in named) + "."
+    else:
+        text = (f"{s['items']} item(s) are traced: {s.get('with_requirement', 0)} come from a requirement, {s.get('with_code', 0)} have code, "
+                f"{s.get('with_test', 0)} tests, {s.get('with_deployed', 0)} a deployment and {s.get('with_production', 0)} reached production. "
+                f"{s['with_gaps']} have something missing" + (f"; the first {len(out)} are listed" if out else "")
+                + (f". {len(s['requirements_without_story'])} approved requirement(s) have no story yet" if s["requirements_without_story"] else "") + ".")
+    return Result(text, rows=out, columns=["item", "title", "status", "reached", "missing"], as_of=_now(),
+                  definition="Each item is followed from its requirement through design, code, build, test and deployment to production; "
+                             "'missing' names the steps with nothing recorded.",
+                  sources=[{"title": "Traceability hub", "link": _link(a, "requirements"), "kind": "page"}])
+
+
+cap("delivery.traceability", "Traceability from requirement to production", _trace,
+    (r"\btrac(e|eability|ed)\b", r"\b(requirement|story) to (production|release|deployment)\b", r"\bwhere is (the )?requirement\b",
+     r"\bwhat is missing\b.*\b(requirement|story|item)\b", r"\bend to end\b.*\b(trace|requirement)\b"))

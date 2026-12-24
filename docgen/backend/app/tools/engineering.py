@@ -32,7 +32,7 @@ def add(e: Engineering) -> Engineering:
 
 
 def load() -> dict[str, Engineering]:
-    for g in ("eng_code", "eng_pipeline", "eng_operations", "eng_repos", "eng_tests", "devops_registry", "devops_k8s", "devops_flags", "prod_observability", "prod_incidents", "prod_defects"):
+    for g in ("eng_code", "eng_pipeline", "eng_operations", "eng_repos", "eng_tests", "devops_registry", "devops_k8s", "devops_flags", "prod_observability", "prod_incidents", "prod_defects", "qa_management", "design"):
         try:
             importlib.import_module(f"app.tools.{g}")
         except ModuleNotFoundError as err:

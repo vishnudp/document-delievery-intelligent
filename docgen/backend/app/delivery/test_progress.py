@@ -44,7 +44,7 @@ config.register(config.Key("qa.jira_results", "Jira status names and the test re
                            "not applicable=skipped, to do=not run, open=not run, in progress=not run", _L, "QA",
                            help="For the connector Jira test cases: name=result, separated by commas. Results: passed, failed, blocked, skipped, not run."))
 config.register(config.Key("qa.daily_digest", "Post the day's test progress to Teams after each scheduled pull", "bool", False, _L, "QA",
-                           help="Needs notify.teams_webhook. Posted at most once a day per project."))
+                           help="Needs notify.teams_webhook or notify.slack_webhook. Posted at most once a day per project."))
 
 PENDING = ("not run", "blocked", "failed")
 BLOCKING_PRIORITY = ("critical", "blocker", "highest", "high")
@@ -259,8 +259,9 @@ HEADERS = {
     "note": ("note", "notes", "comment", "comments", "remarks", "actual result"),
 }
 RESULT_WORDS = {"passed": ("pass", "passed", "ok", "success", "successful", "done"), "failed": ("fail", "failed", "failure", "error"),
-                "blocked": ("blocked", "block", "on hold"), "skipped": ("skip", "skipped", "na", "n/a", "not applicable", "deferred", "descoped"),
-                "not run": ("not run", "no run", "not executed", "pending", "to do", "todo", "open", "in progress", "")}
+                "blocked": ("blocked", "block", "on hold", "aborted"),   # aborted: an Xray run that was stopped
+                "skipped": ("skip", "skipped", "na", "n/a", "not applicable", "deferred", "descoped"),
+                "not run": ("not run", "no run", "not executed", "pending", "to do", "todo", "open", "in progress", "executing", "")}
 
 
 def _norm(s: str) -> str:
@@ -463,17 +464,13 @@ register(TestProgress())
 # ------------------------------------------------------------------ the daily notice
 
 def digest(db: Session, tenant_id: str, project_id: str, project_name: str) -> str | None:
-    """The day's progress as one Teams message, once a day, when qa.daily_digest is on and a webhook is set. Returns what was sent."""
-    import threading
-
-    import httpx
-
+    """The day's progress as one Teams and Slack message, once a day, when qa.daily_digest is on and a webhook is set. Returns what was sent."""
     from app.delivery.models import DiSource
     if not config.value(db, tenant_id, project_id, "qa.daily_digest"):
         return None
-    url = config.value(db, tenant_id, project_id, "notify.teams_webhook")
+    from app.delivery import notify
     p = active_sprint(db, project_id)
-    if not url or not str(url).startswith("https://") or p is None:
+    if not notify.chat_targets(db, tenant_id, project_id) or p is None:
         return None
     marker = db.scalar(select(DiSource).where(DiSource.project_id == project_id, DiSource.kind == "jira_tests"))
     today = date.today().isoformat()
@@ -482,5 +479,5 @@ def digest(db: Session, tenant_id: str, project_id: str, project_name: str) -> s
             return None
         marker.defaults = {**(marker.defaults or {}), "digest_on": today}
     text = f"{project_name}: {summary(report(db, tenant_id, project_id, p, date.today()))} Open Delivery → Quality and testing for the details."
-    threading.Thread(target=lambda: httpx.post(url, json={"text": text}, timeout=10), daemon=True).start()
+    notify.send(db, tenant_id, project_id, text)
     return text

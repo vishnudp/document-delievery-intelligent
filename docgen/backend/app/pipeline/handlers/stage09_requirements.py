@@ -339,6 +339,9 @@ async def run(ctx: StageContext) -> StageOutcome:
                 db.add(Requirement(run_id=ctx.run_id, feature_id=f["id"], req_id=r["req_id"], type=r["type"],
                                    statement=r["statement"], acceptance_criteria=r["acceptance_criteria"],
                                    citations=r["citations"], evidence=r["evidence"], confidence=r["confidence"]))
+            db.flush()
+            from app.requirements import clarify
+            clarify.reapply(db, ctx.run_id, f["id"])     # requirements added by answers to open questions stay
             db.commit()
         finished += 1
         st = res["stats"]

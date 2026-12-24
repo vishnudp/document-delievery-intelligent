@@ -31,6 +31,9 @@ async def run(ctx: StageContext) -> StageOutcome:
         ctx.item(f["feature_id"], f["label"], "warning" if n or not f["requirements"] else "done",
                  f"{len(f['requirements'])} requirement(s) to review" + (f", {n} conflict(s) to decide" if n else ""))
     warnings = [f"{n_conf} conflict(s) must be decided before approval."] if n_conf else []
+    if out["open_questions"]:     # not a blocker: they reach the documents as open questions
+        warnings.append(f"{out['open_questions']} open question(s) have no answer yet. Record the answers in Clarify open questions, "
+                        "or they appear in the documents as open questions.")
     if not out["requirements"]:
         warnings.append("There are no requirements: these documents are based on code and notes only.")
     return StageOutcome(output=out, warnings=warnings, awaiting=True)

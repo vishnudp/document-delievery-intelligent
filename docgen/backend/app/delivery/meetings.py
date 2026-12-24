@@ -17,10 +17,8 @@ from __future__ import annotations
 
 import logging
 import re
-import threading
 from datetime import date, datetime
 
-import httpx
 from fastapi import HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -323,18 +321,8 @@ governance.register(governance.Action("meeting.actions", "Turn action items of a
 # ------------------------------------------------------------------ notifications
 
 def notify_decision(db: Session, d) -> None:
-    """Tell a Teams channel that a decision waits. Never blocks the request and never fails it."""
-    try:
-        url = config.value(db, d.tenant_id, d.project_id, "notify.teams_webhook")
-    except Exception:  # noqa: BLE001
+    """Tell the project's Teams and Slack channels that a decision waits (app/delivery/notify.py). Never blocks or fails the request."""
+    if d.status not in governance.OPEN:
         return
-    if not url or not str(url).startswith("https://") or d.status not in governance.OPEN:
-        return
-    text = f"Decision #{d.number} waits: {d.title} (risk {d.risk}). Open Delivery → Decisions to decide."
-
-    def send():
-        try:
-            httpx.post(url, json={"text": text}, timeout=10)
-        except httpx.HTTPError as e:
-            log.warning("Teams notification failed: %s", e)
-    threading.Thread(target=send, daemon=True).start()
+    from app.delivery import notify
+    notify.send(db, d.tenant_id, d.project_id, f"Decision #{d.number} waits: {d.title} (risk {d.risk}). Open Delivery → Decisions to decide.")
