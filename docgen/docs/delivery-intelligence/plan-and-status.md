@@ -227,3 +227,15 @@ Open the app locally (http://localhost:5173). The demo accounts all have the pas
 Everything that happened is listed in **Organisation → Activity** with actions starting with `di.`.
 
 A demo project from before 19 December gets the new data with `cd backend && .venv/bin/python -m app.delivery.demo --extend`. To start again with fresh data, delete the demo project in **Projects** and run `cd backend && .venv/bin/python -m app.delivery.demo` while the backend runs.
+
+## 21 to 24 December 2026
+
+| Item | Status |
+|---|---|
+| Xray and Zephyr test results (QA Intelligence) | Built; mock data until credentials are set |
+| Slack notices beside Teams; signed webhooks to n8n or Temporal after each decision event | Built |
+| Figma and Miro design links | Built |
+| Traceability hub (Delivery → Requirements), and the assistant's answer | Built |
+| Delivery tabs hidden per project (Organisation → Menu → Delivery tabs) | Built |
+| Pilot project *Learning Portal* with the whole cycle (`backend/scripts/seed_learning_portal.py`) | Added to the working database |
+| Live Jira, Confluence and GitHub (code, issues, Actions, Dependabot) | Connected and checked, read only |

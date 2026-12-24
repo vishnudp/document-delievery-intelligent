@@ -1,38 +1,54 @@
 flowchart TB
   subgraph USERS["People, by role"]
     direction LR
+    U0["Product owner, business analyst"]
     U1["Documentation lead, reviewers"]
-    U3["Administrators of the<br/>organisation and the platform"]
     U2["Delivery manager, project manager,<br/>team member, QA lead, release manager"]
+    U3["Administrators of the<br/>organisation and the platform"]
   end
-  subgraph SRC1["Sources of the pipeline"]
-    S1["Jira, Confluence, GitHub,<br/>Swagger, Postman, files"]
+  subgraph SRC["Sources (read only; live when credentials are set, else labelled mock data)"]
+    direction LR
+    S1["Jira, Confluence, GitHub,<br/>Swagger, Postman, Word, PDF, meeting notes"]
+    S2["Spreadsheets, timesheets, SonarQube, CI/CD,<br/>Xray, Zephyr, Figma, Miro, ServiceNow, monitoring"]
   end
-  subgraph SRC2["Sources of delivery"]
-    S2["Platform-native records now;<br/>spreadsheets, Jira, timesheets,<br/>SonarQube, CI/CD, Teams later"]
-  end
-  subgraph V1["Vertical 1: Documentation pipeline"]
-    P1["19 steps, gates A to E"] --> P2["Requirements, code and API analysis"] --> P3["Documents with versions and diagrams"] --> P4["Docs site, Confluence, pull request"]
+  subgraph V0["Vertical 1: Requirement Intelligence"]
+    R1["Inputs and their approval"] --> R2["Consolidate the requirements:<br/>contradictions, open questions"] --> R3["Clarify open questions:<br/>answer, who, when, how"] --> R4["Requirement baseline<br/>(approval)"] --> R5["BRD, PRD, FRS,<br/>signed off"]
   end
   subgraph V2["Vertical 2: Delivery Intelligence"]
-    D1["Project Data Hub: periods, work items,<br/>effort, dependencies, provenance"] --> D2["Agents: data health now;<br/>estimation, delivery, QA, release later"]
+    D1["Project Data Hub: periods, work items,<br/>effort, tests, builds, deployments, incidents"] --> D2["Agents and rules: estimation, delivery,<br/>QA, release, engineering, production"]
     D2 -->|"proposals"| D3["Decision and Approval Register"]
     D4["Workflows: agent, condition<br/>and approval steps"] --> D2
     D3 -->|"approved actions only"| D1
+    D5["Traceability hub: requirement → design → code<br/>→ build → test → deployment → production"]
+    D1 --> D5
+  end
+  subgraph V1["Vertical 3: Documentation pipeline"]
+    P1["19 steps, gates A to E"] --> P2["Requirements, code and API analysis"] --> P3["Documents with versions and diagrams"] --> P4["Docs site, Confluence, pull request"]
+    P4 --> P5["Continuous documentation:<br/>change impact, update proposals"]
+  end
+  subgraph A["One shared assistant"]
+    A1["Questions and actions for every part,<br/>within each person's permissions"]
   end
   subgraph F["Shared foundation"]
     direction LR
     F1["Organisations,<br/>business units, plans"]
     F2["Accounts, roles, permissions,<br/>guard before every request"]
     F3["Inherited settings<br/>with origin and locks"]
-    F4["Audit, jobs, scheduler"]
+    F4["Audit, jobs, scheduler,<br/>Teams and Slack notices, signed webhooks"]
     F5["Model router with guard,<br/>local models only"]
   end
+  U0 --> R1
   U1 --> P1
   U2 --> D1
   U3 --> F1
+  S1 --> R1
   S1 --> P1
   S2 --> D1
-  D2 -.->|"reports through the DocumentRequest contract, phase 5"| P3
+  R5 -->|"backlog proposal, approved in the register"| D3
+  R4 -.->|"requirement IDs"| D5
+  D2 -.->|"reports through the DocumentRequest contract"| P3
+  A1 -.-> V0
+  A1 -.-> V2
+  A1 -.-> V1
   P4 ~~~ F2
   D3 ~~~ F3

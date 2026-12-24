@@ -585,6 +585,12 @@ States of a version: `draft`, `changes_requested`, `approved`, `published`, `sup
 
 Requirement IDs have the form `<feature>-FR-001`, with BR, FR, NFR or CON.
 
+### Clarifications (migration 0043)
+
+`clarifications`: one answer to one open question of a feature in a run. Columns: `run_id`, `feature_id`, `question` (the text as step 9 listed it; the key that keeps answers when step 9 runs again), `outcome` (answered or not_needed), `answer`, `answered_by`, `channel` (meeting, email, call, chat, document, other), `answered_on`, `statement` and `req_type` (the requirement an answer adds), `req_id` (its ID, given when it is added), `recorded_by`, `created_at`. The requirement snapshot of step 10 leaves answered questions out of `open_questions` and adds `clarifications` (only when there are any, so older snapshots keep their fingerprint).
+
+API (`app/api/outputs.py`): `GET /api/runs/{run}/clarifications`; `POST /api/runs/{run}/features/{fid}/clarifications` (permission *work*; 409 once the requirements are approved); `DELETE /api/runs/{run}/clarifications/{id}`.
+
 ## 9. API
 
 All addresses start with `/api`. The session cookie identifies the person. `{ws_id}` is a project, `{run_id}` a run, `{fid}` a feature in a run, `{mid}` a master feature. Bodies and answers are JSON unless the address ends in a file name.

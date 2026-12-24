@@ -43,6 +43,21 @@ flowchart LR
   D --> R
 ```
 
+## Requirement runs (Requirement Intelligence)
+
+The same engine runs a second kind of run, *requirements*, for the product team (`PipelineRun.kind`, migration 0042). It needs no code: steps 11 and 12 are passed over, and the 17 remaining steps are shown as 11 stages (`app/pipeline/stages.py`, `_REQUIREMENT_STAGES`). Between *Consolidate the requirements* (step 9) and *Approve the requirements* (step 10) people record the answers to the open questions (*Clarify open questions*, `app/requirements/clarify.py`, migration 0043); no model is asked there.
+
+```mermaid
+flowchart LR
+  I["Inputs: meetings, Word and PDF,<br/>Confluence, Jira"] --> A["Approve the inputs<br/>(gate)"] --> R["Read and consolidate:<br/>requirements, contradictions,<br/>open questions"]
+  R --> C["Clarify open questions:<br/>answer, who, when, how;<br/>may add a requirement"]
+  C --> B["Approve the requirements<br/>(gate): baseline"]
+  B --> W["Write BRD, PRD, FRS<br/>and check them"] --> S["Sign off (gate)"] --> H["Hand over: backlog proposal<br/>in the Decision register"]
+  C -. "answers kept when step 9 runs again" .-> R
+```
+
+What changed after a discussion (reworded or added requirements, answered questions, decided contradictions) is marked in the documents and listed above them from the run's records (`frontend/src/components/DiscussionLog.tsx`), so documents written before also show it.
+
 ## Five ideas behind the design
 
 1. **People approve, the app prepares.** Sources, requirements, the analysis, documents and publication each have a gate.

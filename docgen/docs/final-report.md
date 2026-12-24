@@ -1,6 +1,6 @@
 # Final report: all master prompts
 
-State: 20 December 2026. This report covers the three master prompts:
+State: 24 December 2026 (sections 1 to 6 as of 20 December; section 7 adds 21 to 24 December). This report covers the three master prompts:
 
 1. **Delivery Intelligence**: the platform master prompt, with its phases 0 to 6 and the 30 phase points.
 2. **The assistant (chatbot)**: the master prompt for one assistant for every part of the platform, with its 21 sections, phases C1 to C6, and the advanced items.
@@ -34,10 +34,7 @@ Everything the three master prompts asked for is built at the basic level. Today
   - token use and cost in the admin view;
   - a circuit breaker and a bounded queue.
 
-Two things stay open, and both need you:
-
-- The real systems are not connected yet. There are no credentials on the server, so every connector uses labelled demonstration data.
-- `docgen` is not in Git.
+Since then (section 7): Requirement Intelligence as its own vertical, the roadmap items, usability work, and a pilot project with the whole cycle. Jira, Confluence and GitHub are now connected live and checked (read only). `docgen` gets its own Git repository when the code moves.
 
 Everything else is built, including the advanced level of Delivery (section 2.4), the assistant (section 3.4) and the platform (section 4a).
 
@@ -205,9 +202,49 @@ Steps to test by hand: `delivery-intelligence/plan-and-status.md` (rows 44–50 
 
 | Item | Why, and what is next |
 |---|---|
-| Real connections (Jira, Confluence, GitHub, SonarQube, Azure DevOps, ServiceNow, Jenkins, GitLab, HR) | No credentials on the server. Set them in `backend/.env` (`.env.example` lists them); each connector then says *live* |
-| `docgen` in Git | Not committed (decision D1 is open) |
+| Real connections | Jira, Confluence and GitHub (code, issues, Actions, Dependabot) are live and pass their checks (24 December, read only). SonarQube, Azure DevOps, ServiceNow, Jenkins, GitLab, Xray, Zephyr, Figma, Miro, Slack and HR have no credentials yet: set them in `backend/.env` (`.env.example` lists them) |
+| `docgen` in Git | It gets its own repository when the code moves |
 | ngrok | Off, as you decided; it showed yesterday's version |
 | Advanced level, delivery | Built (section 2.4) |
 | Advanced level, assistant | Built (section 3.4) |
 | Advanced level, platform | Built except Git (section 4a) |
+
+## 7. 21 to 24 December
+
+### 7.1 Requirement Intelligence (its own vertical)
+
+- A pipeline run of kind *requirements*: 11 stages for a product team (steps 11 and 12 passed over), from the inputs to the BRD, PRD and FRS and the hand-over to Delivery.
+- Inputs: meeting notes (with their requirement lines and questions), Word and PDF files, Confluence pages, Jira issues; read by rules in quick mode, without a model.
+- **Clarify open questions** (between *Consolidate* and *Approve the requirements*; migration `0043_clarifications`): each answer with who gave it, when and how; an answer can add a requirement, which the product owner then reviews; answers survive a rerun of consolidation.
+- Contradictions now also catch the same limit worded differently ("within 1 hour" against "within 24 hours", in one unit).
+- **What changed after discussion:** reworded and added requirements, answered questions and decided contradictions are yellow in the review, in Clarify and in the documents; above the BRD, PRD, FRS and SRS a box lists each with the earlier wording, who and why.
+- Hand-over: the backlog is proposed through the register; step 11c shows how many requirements have a story and links each signed document.
+
+### 7.2 Roadmap items
+
+| Item | Built |
+|---|---|
+| QA Intelligence: Xray and Zephyr | Connectors that bring test results into the test progress (`app/tools/qa_management.py`, `app/delivery/intel/qa_management.py`) |
+| Slack | Notices to Slack beside Teams (`app/delivery/notify.py`) |
+| Figma and Miro | Design links on work items and requirements (`app/tools/design.py`, `app/delivery/intel/design.py`) |
+| Temporal / n8n | Decision events sent to a workflow engine as signed webhooks after commit (`X-Docgen-Signature`, HMAC SHA-256) |
+| Shared traceability hub | Requirement → design → code → build → test → deployment → production for each item, with what is missing (`app/delivery/trace_hub.py`, Delivery → Requirements); the assistant answers it too ("Trace DDMD-7 from requirement to production") |
+
+### 7.3 Usability
+
+Home: *First steps*, *My work* and *Waiting for me* by role, compact view; glossary with hover help; demo walkthrough; Delivery tabs that can be hidden per project; time left and "tell me when it's done" on long steps; empty states that say what to do; previews of documents and meeting notes in a side panel; one style for Preview, Download and Close.
+
+### 7.4 Pilot project with the whole cycle
+
+`backend/scripts/seed_learning_portal.py` adds *Learning Portal* through the app's own API, without a model: 15 requirements (from a Word file with ad-hoc requests and a meeting), 2 clarified or reworded, BRD/PRD/FRS signed off; 2 sprints, 15 stories, 18 tasks (5 ad hoc), 40 QA bugs with their status, test cases, environments, builds, deployments and incidents; 9 technical documents from code; the docs site. Six accounts, one per role (lp.admin, lp.po, lp.pm, lp.dev, lp.qa, lp.viewer), show what each role sees. Added to the working database on 24 December, after a backup.
+
+### 7.5 Tests and checks (24 December)
+
+| Run | Result |
+|---|---|
+| Requirement runs, clarify, contradictions (`test_requirements_pipeline`, `test_clarify_questions`, `test_quick_requirements`, `test_steps3_10`) | All passed |
+| Roadmap connectors and traceability, with the assistant's answer (`test_roadmap_connectors`) | 4 passed |
+| Assistant and continuous documentation (`test_assistant*`, `test_docops*`) | 75 passed |
+| Frontend | Type check clean; app and docs built |
+| In a browser, on a copy of the working database | Learning Portal by role: hand-over, side panel, discussion box, docs site; no page errors |
+| Live connections (read only) | Jira, Confluence, GitHub, GitHub code, issues, Actions, Dependabot: all pass |

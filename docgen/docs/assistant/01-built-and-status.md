@@ -185,3 +185,7 @@ Done earlier on 20 December: streaming (SSE), embeddings with `nomic-embed-text`
 | S6 | Shared code in `app/core` (D2) | Settings, the register, the load control and the figure checks are in `app/core`; `app/delivery/config.py`, `app/delivery/governance.py` and `app/assistant/load.py` remain as aliases |
 
 Tests: `tests/test_assistant_advanced.py` (9). Routing gold set: 142 of 142 (6 analytics questions added).
+
+## 24 December 2026
+
+- New capability `delivery.traceability` ("Trace DDMD-7 from requirement to production", "Which stories have no test or deployment?"): answers from the traceability hub (`app/delivery/trace_hub.py`) what each item reached and what is missing. Read only, permission *see*. Test: `tests/test_roadmap_connectors.py`. Routing tests: 75 passed with it.
