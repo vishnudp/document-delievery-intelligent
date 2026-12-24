@@ -11,6 +11,6 @@ const L = require("./lib.cjs");
     marks: [{ sel: "main button", text: "Features from Jira", n: 1, pad: 3 }, { sel: "main [data-q]", n: 2, pad: 3 }, { sel: "main [data-r]", n: 3, pad: 3, wide: true }, { sel: "main [data-fj] button", re: "^Create documents", n: 4, pad: 3 }] });
   await p.locator("main [data-fj] button", { hasText: "Create documents" }).click(); await p.waitForTimeout(6000);
   console.log(p.url());
-  await p.screenshot({ path: "/home/vishnu/docgen-help-shots/out/_p.png", fullPage: true });
+  await p.screenshot({ path: "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out/_p.png", fullPage: true });
   await L.done();
 })().catch((e) => { console.error(e); process.exit(1); });

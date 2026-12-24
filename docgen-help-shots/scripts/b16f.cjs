@@ -16,6 +16,6 @@ const L = require("./lib.cjs");
     await p.locator("main button", { hasText: /^Save$/ }).click(); await p.waitForTimeout(1500);
   };
   await add("CI/CD (GitHub Actions)", "Deployments (GitHub Actions)", [["Repository", "example-org/learn-portal"], ["Workflow", "deploy.yml"], ["Environments by run name", "deploy-stg=staging, deploy-prod=production"]], "Every hour", "d19b-connector-form");
-  await p.screenshot({ path: "/home/vishnu/docgen-help-shots/out/_p.png", fullPage: true });
+  await p.screenshot({ path: "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out/_p.png", fullPage: true });
   await L.done();
 })().catch((e) => { console.error(e); process.exit(1); });

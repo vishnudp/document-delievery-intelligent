@@ -11,7 +11,7 @@ const L = require("./lib.cjs");
     await p.locator("main label", { hasText: d }).locator("input").click(); await p.waitForTimeout(1500); }
   await p.locator("main button", { hasText: "Confirm documents" }).click(); await p.waitForTimeout(8000);
   for (let i = 0; i < 60; i++) { const t = await p.locator("main").innerText(); if (!/Running for/.test(t)) break; await p.waitForTimeout(5000); }
-  await p.screenshot({ path: "/home/vishnu/docgen-help-shots/out/_p.png", fullPage: true });
+  await p.screenshot({ path: "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out/_p.png", fullPage: true });
   console.log((await p.locator("main").innerText()).slice(0, 3000));
   await L.done();
 })().catch((e) => { console.error(e); process.exit(1); });

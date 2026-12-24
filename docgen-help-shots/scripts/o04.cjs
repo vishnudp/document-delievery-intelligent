@@ -5,7 +5,7 @@ const L = require("./lib.cjs");
   await p.locator("main button", { hasText: "Add organisation" }).click(); await p.waitForTimeout(1500);
   const f = p.locator("dialog[open], [role=dialog]").first();
   await f.locator("input:not([type]), input[type=text]").nth(0).fill("Northwind");
-  await f.locator("input[type=file]").first().setInputFiles("/home/vishnu/docgen-help-shots/files/logo2.png");
+  await f.locator("input[type=file]").first().setInputFiles("/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/files/logo2.png");
   await f.locator("input[placeholder='At least 10 characters']").fill("Demo-pass-2026");
   const texts = f.locator("input:not([type]), input[type=text]"); const n = await texts.count();
   for (let i = 0; i < n; i++) { const lab = await texts.nth(i).evaluate(e => e.closest("label")?.innerText.split("\n")[0] || ""); if (lab === "User name") await texts.nth(i).fill("nw.admin"); if (lab === "Display name") await texts.nth(i).fill("Northwind admin"); }
@@ -23,7 +23,7 @@ const L = require("./lib.cjs");
     const a = all.find(e => e.children.length === 0 && e.textContent.trim() === "Models it may use"); const b = [...document.querySelectorAll("dialog button, [role=dialog] button")].find(e => e.textContent.trim() === "Add organisation");
     a.scrollIntoView(); const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); const dl = (document.querySelector("dialog[open]") || document.querySelector("[role=dialog]")).getBoundingClientRect();
     return { x: Math.max(0, dl.left), y: ra.top - 16, width: dl.width, height: rb.bottom - ra.top + 36 }; });
-  await p.screenshot({ path: "/home/vishnu/docgen-help-shots/out/12c-add-model.png", clip: box2 });
+  await p.screenshot({ path: "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out/12c-add-model.png", clip: box2 });
   await d.locator("button, a", { hasText: /^Cancel$/ }).first().click(); await p.waitForTimeout(800);
   await d.locator("button", { hasText: /^Add organisation$/ }).click(); await p.waitForTimeout(3000);
   console.log((await p.locator("main").innerText()).slice(0, 800));

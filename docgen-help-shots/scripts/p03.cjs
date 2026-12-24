@@ -10,6 +10,6 @@ const L = require("./lib.cjs");
     marks: [{ sel: "main [data-q]", n: 1, pad: 3 }, { sel: "main [data-jl]", n: 2, pad: 3, side: "right" }] });
   await p.locator("main button", { hasText: "Features from Jira" }).click(); await p.waitForTimeout(3000);
   console.log(await p.evaluate(() => [...document.querySelectorAll("main label, main input[type=checkbox], main button")].filter(e => e.offsetParent).map(e => e.tagName + " | " + (e.getAttribute("aria-label") || e.textContent).trim().slice(0, 60)).join("\n")));
-  await p.screenshot({ path: "/home/vishnu/docgen-help-shots/out/_p.png" });
+  await p.screenshot({ path: "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out/_p.png" });
   await L.done();
 })().catch((e) => { console.error(e); process.exit(1); });

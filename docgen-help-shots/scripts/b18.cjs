@@ -2,7 +2,7 @@ const L = require("./lib.cjs");
 (async () => {
   const p = await L.page("demo.pm", { width: 1280, height: 900 }, 1.5);
   await L.go(p, "ws-{ws}/delivery/import", 3000);
-  await p.locator("main input[aria-label='Effort file']").setInputFiles("/home/vishnu/docgen-help-shots/files/effort.csv"); await p.waitForTimeout(3000);
+  await p.locator("main input[aria-label='Effort file']").setInputFiles("/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/files/effort.csv"); await p.waitForTimeout(3000);
   await p.evaluate(() => { for (const h of document.querySelectorAll("main h2")) { const t = h.textContent.trim();
     if (t === "Connectors" || t.startsWith("Write back")) h.parentElement.style.display = "none";
     if (t === "Conflicts") { let n = h.nextElementSibling; while (n && n.tagName !== "TABLE" && !n.querySelector("table")) n = n.nextElementSibling; n && n.setAttribute("data-cfl", 1); } }

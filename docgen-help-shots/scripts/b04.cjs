@@ -8,6 +8,6 @@ const L = require("./lib.cjs");
   await p.locator("main button", { hasText: /^\s*Propose$/ }).click(); await p.waitForTimeout(2500);
   console.log((await p.locator("main .notice").allTextContents()).join(" | ").slice(0, 300));
   await L.go(p, "ws-{ws}/delivery/decisions", 3000);
-  await p.screenshot({ path: "/home/vishnu/docgen-help-shots/out/_a.png", fullPage: true });
+  await p.screenshot({ path: "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out/_a.png", fullPage: true });
   await L.done();
 })().catch((e) => { console.error(e); process.exit(1); });

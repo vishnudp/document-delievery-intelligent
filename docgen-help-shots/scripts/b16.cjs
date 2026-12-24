@@ -21,6 +21,6 @@ const L = require("./lib.cjs");
   for (const n of ["Deployments (GitHub Actions)", "Code quality", "Jenkins deploys", "HR system (leave)"]) {
     await p.locator("main tr", { hasText: n }).locator("button", { hasText: "Pull now" }).click(); await p.waitForTimeout(2500); }
   await p.locator("main tr", { hasText: "Deployments (GitHub Actions)" }).locator("button", { hasText: "Test" }).click(); await p.waitForTimeout(2500);
-  await p.screenshot({ path: "/home/vishnu/docgen-help-shots/out/_p.png", fullPage: true });
+  await p.screenshot({ path: "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out/_p.png", fullPage: true });
   await L.done();
 })().catch((e) => { console.error(e); process.exit(1); });

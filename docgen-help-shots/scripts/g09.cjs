@@ -12,7 +12,7 @@ const L = require("./lib.cjs"); const G = require("./g05.cjs");
     return { x: Math.max(0, body.left - 16), y: ra.top - 16, width: Math.min(800, body.width + 32), height: rb.top - ra.top + 4 }; });
   console.log(JSON.stringify(box));
   await p.mouse.move(2, 2); await p.waitForTimeout(800);
-  await p.screenshot({ path: "/home/vishnu/docgen-help-shots/out/11e-manual.png", clip: box });
+  await p.screenshot({ path: "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out/11e-manual.png", clip: box });
   console.log("shot 11e-manual");
   await L.done();
 })().catch((e) => { console.error(e); process.exit(1); });

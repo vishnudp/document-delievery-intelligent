@@ -8,6 +8,6 @@ const L = require("./lib.cjs");
   await p.locator("main [data-srs] button", { hasText: /^Edit$/ }).click(); await p.waitForTimeout(3000);
   const d = p.locator("dialog[open], [role=dialog]").first();
   console.log((await d.innerText()).slice(0, 1200));
-  await p.screenshot({ path: "/home/vishnu/docgen-help-shots/out/_p.png" });
+  await p.screenshot({ path: "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out/_p.png" });
   await L.done();
 })().catch((e) => { console.error(e); process.exit(1); });

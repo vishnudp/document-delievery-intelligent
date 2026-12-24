@@ -13,4 +13,4 @@ for r in rows:
     for i,(n,im) in enumerate(r):
         d.text((i*(W+10)+4,y+4),n,fill='red'); out.paste(im,(i*(W+10),y+20))
     y+=max(im.height for _,im in r)+24
-out.save('/home/vishnu/docgen-help-shots/out/_sheet.png')
+out.save('/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out/_sheet.png')

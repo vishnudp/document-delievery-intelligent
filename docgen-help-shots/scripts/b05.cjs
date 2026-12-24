@@ -20,6 +20,6 @@ const L = require("./lib.cjs");
   await p.locator("main button", { hasText: "Approve the changed version" }).click(); await p.waitForTimeout(2500);
   await p.locator("main button", { hasText: /^Carried out$/ }).click(); await p.waitForTimeout(2000);
   await p.locator("main").getByText("Scope of Sprint 3: +2 / −1", { exact: false }).first().click(); await p.waitForTimeout(2000);
-  await p.screenshot({ path: "/home/vishnu/docgen-help-shots/out/_a.png", fullPage: true });
+  await p.screenshot({ path: "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out/_a.png", fullPage: true });
   await L.done();
 })().catch((e) => { console.error(e); process.exit(1); });

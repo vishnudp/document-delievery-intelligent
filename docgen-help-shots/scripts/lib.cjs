@@ -1,7 +1,7 @@
 const { chromium } = require("/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen/playwright/node_modules/playwright-core");
 const fs = require("fs");
 const BASE = process.env.BASE || "http://localhost:5191";
-const OUT = "/home/vishnu/docgen-help-shots/out";
+const OUT = "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out";
 const WS = process.env.WS ? process.env.WS : fs.existsSync(__dirname + "/ws.txt") ? fs.readFileSync(__dirname + "/ws.txt", "utf8").trim() : "";
 let browser; const ctxs = {};
 async function page(user, vp, scale) {

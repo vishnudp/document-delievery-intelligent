@@ -1,5 +1,5 @@
 const L = require("./lib.cjs");
-const OUT = "/home/vishnu/docgen-help-shots/out";
+const OUT = "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out";
 async function ask(p, q) {
   const inp = p.locator("aside.as-panel input[aria-label='Your question']");
   await inp.waitFor({ state: "visible" }); await inp.fill(q); await inp.press("Enter");

@@ -11,7 +11,7 @@ const L = require("./lib.cjs");
   await L.shoot(p, "01b-new", { clip: { from: ["main h1"], to: ["main button", "Create project"], pad: 30, padB: 30 },
     marks: [{ sel: "main input[placeholder^='e.g. Citizen']", n: 1, pad: 3 }, { sel: "main [data-rel]", n: 2, pad: 3 }, { sel: "main button", text: "Create project", n: 3, pad: 3 }] });
   await p.locator("main button", { hasText: "Create project" }).click(); await p.waitForTimeout(4000);
-  await p.screenshot({ path: "/home/vishnu/docgen-help-shots/out/_p.png", fullPage: true });
+  await p.screenshot({ path: "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out/_p.png", fullPage: true });
   console.log(p.url());
   await L.done();
 })().catch((e) => { console.error(e); process.exit(1); });

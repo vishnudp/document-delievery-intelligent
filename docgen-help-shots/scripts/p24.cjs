@@ -16,7 +16,7 @@ const L = require("./lib.cjs");
   const href = await p.locator("main a", { hasText: /^Open docs site/ }).first().getAttribute("href"); console.log("href", href);
   const pop = await p.context().newPage(); await pop.setViewportSize({ width: 1475, height: 950 });
   await pop.goto(new URL(href, p.url()).href, { waitUntil: "domcontentloaded" }); await pop.waitForTimeout(5000); console.log("docs url", pop.url());
-  await pop.screenshot({ path: "/home/vishnu/docgen-help-shots/out/09b-docs.png" });
+  await pop.screenshot({ path: "/home/vishnu/ai-projects-repo/igot-docgen-delievery-intelligent/docgen-help-shots/out/09b-docs.png" });
   console.log((await pop.locator("body").innerText()).slice(0, 600));
   await L.done();
 })().catch((e) => { console.error(e); process.exit(1); });
