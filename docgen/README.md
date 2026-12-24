@@ -1,12 +1,14 @@
 # iGOT documentation pipeline
 
-The app has two verticals on one foundation. [Both together, with one diagram](docs/README.md).
+The app has three verticals on one foundation, and one shared assistant. [All three together, with one diagram](docs/README.md).
 
-| | Documentation pipeline | Delivery Intelligence |
-|---|---|---|
-| What it does | Approved sources to reviewed documents, 19 steps, gates A to E | Periods, work, effort and dependencies in one model; data health; every change decided in a register |
-| How to use | [Guide](frontend/src/guide/how-to-use.md) (Help, "Documentation pipeline") | [Guide](frontend/src/guide/delivery/how-to-use.md) (Help, "Delivery Intelligence") |
-| How it is built | [Architecture](docs/documentation-pipeline/architecture.md), with requirements, context diagrams, HLD and LLD | [Architecture](docs/delivery-intelligence/README.md), with LLD, plan and progress |
+| | Requirement Intelligence | Delivery Intelligence | Documentation pipeline |
+|---|---|---|---|
+| What it does | Meetings, files, Confluence and Jira to an approved requirement baseline (contradictions decided, open questions clarified), then BRD, PRD and FRS and the Delivery backlog | Periods, work, effort, tests, builds, deployments and incidents in one model; estimation, QA, release and production insight; traceability from requirement to production; every change decided in a register | Approved sources to reviewed documents, 19 steps, gates A to E; docs site; continuous documentation |
+| How to use | [Guide](frontend/src/guide/agile-cycle.md) (Help, "The complete cycle, step by step") | [Guide](frontend/src/guide/delivery/how-to-use.md) (Help, "Delivery Intelligence") | [Guide](frontend/src/guide/how-to-use.md) (Help, "Documentation pipeline") |
+| How it is built | A pipeline run of kind *requirements*: [architecture](docs/documentation-pipeline/architecture.md), `backend/app/requirements` | [Architecture](docs/delivery-intelligence/README.md), with LLD, plan and progress | [Architecture](docs/documentation-pipeline/architecture.md), with requirements, context diagrams, HLD and LLD |
+
+**A pilot project with the whole cycle:** `cd backend && .venv/bin/python -m scripts.seed_learning_portal` adds the project *Learning Portal* (requirements, delivery and documentation) and six accounts, one per role, through the app's own API. It asks no model and uses the built-in mock data of Jira, Confluence and GitHub. Back up the database first; the script stops when the project exists.
 
 **What it can do:** [a short overview](frontend/src/guide/what-it-can-do.md). Delivery Intelligence is on by default for the installation (`DELIVERY_INTELLIGENCE=true`) and off for each project until it is switched on.
 
@@ -224,7 +226,7 @@ Every request to a model is recorded in `llm_calls` with its tokens, what it was
 
 ## Known limits of this delivery
 
-* The database is brought up to date by Alembic migrations when the app starts. Make a backup of it before an update.
+* The database is brought up to date by Alembic migrations when the app starts (the newest is `0043_clarifications`). Make a backup of it before an update.
 * Jobs run in-process. For several API replicas, swap `app/pipeline/jobs.py` for Celery/RQ/Arq; the engine already persists state.
 * Accounts have a user name and a password. Sign-in with the organisation's SSO is prepared, but cannot be used yet.
 * The app is ready for a pilot. The checklist for its approval, and the work for enterprise use after it, are in [enterprise readiness](docs/documentation-pipeline/enterprise-readiness.md).
