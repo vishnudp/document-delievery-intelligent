@@ -1,7 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { di, type ReqCoverage } from "../delivery/client";
+import { DocumentPreview } from "../components/DocumentPreview";
+import type { DocMeta } from "../types";
 import { api } from "../api";
 import { StageShell, type StepProps } from "../components/StageShell";
 import { GAP_VIEW } from "../components/Stepper";
+import { CtaLabel } from "../components/FullScreen";
 
 interface Report {
   features: { name: string; documents: { code: string; title: string; version: number; status: string; citations: number; unknowns: number; stale: boolean }[] }[];
@@ -17,6 +21,20 @@ export function Stage18Complete(props: StepProps) {
   const [state, setState] = useState<string | null>(null);
   const [conflict, setConflict] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // requirement runs: is the backlog of this run in Delivery already? (a reader of Delivery may not see it: then the button stays)
+  const [cov, setCov] = useState<ReqCoverage | null>(null);
+  const handing = props.runKind === "requirements" && props.stage?.status === "completed";
+  useEffect(() => {
+    if (handing) di.requirementsSummary(props.workspaceId).then((s) => setCov(s.coverage ?? null)).catch(() => setCov(null));
+  }, [handing, props.workspaceId]);
+  // the documents of the run, to open each one from the list below
+  const [docs, setDocs] = useState<DocMeta[]>([]);
+  const [open, setOpen] = useState<DocMeta | null>(null);
+  useEffect(() => {
+    if (props.stage?.status === "completed") api.documents(props.runId).then((d) => setDocs(d.documents)).catch(() => setDocs([]));
+  }, [props.runId, props.stage?.status]);
+  const docOf = (code: string, version: number) => docs.find((x) => x.code === code && x.version === version) ?? docs.find((x) => x.code === code);
+  const inDelivery = cov && cov.run_id === props.runId && cov.with_story > 0 ? cov : null;
   const pr = r?.publication;
   async function refresh() {
     setBusy(true);
@@ -31,12 +49,15 @@ export function Stage18Complete(props: StepProps) {
     <StageShell {...props} nextTitle="Monitor source changes">
       {props.runKind === "requirements" && props.stage?.status === "completed" && (
         <div className="notice handover">
-          <p><strong>Hand over to Delivery.</strong> Propose the Delivery backlog from the requirements approved in this run: an epic for each product
-            area and a story for each requirement, with its acceptance criteria. Nothing is created until somebody who may approve delivery decisions
-            approves it in Decisions.</p>
-          <div className="actions">
-            <a className="button" href={`#ws-${props.workspaceId}/delivery/requirements`}>Propose the Delivery backlog</a>
-            <a className="link" href={api.reportUrl(props.runId)}>Download the completion report</a>
+          {inDelivery ? <p><strong>Handed over to Delivery.</strong> {inDelivery.with_story} of {inDelivery.requirements} approved requirements have a story
+            in the Delivery backlog{inDelivery.without_story.length ? `; ${inDelivery.without_story.length} have none yet` : ""}.</p>
+            : <p><strong>Hand over to Delivery.</strong> Propose the Delivery backlog from the requirements approved in this run: an epic for each product
+              area and a story for each requirement, with its acceptance criteria. Nothing is created until somebody who may approve delivery decisions
+              approves it in Decisions.</p>}
+          <div className="actions handover__actions">
+            <a className="primary btn-link handover__cta" href={`#ws-${props.workspaceId}/delivery/requirements`}>
+              {inDelivery ? (inDelivery.without_story.length ? "Propose the rest of the backlog" : "Open the backlog in Delivery") : "Propose the Delivery backlog"} →</a>
+            <a className="cta-pill" href={api.reportUrl(props.runId)}><CtaLabel icon="download" text="Completion report" /></a>
           </div>
         </div>
       )}
@@ -68,10 +89,13 @@ export function Stage18Complete(props: StepProps) {
             <div className="table-wrap"><table>
               <thead><tr><th>Feature</th><th>Document</th><th>Version</th><th>Status</th><th>Sources cited</th><th>Unknown parts</th></tr></thead>
               <tbody>{r.features.flatMap((f) => f.documents.map((d) => (
-                <tr key={f.name + d.code}><td>{f.name}</td><td>{d.code} {d.title}</td><td>v{d.version}</td><td>{d.status}</td><td>{d.citations}</td><td>{d.unknowns || "–"}</td></tr>
+                <tr key={f.name + d.code}><td>{f.name}</td><td>{(() => { const m = docOf(d.code, d.version); return m
+                  ? <button type="button" className="link doclink" onClick={() => setOpen(m)} aria-label={`Open ${d.title}`}>{d.code} {d.title}</button>
+                  : <>{d.code} {d.title}</>; })()}</td><td>v{d.version}</td><td>{d.status}</td><td>{d.citations}</td><td>{d.unknowns || "–"}</td></tr>
               )))}</tbody>
             </table></div>
           </section>
+          {open && <DocumentPreview doc={{ ...open, run_id: props.runId }} onClose={() => setOpen(null)} />}
           <section className="block">
             <h2>How it was approved</h2>
             <ol className="history">{r.approvals.map((a, i) => (

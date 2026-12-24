@@ -144,17 +144,17 @@ export function Dashboard({ ws }: { ws: string }) {
       <Card wide title="Sprints: committed and finished" sub="Hours of estimate in each of the last sprints. Finished: estimate of the items done in the sprint."
         table={<table className="small"><thead><tr><th>Sprint</th><th>Status</th><th>Committed (h)</th><th>Finished (h)</th><th>Effort (h)</th><th>Items</th></tr></thead>
           <tbody>{data.sprints.map((r) => <tr key={r.id}><td>{r.name}</td><td>{r.status}</td><td>{fmt(r.committed_h)}</td><td>{fmt(r.done_h)}</td><td>{fmt(r.spent_h)}</td><td>{r.items}</td></tr>)}</tbody></table>}>
-        {data.sprints.length ? <SprintChart rows={data.sprints} /> : <p className="muted">No sprint has started yet.</p>}
+        {data.sprints.length ? <SprintChart rows={data.sprints} /> : <p className="muted">No sprint has started yet. Add sprints with their dates on the <a href={`#ws-${ws}/delivery/plan`}>Plan</a> page; this chart fills as they run.</p>}
       </Card>
       <Card title="Work by status" table={<table className="small"><tbody>{status.map((s) => <tr key={s.name}><td>{s.name}</td><td>{s.value}</td></tr>)}</tbody></table>}>
-        {status.length ? <HBars rows={status} label="items" /> : <p className="muted">No work items yet.</p>}
+        {status.length ? <HBars rows={status} label="items" /> : <p className="muted">No work items yet. Add them on the <a href={`#ws-${ws}/delivery/work`}>Work</a> page, or bring them from Jira or a spreadsheet under <a href={`#ws-${ws}/delivery/import`}>Import</a>.</p>}
       </Card>
       <Card title="Open work by kind" table={<table className="small"><tbody>{data.kinds.map((s) => <tr key={s.kind}><td>{s.kind}</td><td>{s.count}</td></tr>)}</tbody></table>}>
         {data.kinds.length ? <HBars rows={data.kinds.map((k) => ({ name: k.kind, value: k.count }))} label="open items" /> : <p className="muted">Nothing open.</p>}
       </Card>
       <Card title="Deployments, last 30 days" table={<table className="small"><thead><tr><th>Environment</th><th>Succeeded</th><th>Failed</th></tr></thead>
         <tbody>{data.deployments.map((r) => <tr key={r.environment}><td>{r.environment}</td><td>{r.succeeded}</td><td>{r.failed}</td></tr>)}</tbody></table>}>
-        {data.deployments.length ? <Deploys rows={data.deployments} /> : <p className="muted">No deployment in the last 30 days.</p>}
+        {data.deployments.length ? <Deploys rows={data.deployments} /> : <p className="muted">No deployment in the last 30 days. Deployments come from a CI/CD connector (<a href={`#ws-${ws}/delivery/import`}>Import</a> → Connectors) or are recorded under DevOps and release.</p>}
       </Card>
       <section className="panel">
         <h2>Code quality</h2>

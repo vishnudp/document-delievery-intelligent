@@ -71,7 +71,8 @@ function ReqRow({ r, review, busy, onPeek, edit }: {
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(r.statement);
   return (
-    <tr className={r.status === "rejected" ? "is-excluded" : ""}>
+    <tr className={[r.status === "rejected" ? "is-excluded" : "", r.origin === "human" ? "is-discussed" : ""].join(" ").trim()}
+      title={r.origin === "human" ? (r.original ? "Changed after a discussion" : "Added after a discussion") : undefined}>
       <td className="nowrap"><code>{r.req_id}</code><br /><span className="muted small">{TYPE_TEXT[r.type]}, {r.confidence}</span></td>
       <td>
         {editing ? (

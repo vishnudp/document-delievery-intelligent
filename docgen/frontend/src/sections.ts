@@ -4,7 +4,7 @@
  */
 export type SectionKey = "requirements" | "delivery" | "docs" | "assistant" | "platform";
 /** A help page of the app (its address is #<page>). */
-export type HelpPage = "delivery-guide" | "delivery-about" | "guide" | "about" | "assistant-guide" | "assistant-about" | "overview" | "agile-cycle" | "agents" | "api-reference" | "mcp" | "deployment";
+export type HelpPage = "delivery-guide" | "delivery-about" | "guide" | "about" | "assistant-guide" | "assistant-about" | "overview" | "agile-cycle" | "glossary" | "demo" | "agents" | "api-reference" | "mcp" | "deployment";
 
 export interface Section {
   key: SectionKey;
@@ -36,7 +36,7 @@ export const SECTIONS: Section[] = [
     help: [{ page: "assistant-guide", title: "How to use the Assistant" }, { page: "assistant-about", title: "What it can do" }] },
   { key: "platform", title: "Platform", switchable: false,
     blurb: "How the parts work together, the agents and models behind them, the API, and how the platform is installed and run.",
-    help: [{ page: "overview", title: "Platform overview" }, { page: "agile-cycle", title: "Agile process intelligence: the complete cycle" }, { page: "agents", title: "Agents: who does what" }, { page: "api-reference", title: "API reference" }, { page: "mcp", title: "MCP: use the agents elsewhere" }, { page: "deployment", title: "Deployment", platformAdmin: true }] },
+    help: [{ page: "overview", title: "Platform overview" }, { page: "agile-cycle", title: "Agile process intelligence: the complete cycle" }, { page: "glossary", title: "Glossary: the words of the platform" }, { page: "demo", title: "Demo walkthrough: requirement to production in 10 minutes" }, { page: "agents", title: "Agents: who does what" }, { page: "api-reference", title: "API reference" }, { page: "mcp", title: "MCP: use the agents elsewhere" }, { page: "deployment", title: "Deployment", platformAdmin: true }] },
 ];
 
 export const section = (k: SectionKey) => SECTIONS.find((s) => s.key === k)!;

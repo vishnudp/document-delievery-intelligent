@@ -4,6 +4,8 @@ import type { Workspace } from "./types";
 export type MenuKey = "pipeline" | "library" | "docs" | "gap" | "manual" | "continuous" | "requirements" | "delivery" | "settings";
 export const MENU_TITLE: Record<MenuKey, string> = { pipeline: "Pipeline", library: "Features and documents", docs: "Docs site", gap: "GAP analysis", manual: "User Manual and Gap Analysis with Playwright", continuous: "Continuous documentation", requirements: "Requirement Intelligence", delivery: "Delivery", settings: "Settings" };
 export const offers = (p: Pick<Workspace, "menu_off"> | null | undefined, key: MenuKey) => !p?.menu_off?.includes(key);
+/** Is this tab of Delivery Intelligence shown in the project? Organisation → Menu → Delivery tabs hides tabs one by one; Overview and Settings always stay. */
+export const showsTab = (p: Pick<Workspace, "menu_off"> | null | undefined, tab: string) => tab === "overview" || tab === "settings" || !p?.menu_off?.includes(`delivery.${tab}`);
 /** Where a project opens. */
 /** Where a project opens in the Documentation Pipeline. Delivery Intelligence is a part of its own. */
 export const firstPage = (p: Workspace | undefined, works: boolean): "pipeline" | "library" | "settings" | "docs" =>

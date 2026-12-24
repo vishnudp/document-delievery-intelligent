@@ -105,7 +105,7 @@ export type AuthMode = "local" | "password";
 export interface OrganisationRef { id: string; name: string; active: boolean; /** Address of the picture. */ logo: string | null }
 /** `address`: its part of public addresses, used when there are `several` organisations. `public_base`: everything before it. */
 export interface OrganisationFace { logo: string | null; address: string | null; public_base: string; several: boolean }
-export interface ProjectMenusState { items: { key: MenuKey; title: string; about: string; inside: MenuKey | null }[]; projects: { id: string; name: string; archived: boolean; off: string[] }[] }
+export interface ProjectMenusState { items: { key: MenuKey; title: string; about: string; inside: MenuKey | null }[]; /** Delivery tabs that can be hidden one by one. */ tabs: { key: `delivery.${string}`; title: string }[]; projects: { id: string; name: string; archived: boolean; off: string[] }[] }
 /** `is_admin`: of the organisation that is looked at. */
 export interface Me { mode: AuthMode; user: string | null; display_name: string | null; is_admin: boolean; is_platform_admin: boolean; organisation: OrganisationRef | null; organisations: OrganisationRef[]; /** By project: keys of their roles, the names of those, and what they may do there (backend/app/roles.py). */ roles: Record<string, string[]>; titles: Record<string, string[]>; can: Record<string, string[]>; no_accounts?: boolean }
 /** `manage`: this organisation may set the password and switch the sign-in off. */
@@ -518,6 +518,20 @@ export interface Requirement {
 export interface Conflict {
   statement: string; citations: string[]; requirements: string[]; confidence: string;
   resolution: "keep_all" | "prefer" | "open_question" | null; prefer?: string | null; note: string; decided_by?: string;
+}
+
+/** Clarify open questions (requirement runs, between steps 9 and 10). */
+export type ClarifyChannel = "" | "meeting" | "email" | "call" | "chat" | "document" | "other";
+export interface ClarifyBody {
+  question: string; outcome: "answered" | "not_needed"; answer: string; answered_by?: string; channel?: ClarifyChannel; answered_on?: string;
+  statement?: string; req_type?: "business" | "functional" | "non_functional" | "constraint";
+}
+export interface ClarifyAnswer extends Required<Omit<ClarifyBody, "question" | "statement" | "req_type">> {
+  id: string; statement: string | null; req_type: string | null; req_id: string | null; recorded_by: string; source: string;
+}
+export interface Clarifications {
+  features: { feature: { id: string; label: string }; questions: { question: string; asked: boolean; answer: ClarifyAnswer | null }[] }[];
+  open: number; answered: number; why_locked: string | null; channels: ClarifyChannel[];
 }
 
 export interface FeatureRequirements {

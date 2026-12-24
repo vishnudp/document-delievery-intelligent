@@ -113,7 +113,7 @@ export function Import({ ws, can, on, jira, onDecisions, onSettings }: { ws: str
         </tr>)}</tbody>
       </table></div>}
       <h2 className="settings__h">Uploads</h2>
-      {(ov.data?.runs ?? []).length === 0 ? <p className="muted">None yet.</p> : <div className="table-wrap"><table>
+      {(ov.data?.runs ?? []).length === 0 ? <p className="muted">No upload yet. Upload a spreadsheet above: the columns are mapped, you see a preview, and nothing changes until the import is approved.</p> : <div className="table-wrap"><table>
         <thead><tr><th>When</th><th>File</th><th>Source</th><th>Status</th><th>Rows</th><th>Result</th><th /></tr></thead>
         <tbody>{runsPage.rows.map((r) => <tr key={r.id} className={run?.id === r.id ? "row-open" : ""}>
           <td className="nowrap small">{when(r.created_at)}<div className="muted">{r.created_by}</div></td><td>{r.file_name}<div className="muted small">{r.sheet}</div></td><td>{r.source}</td>

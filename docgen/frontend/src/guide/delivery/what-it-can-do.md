@@ -57,6 +57,8 @@ flowchart LR
 - **Daily test progress** of a sprint for any day you pick: how much of each feature's testing is done, against what is expected by now, what is pending and what blocks it. Results come from the team's sheet, Jira test cases (pulled on a schedule) and automated runs, so nobody consolidates them by hand; a Markdown report to download and an optional morning digest in Teams
 - **Defects** raised from a failed result
 - **Code quality** from a SonarQube export
+- **Test management tools**: test cases and their latest results from **Xray** and **Zephyr Scale**, recorded like any other result
+- **Traceability hub** (Delivery → Requirements): every story and bug from its requirement through design (Figma, Miro), code, build, tests and deployment to production, with what is missing
 - On **DevOps and release**: **release readiness** (checks every quality gate and proposes approving the release only when all pass), **UAT sign-off** by each stakeholder of a release, and **deployments** per environment
 
 ## Engineering Intelligence
@@ -219,6 +221,7 @@ Answers to:
 - **Policies** per kind of change: manual, needs approval (the default) or automatic where allowed
 - **Workflows**: period start, quarter and sprint planning, sprint and quarter review. Each step is an agent, a condition, an approval or an action. Organisations can copy and change them in the workflow designer
 - **Agents** do the analysis; see Help → Platform → **Agents** for what each one does and how
+- **Notices and automation**: decisions that wait and the daily test digest go to **Teams** and **Slack**; every decision event can be sent, signed, to **n8n**, a **Temporal** bridge or another engine
 
 ## Reusable everywhere
 

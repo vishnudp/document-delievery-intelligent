@@ -43,6 +43,25 @@ export function ProgressPanel({ stage, events, openLog }: Props) {
     return [...m.values()];
   }, [mine]);
   const listRef = useRef<HTMLOListElement>(null);
+  const [tell, setTell] = useState(false);
+  const was = useRef(stage?.status);
+  useEffect(() => {      // the step ended while somebody asked to be told: a browser notice, and a mark in the tab title until they look
+    const before = was.current;
+    was.current = stage?.status;
+    if (!tell || before !== "running" || !stage || stage.status === "running") return;
+    const how = stage.status === "completed" ? "finished" : stage.status === "awaiting_review" ? "is waiting for you" : "stopped";
+    const text = `Step ${stage.stage_no} ${how}.`;
+    if ("Notification" in window && Notification.permission === "granted") new Notification("Docgen", { body: text });
+    const title = document.title;
+    document.title = `✓ ${title}`;
+    const back = () => { document.title = title; window.removeEventListener("focus", back); };
+    if (document.hasFocus()) window.setTimeout(back, 8000); else window.addEventListener("focus", back);
+    setTell(false);
+  }, [stage?.status]); // eslint-disable-line react-hooks/exhaustive-deps
+  const askToTell = () => {
+    setTell(true);
+    if ("Notification" in window && Notification.permission === "default") void Notification.requestPermission();
+  };
   useEffect(() => {
     const el = listRef.current;
     if (el && running) el.scrollTop = el.scrollHeight; // follow the newest line while running
@@ -60,6 +79,8 @@ export function ProgressPanel({ stage, events, openLog }: Props) {
     : stage.status === "stale" ? "Out of date: an earlier step changed"
     : stage.error ?? "Stopped";
   const quietFor = running && stage.progress?.at ? now - new Date(stage.progress.at).getTime() : 0;
+  // time left, from the time so far and the share done; only once there is enough to go on
+  const left = running && pct != null && pct >= 5 && pct < 100 && ended - started > 15000 ? ((ended - started) * (100 - pct)) / pct : null;
 
   return (
     <section className={`progress progress--${stage.status}`} aria-label="Progress">
@@ -71,6 +92,7 @@ export function ProgressPanel({ stage, events, openLog }: Props) {
         <p className="progress__time">
           {running ? "Running for " : "Ran for "}{fmtDuration(ended - started)}
           {shown != null && running && <>, {Math.round(shown)}% done</>}
+          {left != null && <>, about {left < 60000 ? "1 min" : `${Math.round(left / 60000)} min`} left</>}
         </p>
       </div>
       <div className={`bar ${shown == null ? "bar--unknown" : ""}`} role="progressbar"
@@ -78,6 +100,13 @@ export function ProgressPanel({ stage, events, openLog }: Props) {
         aria-valuetext={shown == null ? "Working" : `${Math.round(shown)} percent`}>
         <span style={{ width: shown == null ? undefined : `${shown}%` }} />
       </div>
+      {running && (
+        <p className="progress__tell">
+          {tell ? <>We will tell you when it is done (a notice from the browser, and ✓ in the tab title). You can open other pages meanwhile.{" "}
+            <button type="button" className="link small" onClick={() => setTell(false)}>Don't tell me</button></>
+            : <>You do not need to watch this page.{" "}<button type="button" className="link small" onClick={askToTell}>Tell me when it's done</button></>}
+        </p>
+      )}
       {running && quietFor > 20000 && (
         <p className="progress__hint">
           Still working. Nothing new for {fmtDuration(quietFor)}; a local model loading into memory can take this long.

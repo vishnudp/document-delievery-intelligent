@@ -1,6 +1,9 @@
 import { SECTIONS, type Section } from "./sections";
 import { openAssistant } from "./assistant/open";
 import { HomeFigures } from "./HomeFigures";
+import { ForMe } from "./MyWork";
+import { GettingStarted } from "./GettingStarted";
+import { CompactToggle, useCompact } from "./compact";
 
 /**
  * The first page after logging in: one card per part of the platform, with the way in and the way to create a project.
@@ -17,15 +20,21 @@ export function Dashboard({ name, organisation, counts, canCreate, onOpen, onCre
   onCreate: () => void;
 }) {
   const parts = SECTIONS.filter((s) => s.switchable && s.home);
+  const [compact, setCompact] = useCompact();
   return (
-    <main className="main">
+    <main className={`main${compact ? " is-compact" : ""}`}>
       <header className="hero hero--home panel__head library-page__head">
         <div>
           <h1>Welcome{name ? `, ${name}` : ""}</h1>
           <p className="lede">{organisation ? `${organisation}: ` : ""}a project is defined in Requirement Intelligence (BRD, PRD, FRS), planned and delivered in Delivery Intelligence, then what was built is documented and published by the Documentation Pipeline. All three work on the same projects.</p>
         </div>
-        {canCreate && <button type="button" className="primary" onClick={onCreate}>Create project</button>}
+        <div className="hero__actions">
+          <CompactToggle on={compact} set={setCompact} />
+          {canCreate && <button type="button" className="primary" onClick={onCreate}>Create project</button>}
+        </div>
       </header>
+      <GettingStarted />
+      <ForMe />
       <h2 className="home-parts__title">Parts of the platform</h2>
       <ul className="help-cards dash-cards">
         {parts.map((s, i) => (

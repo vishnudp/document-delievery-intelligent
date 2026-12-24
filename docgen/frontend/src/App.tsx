@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, SIGNED_OUT } from "./api";
 import { People } from "./components/People";
 import { PutBack, StepLine, Steps, Waiting, type StepProps } from "./components/StageShell";
-import { CONTINUOUS_VIEW, GAP_VIEW, MANUAL_VIEW, Stepper } from "./components/Stepper";
+import { CLARIFY_VIEW, CONTINUOUS_VIEW, GAP_VIEW, MANUAL_VIEW, Stepper } from "./components/Stepper";
+import { ClarifyQuestions } from "./stages/ClarifyQuestions";
 import { readStored, writeStored } from "./draft";
 import { DocsSourceContext } from "./docsSource";
 import { appSource } from "./docsSourceApp";
@@ -12,7 +13,7 @@ import { FeatureLibrary } from "./FeatureLibrary";
 import { AboutGuide } from "./AboutGuide";
 import { DeploymentGuide } from "./DeploymentGuide";
 import { Guide } from "./Guide";
-import { AgileCycleGuide, AssistantAbout, AssistantGuide, DeliveryAbout, DeliveryGuide, PlatformGuide } from "./DeliveryGuide";
+import { AgileCycleGuide, DemoGuide, GlossaryGuide, AssistantAbout, AssistantGuide, DeliveryAbout, DeliveryGuide, PlatformGuide } from "./DeliveryGuide";
 import { AgentsGuide, ApiReference, McpGuide } from "./ApiReference";
 import { MobileNav, type NavItem } from "./components/MobileNav";
 import { canWork, canWorkSomewhere, MeContext, useMe } from "./me";
@@ -61,7 +62,7 @@ import { Stage19Monitor } from "./stages/Stage19Monitor";
 import { kindOf, type Me, type RunKind, type RunSummary, type StageDef, type Workspace } from "./types";
 import { useRunStream } from "./useRunStream";
 
-type Page = "home" | "create" | "projects" | "requirements-home" | "requirements" | "requirements-meetings" | "delivery-home" | "help" | "pipeline" | "library" | "settings" | "delivery" | "docs" | "usage" | "guide" | "delivery-guide" | "assistant-guide" | "overview" | "agile-cycle" | "deployment" | "about" | "delivery-about" | "assistant-about" | "agents" | "api-reference" | "mcp" | "organisation" | "platform";
+type Page = "home" | "create" | "projects" | "requirements-home" | "requirements" | "requirements-meetings" | "delivery-home" | "help" | "pipeline" | "library" | "settings" | "delivery" | "docs" | "usage" | "guide" | "delivery-guide" | "assistant-guide" | "overview" | "agile-cycle" | "glossary" | "demo" | "deployment" | "about" | "delivery-about" | "assistant-about" | "agents" | "api-reference" | "mcp" | "organisation" | "platform";
 /** Creating without Jira: the form for a topic, or a run's result. */
 type Quick = { name: string; runId: string | null } | null;
 /** run: the requirement run in the address (#ws-{id}/requirements/{run}). */
@@ -103,7 +104,7 @@ function readRoute(): Route {
   if (first === "delivery-guide" || page === "delivery-guide") return { ...base, page: "delivery-guide" };
   if (first === "assistant-guide" || page === "assistant-guide") return { ...base, page: "assistant-guide" };
   if (first === "overview" || page === "overview") return { ...base, page: "overview" };
-  for (const h of ["delivery-about", "assistant-about", "agile-cycle", "agents", "api-reference", "mcp"] as const) if (first === h || page === h) return { ...base, page: h };
+  for (const h of ["delivery-about", "assistant-about", "agile-cycle", "glossary", "demo", "agents", "api-reference", "mcp"] as const) if (first === h || page === h) return { ...base, page: h };
   return wsId || first === "new" ? base : { ...base, page: "projects" };
 }
 
@@ -139,7 +140,7 @@ function writeRoute({ wsId, page, feature, quick, tab, docs, run }: Route): stri
   if (page === "organisation") return `#organisation/${tab}`;
   if (page === "platform") return `#platform/${tab}`;
   if (!wsId && page === "docs") return "#docs";
-  if (page === "guide" || page === "delivery-guide" || page === "assistant-guide" || page === "overview" || page === "usage" || page === "deployment" || page === "about" || page === "delivery-about" || page === "assistant-about" || page === "agile-cycle" || page === "agents" || page === "api-reference" || page === "mcp") return wsId ? `#ws-${wsId}/${page}` : `#${page}`;
+  if (page === "guide" || page === "delivery-guide" || page === "assistant-guide" || page === "overview" || page === "usage" || page === "deployment" || page === "about" || page === "delivery-about" || page === "assistant-about" || page === "agile-cycle" || page === "glossary" || page === "demo" || page === "agents" || page === "api-reference" || page === "mcp") return wsId ? `#ws-${wsId}/${page}` : `#${page}`;
   if (!wsId && page === "pipeline") return "#new";
   return `#${[wsId && `ws-${wsId}`, ...part].filter(Boolean).join("/")}`;
 }
@@ -244,6 +245,16 @@ function Shell({ me }: { me: Me }) {
   /** The step after this one in the run: a requirements run goes from 10 to 13. */
   const nextNo = (n: number) => shownStages.find((s) => s.no > n)?.no ?? n + 1;
   const { run, events, live, error: runError, reload } = useRunStream(runId);
+  // requirement runs: the open questions after step 9, for Clarify open questions in the rail
+  const [clarify, setClarify] = useState<{ run: string; open: number; answered: number } | null>(null);
+  const [clarifyTick, setClarifyTick] = useState(0);
+  const step9 = run?.stages.find((s) => s.stage_no === 9)?.status, step10 = run?.stages.find((s) => s.stage_no === 10)?.status;
+  useEffect(() => {
+    if (!runId || runKind !== "requirements" || step9 !== "completed") return;
+    let live = true;
+    api.clarifications(runId).then((c) => { if (live) setClarify({ run: runId, open: c.open, answered: c.answered }); }).catch(() => undefined);
+    return () => { live = false; };
+  }, [runId, runKind, step9, step10, clarifyTick]);
 
   const loadWorkspaces = useCallback(async () => {
     const list = await api.workspaces();
@@ -280,7 +291,7 @@ function Shell({ me }: { me: Me }) {
   useEffect(() => {
     const follow = () => {
       // a footnote inside a document is not a place in the app: keep the address of the page
-      if (/^#(ws-|organisation|platform|projects|features|new|docs$|home$|create$|requirements$|delivery$|help$|usage$|guide$|delivery-guide$|assistant-guide$|overview$|deployment$|about$|delivery-about$|assistant-about$|agile-cycle$|agents$|api-reference$|mcp$)/.test(window.location.hash)) setRoute(readRoute());
+      if (/^#(ws-|organisation|platform|projects|features|new|docs$|home$|create$|requirements$|delivery$|help$|usage$|guide$|delivery-guide$|assistant-guide$|overview$|deployment$|about$|delivery-about$|assistant-about$|agile-cycle$|glossary$|demo$|agents$|api-reference$|mcp$)/.test(window.location.hash)) setRoute(readRoute());
       else setRoute((r) => ({ ...r }));
     };
     window.addEventListener("hashchange", follow);
@@ -326,7 +337,7 @@ function Shell({ me }: { me: Me }) {
     const last = readStored<number>(`docgen.step.${run.id}`);
     const req = kindOf(run) === "requirements";
     const listed = (no: number) => !req || no !== 11 && no !== 12;
-    if (last && ((!req && (last === GAP_VIEW || last === MANUAL_VIEW || last === CONTINUOUS_VIEW)) || run.stages.some((s) => s.stage_no === last && listed(last)))) return setSelected(last);
+    if (last && ((!req && (last === GAP_VIEW || last === MANUAL_VIEW || last === CONTINUOUS_VIEW)) || (req && last === CLARIFY_VIEW) || run.stages.some((s) => s.stage_no === last && listed(last)))) return setSelected(last);
     const next = run.stages.find((s) => listed(s.stage_no) && s.status !== "completed" && (s.status as string) !== "skipped");
     setSelected(next?.stage_no ?? 19);
   }, [run?.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -334,7 +345,7 @@ function Shell({ me }: { me: Me }) {
   // a page beside the steps was switched off for this project: open a step instead
   useEffect(() => {
     if ((selected === GAP_VIEW && !offers(workspace, "gap")) || (selected === MANUAL_VIEW && !offers(workspace, "manual"))
-      || (selected === CONTINUOUS_VIEW && !offers(workspace, "continuous")) || (runKind === "requirements" && selected >= GAP_VIEW)) setSelected(run?.stages.find((s) => s.status !== "completed")?.stage_no ?? 1);
+      || (selected === CONTINUOUS_VIEW && !offers(workspace, "continuous")) || (runKind === "requirements" && selected >= GAP_VIEW && selected !== CLARIFY_VIEW) || (runKind !== "requirements" && selected === CLARIFY_VIEW)) setSelected(run?.stages.find((s) => s.status !== "completed")?.stage_no ?? 1);
   }, [selected, workspace, run?.id, runKind]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** A project was archived or deleted: close it if it is open, and show the list. */
@@ -446,7 +457,7 @@ function Shell({ me }: { me: Me }) {
         ...(works ? [item("requirements-meetings", "Meetings", {}, page === "requirements-meetings", "meetings")] : []),
         ...(works && offers(workspace, "delivery") ? [item("delivery", "In Delivery", { tab: "requirements" }, false, "delivery")] : []),
         ...(works && offers(workspace, "settings") ? [item("settings", "Settings", { tab: "general" })] : [])]
-      : vertical === "delivery" ? deliveryMenuTabs(deliveryMeta).map(([k, t]) =>
+      : vertical === "delivery" ? deliveryMenuTabs(deliveryMeta, workspace).map(([k, t]) =>
         ({ ...item("delivery", t, { tab: k }, page === "delivery" && route.tab === k, k), badge: k === "decisions" ? deliveryMeta.open : 0 }))
       : [...(works && offers(workspace, "pipeline") ? [item("pipeline", "Pipeline", { feature: null, quick: null })] : []),
         ...(works && offers(workspace, "library") ? [item("library", "Features and documents", { feature: null, quick: null })] : []),
@@ -566,6 +577,10 @@ function Shell({ me }: { me: Me }) {
         <AssistantAbout />
       ) : page === "agile-cycle" ? (
         <AgileCycleGuide />
+      ) : page === "glossary" ? (
+        <GlossaryGuide />
+      ) : page === "demo" ? (
+        <DemoGuide />
       ) : page === "agents" ? (
         <AgentsGuide />
       ) : page === "api-reference" ? (
@@ -589,7 +604,8 @@ function Shell({ me }: { me: Me }) {
           onQuick={(name, id, project) => go({ quick: { name, runId: id ?? null }, feature: null, ...(project ? { wsId: project } : {}) })} />
       ) : (
         <Steps.Provider value={shownStages}><div className="layout">
-          <Stepper hide={(["gap", "manual", "continuous"] as const).filter((k) => runKind === "requirements" || !offers(workspace, k))} stages={shownStages} runs={run?.stages ?? null} selected={selected} onSelect={select} />
+          <Stepper hide={(["gap", "manual", "continuous"] as const).filter((k) => runKind === "requirements" || !offers(workspace, k))} stages={shownStages} runs={run?.stages ?? null} selected={selected} onSelect={select}
+            clarify={runKind === "requirements" ? (clarify?.run === runId ? { open: clarify.open, answered: clarify.answered } : null) : undefined} />
           <main className="main">
             {selected === 2 && runId && run?.reopened === 2 && <PutBack runId={runId} onDone={reload} />}
             {runError && <div className="notice notice--error" role="alert">{runError}</div>}
@@ -613,6 +629,10 @@ function Shell({ me }: { me: Me }) {
                 onChanged={reload} waitsFor={waitsFor} onGoto={select} onContinue={() => goTo(3)} onWithoutJira={() => go({ page: "library", feature: null, quick: { name: "", runId: null } })} />
             )}
             {selected === GAP_VIEW && workspace && runId && offers(workspace, "gap") && <GapAnalysis key={runId} runId={runId} workspaceId={workspace.id} onGoto={select} onChanged={reload} onManual={() => select(MANUAL_VIEW)} onTickets={() => go({ page: "settings", tab: "tickets" })} />}
+            {selected === CLARIFY_VIEW && runKind === "requirements" && runId && (
+              <ClarifyQuestions key={runId} runId={runId} onGoto={select} onChanged={() => setClarifyTick((n) => n + 1)}
+                after={shownStages.find((s) => s.no === 9)?.shown_no ?? "9"} before={shownStages.find((s) => s.no === 10)?.shown_no ?? "10"} />
+            )}
             {selected === CONTINUOUS_VIEW && workspace && runId && offers(workspace, "continuous") && <ContinuousDocs key={runId} workspaceId={workspace.id} runId={runId}
               onOpenRun={(id, step) => void openRun(workspace.id, id, step ?? 13)} />}
             {selected === MANUAL_VIEW && workspace && runId && offers(workspace, "manual") && <UserManual key={runId} runId={runId} workspaceId={workspace.id} onSettings={() => go({ page: "settings", tab: "portals" })} />}

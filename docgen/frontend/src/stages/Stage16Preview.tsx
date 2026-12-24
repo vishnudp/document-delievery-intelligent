@@ -5,6 +5,7 @@ import { StageShell, type StepProps } from "../components/StageShell";
 import { useLoad } from "../components/useLoad";
 import { downloadHtml } from "../markdown";
 import type { PubFile } from "../types";
+import { FullViewButton, PreviewLabel } from "../components/FullScreen";
 
 const ACTION_TEXT = { add: "New", update: "Changed", unchanged: "Same" } as const;
 
@@ -37,7 +38,7 @@ export function Stage16Preview(props: StepProps) {
                 <tr key={f.path} className={open?.path === f.path ? "row-open" : ""}>
                   <td><button type="button" className="link" onClick={() => setOpen(f)}>{f.path}</button></td>
                   <td><span className={`status act--${f.action}`}>{ACTION_TEXT[f.action]}</span></td>
-                  <td><button type="button" className="link" aria-label={`Preview ${f.path}`} onClick={() => setOpen(f)}>Preview</button></td>
+                  <td><button type="button" className="preview-cta" aria-label={`Preview ${f.path}`} onClick={() => setOpen(f)}><PreviewLabel text="Preview" /></button></td>
                   <td><span className="file-links">
                     {f.kind === "document" && <HtmlDownload runId={props.runId} f={f} />}
                     <a href={api.publicationFileUrl(props.runId, f.path)} download={f.path.split("/").slice(-2).join("-")}
@@ -92,7 +93,8 @@ function FilePreview({ runId, f }: { runId: string; f: PubFile }) {
           <span key={i} className={l.startsWith("+") && !l.startsWith("+++") ? "add" : l.startsWith("-") && !l.startsWith("---") ? "del" : ""}>{l + "\n"}</span>
         ))}</pre>
       ) : f.kind === "diagram" ? <img src={api.publicationFileUrl(runId, f.path)} alt={f.title} /> :
-        <MarkdownView markdown={text} diagramBase={diagramBase(runId, f)} />}
+        <><p className="reader__full"><FullViewButton label="Open in side panel" title={f.path}>{() => <MarkdownView markdown={text} diagramBase={diagramBase(runId, f)} />}</FullViewButton></p>
+          <MarkdownView markdown={text} diagramBase={diagramBase(runId, f)} /></>}
     </article>
   );
 }

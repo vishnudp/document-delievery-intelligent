@@ -9,13 +9,54 @@ export function ProjectMenus({ onChanged }: { onChanged: () => Promise<unknown> 
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [note, setNote] = useState("");
-  async function put(ids: string[] | null, item: MenuKey, on: boolean, text: string) {
+  const [tabsOf, setTabsOf] = useState<string>("");
+  async function put(ids: string[] | null, item: MenuKey | `delivery.${string}`, on: boolean, text: string) {
     setBusy(true);
     setProblem(null);
     try { await api.switchMenu(ids, item, on); setNote(text); await Promise.all([reload(), onChanged()]); } catch (e) { setProblem((e as Error).message); } finally { setBusy(false); }
   }
   if (error || problem) return <div className="notice notice--error" role="alert">{problem ?? error}</div>;
   if (!data) return null;
+  const chosen = data.projects.find((p) => p.id === tabsOf) ?? data.projects.find((p) => !p.archived) ?? data.projects[0];
+
+  /** The tabs of Delivery Intelligence, one project at a time: fewer tabs for a project that does not use them, such as for a demo. */
+  const deliveryTabs = () => {
+    if (!chosen) return null;
+    const partOff = chosen.off.includes("delivery");
+    const shown = data.tabs.filter((t) => !chosen.off.includes(t.key)).length;
+    return (
+      <section className="menu-tabs" aria-labelledby="menu-tabs-title">
+        <h3 id="menu-tabs-title">Delivery tabs</h3>
+        <p className="small muted">Hide the Delivery Intelligence tabs a project does not use. Overview and Settings always stay. Nothing is deleted: tick a tab again to bring it back.</p>
+        <div className="menu-tabs__bar">
+          <label className="small">Project{" "}
+            <select value={chosen.id} onChange={(e) => setTabsOf(e.target.value)} disabled={busy}>
+              {data.projects.map((p) => <option key={p.id} value={p.id}>{p.name}{p.archived ? " (archived)" : ""}</option>)}
+            </select>
+          </label>
+          <span className="small muted">{shown} of {data.tabs.length} shown</span>
+          {data.projects.length > 1 && <button type="button" className="link small" disabled={busy}
+            onClick={async () => {
+              setBusy(true); setProblem(null);
+              try {
+                for (const t of data.tabs) await api.switchMenu(null, t.key, !chosen.off.includes(t.key));
+                setNote(`The Delivery tabs of all projects are now as in ${chosen.name}.`); await Promise.all([reload(), onChanged()]);
+              } catch (e) { setProblem((e as Error).message); } finally { setBusy(false); }
+            }}>
+            Use these tabs in all projects</button>}
+        </div>
+        {partOff ? <p className="small muted">Delivery is off in {chosen.name}, so none of its tabs are shown.</p> : (
+          <ul className="menu-tabs__list">
+            {data.tabs.map((t) => {
+              const on = !chosen.off.includes(t.key);
+              return <li key={t.key}><label><input type="checkbox" checked={on} disabled={busy}
+                onChange={() => put([chosen.id], t.key, !on, `${t.title} is ${on ? "hidden" : "shown"} in ${chosen.name}.`)} /> {t.title}</label></li>;
+            })}
+          </ul>
+        )}
+      </section>
+    );
+  };
   if (!data.projects.length) return <p className="muted">There is no project yet. A new project starts with the whole menu.</p>;
   return (
     <>
@@ -37,6 +78,7 @@ export function ProjectMenus({ onChanged }: { onChanged: () => Promise<unknown> 
           })}</tr>)}
         </tbody>
       </table></div>
+      {deliveryTabs()}
     </>
   );
 }

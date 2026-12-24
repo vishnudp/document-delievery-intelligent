@@ -146,6 +146,7 @@ A requirement run has 11 stages, named the way a product team works. A stage wit
 | **5. Approve the inputs** | Approval: the inputs are fixed, so everybody knows what the requirements come from | Product owner |
 | **6. Read the inputs** | Every input is read, also scanned pages, and divided into parts that can be quoted | The platform |
 | **7. Consolidate the requirements** | The requirements with their sources, contradictions and open questions | The platform, then the business analyst |
+| **? Clarify open questions** | Between 7 and 8: the answer to each open question, who gave it, when and how. An answer can add a requirement | Business analyst |
 | **8. Approve the requirements** | Approval: accept, change or reject each requirement and settle each contradiction | Product owner |
 | **9. Write and check** | **9a** write the BRD, PRD and FRS, **9b** check them | The platform |
 | **10. Sign off the documents** | Approval: each document is approved, sent back with a comment or rejected | Stakeholders |
@@ -153,7 +154,7 @@ A requirement run has 11 stages, named the way a product team works. A stage wit
 
 ![A requirement run: 11 stages, with steps inside Choose the scope, Write and check and Hand over](img/rq-stages.webp)
 
-*1. A stage with steps inside it (Choose the scope: 2a to 2c). 2. An approval stage. 3. Hand over: optional preview and publish, then the hand-over to Delivery.*
+*1. A stage with steps inside it (Choose the scope: 2a to 2c). 2. An approval stage. 3. Hand over: optional preview and publish, then the hand-over to Delivery. The step marked **?**, Clarify open questions, comes after step 7.*
 
 1. **Stages 1 to 3:** choose the project, the product areas (Jira epics or features, or pasted) and the documents.
 2. **Stage 4:** say where the information is: the Jira issues, Confluence pages (for example an existing PRD or BRD page), attachments, files and **meetings**. Under **Meetings**, tick the meetings to use, for all product areas or for one.
@@ -165,7 +166,15 @@ A requirement run has 11 stages, named the way a product team works. A stage wit
 
 1. The platform reads the sources and builds the requirement inventory: business, functional and non-functional requirements and constraints, each with an id, acceptance criteria and the place it comes from. A requirement heard in a meeting cites the meeting, its date and line.
 2. It shows **contradictions** between sources (for example a meeting against a Jira story) and **open questions**, including those asked in meetings: decide which source is correct.
-3. **Accept**, **Reject** or **Edit** each requirement, then **Approve** in stage 8. Only approved requirements go further.
+3. **Clarify open questions** (the **?** below stage 7 in the list of steps) lists every open question with *N open, M answered*. Ask the stakeholders, then for each question click **Answer**:
+   - write **the answer**, **Answered by** (name and role), **How** (meeting, email, call, chat, document) and **On** (the date);
+   - or choose **Not needed** and say why;
+   - tick **The answer adds a requirement** to write it, with its type. It gets the next ID of the product area and waits in stage 8 like every other requirement; the product owner accepts or rejects it.
+
+   ![Clarify open questions: one question answered by email, which adds a requirement, and one still open](img/rq-clarify.webp)
+
+   **Change** and **Take the answer back** stay possible until the requirements are approved. The answers are kept when stage 7 runs again, and the requirements they added are added again. No model is asked. Unanswered questions do not stop the approval: stage 8 says how many are left, and they appear in the documents as open questions. The answered ones appear in the documents under *Answered before the requirements were approved*, with who answered, when and how.
+4. **Accept**, **Reject** or **Edit** each requirement, then **Approve** in stage 8. Only approved requirements go further.
 
 ### Step 4. BRD, PRD and FRS
 
@@ -176,7 +185,10 @@ A requirement run has 11 stages, named the way a product team works. A stage wit
    - **PRD** (product requirements): the problem, users, goals and non-goals, features with user stories, user journeys, the first release and open questions;
    - **FRS** (functional requirements): each function with its id, inputs, processing and outputs, business rules, acceptance criteria, non-functional requirements and the trace to BRD and PRD.
 2. A check confirms that the FRS lists every approved requirement.
-3. Stakeholders read, correct and sign them off in stage 10. Publishing them on the docs site (11a and 11b) is optional; **11c, Hand over to Delivery** has the button **Propose the Delivery backlog**, which opens the next step.
+3. Stakeholders read, correct and sign them off in stage 10. Publishing them on the docs site (11a and 11b) is optional; **11c, Hand over to Delivery** has the button **Propose the Delivery backlog**, which opens the next step. Once the backlog is in Delivery, the button says **Open the backlog in Delivery** and the line above it how many approved requirements have a story. The document names in the list of 11c open each document.
+4. **Changed after discussion, in yellow.** In the requirement review (stage 8), in Clarify open questions and in the documents, a yellow background marks what changed after a discussion: requirements reworded or added by the reviewer, questions answered and contradictions decided. Above the BRD, PRD and FRS (and the SRS), the box **What changed after discussion** lists each of them: the wording before and now, who changed it and why, and for an answered question who answered, when and how. It reads the run's records, so it also explains documents written before.
+
+   ![A BRD in the side panel: What changed after discussion lists a requirement added from an answer, a reworded one with its earlier wording, and the answered question](img/rq-discussion.webp)
 
 ### Step 5. From requirements to the backlog
 

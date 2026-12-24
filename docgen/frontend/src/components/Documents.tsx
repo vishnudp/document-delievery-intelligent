@@ -8,6 +8,8 @@ import { MarkdownView } from "./MarkdownView";
 import { Regenerate } from "./Regenerate";
 import type { Doing } from "./writing";
 import { WritingLine } from "./WritingLine";
+import { CtaLabel, FullViewButton, PreviewLabel } from "./FullScreen";
+import { DiscussionLog, FROM_REQUIREMENTS } from "./DiscussionLog";
 
 
 /** Documents grouped by feature, with a reader. `actions` renders extra controls for the open document. `again`: they can be written again from here. */
@@ -47,8 +49,8 @@ export function Documents({ runId, docs, actions, extraColumns, again, doing, on
   }
   const files = (d: DocMeta) => (
     <span className="file-links">
-      <button type="button" className="link" onClick={() => saveHtml(d)} aria-label={`Download ${d.title} as HTML`}>HTML</button>
-      <a href={api.documentUrl(runId, d.id)} download aria-label={`Download ${d.title} as Markdown`}>Markdown</a>
+      <button type="button" className="cta-pill" onClick={() => saveHtml(d)} aria-label={`Download ${d.title} as HTML`}><CtaLabel icon="download" text="HTML" /></button>
+      <a className="cta-pill" href={api.documentUrl(runId, d.id)} download aria-label={`Download ${d.title} as Markdown`}><CtaLabel icon="download" text="Markdown" /></a>
     </span>
   );
 
@@ -92,8 +94,8 @@ export function Documents({ runId, docs, actions, extraColumns, again, doing, on
                           {d.reviewed_by && <span className="muted small"> by {d.reviewed_by}</span>}</td>
                         <td>{d.citations}{d.unknowns ? <span className="warn-text small">, {d.unknowns} unknown</span> : null}</td>
                         <td className={errs ? "bad" : warns ? "warn-text" : "ok"}>{errs ? `${errs} error(s)` : warns ? `${warns} warning(s)` : "OK"}</td>
-                        <td><button type="button" className="link" aria-label={`Preview ${d.title}`}
-                          onClick={() => { setOpenId(d.id); setTab("read"); }}>Preview</button></td>
+                        <td><button type="button" className="preview-cta" aria-label={`Preview ${d.title}`}
+                          onClick={() => { setOpenId(d.id); setTab("read"); }}><PreviewLabel text="Preview" /></button></td>
                         <td>{files(d)}</td>
                         {onEdited && <td>{d.code !== "J" && <button type="button" className="link" aria-label={`Edit ${d.title}`} disabled={!!now} onClick={() => setEditing(d)}>Edit</button>}</td>}
                         {again && <td><button type="button" className="link" aria-label={`Regenerate ${d.title}`} onClick={() => setRedo([d])}>Regenerate</button></td>}
@@ -125,8 +127,8 @@ export function Documents({ runId, docs, actions, extraColumns, again, doing, on
               <p className="muted small">{doc.feature}, version {doc.version}, {doc.path}</p>
               <h2>{doc.title}</h2>
             </div>
-            <div className="reader__tools">{onEdited && doc.can_edit && <button type="button" className="secondary" onClick={() => setEditing(doc)}>Edit</button>}<span className="small">Download: {files(doc)}</span>
-              <button type="button" className="link" onClick={() => { setOpenId(null); setDoc(null); }}>Close</button></div>
+            <div className="reader__tools">{onEdited && doc.can_edit && <button type="button" className="secondary" onClick={() => setEditing(doc)}>Edit</button>}<span className="small reader__dl">Download: {files(doc)}</span>
+              <button type="button" className="cta-pill cta-pill--quiet" onClick={() => { setOpenId(null); setDoc(null); }}><CtaLabel icon="close" text="Close" /></button></div>
           </div>
           {doc.issues.length > 0 && (
             <ul className="issues">{doc.issues.map((i, k) => <li key={k} className={`issue issue--${i.severity}`}>{i.message}</li>)}</ul>
@@ -140,7 +142,9 @@ export function Documents({ runId, docs, actions, extraColumns, again, doing, on
                 onClick={() => setTab(t)}>{{ read: "Read", source: "Markdown", history: `History (${doc.history.length})` }[t]}</button>
             ))}
           </div>
-          {tab === "read" && <MarkdownView markdown={doc.markdown} diagramBase={diagramBase} />}
+          {tab === "read" && <><p className="reader__full"><FullViewButton label="Open in side panel" title={doc.title} subtitle={`${doc.feature}, version ${doc.version}`}>{() => <MarkdownView markdown={doc.markdown} diagramBase={diagramBase} />}</FullViewButton></p>
+            {FROM_REQUIREMENTS.includes(doc.code) && <DiscussionLog runId={runId} featureId={doc.feature_id} />}
+            <MarkdownView markdown={doc.markdown} diagramBase={diagramBase} /></>}
           {tab === "source" && <pre className="md-source">{doc.markdown}</pre>}
           {tab === "history" && (
             <ol className="history">{doc.history.map((h) => (

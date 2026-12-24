@@ -303,6 +303,8 @@ export const di = {
   addJiraSource: (ws: string, body: { name: string; jql: string; missing_policy: string }) => request<Source>(`${p(ws)}/imports/jira-sources`, send("POST", body)),
   changeJiraSource: (ws: string, id: string, body: { name: string; jql: string; missing_policy: string }) => request<Source>(`${p(ws)}/imports/jira-sources/${id}`, send("PUT", body)),
   connectors: (ws: string) => request<{ connectors: Connector[]; kinds: ConnectorKind[] }>(`${p(ws)}/connectors`),
+  /** The traceability hub: every story from requirement to production (backend app/delivery/trace_hub.py). */
+  trace: (ws: string) => request<TraceHubData>(`${p(ws)}/trace`),
   addConnector: (ws: string, body: ConnectorIn) => request<Connector>(`${p(ws)}/connectors`, send("POST", body)),
   changeConnector: (ws: string, id: string, body: ConnectorIn) => request<Connector>(`${p(ws)}/connectors/${id}`, send("PUT", body)),
   scheduleConnector: (ws: string, id: string, schedule_minutes: number) => request<Connector>(`${p(ws)}/connectors/${id}/schedule`, send("PUT", { schedule_minutes })),
@@ -315,6 +317,12 @@ export const di = {
   effortPropose: (ws: string, file_name: string, rows: Row[]) => request<Decision>(`${p(ws)}/imports/effort/propose`, send("POST", { file_name, rows })),
   importConflicts: (ws: string) => request<{ conflicts: Row[] }>(`${p(ws)}/imports/conflicts`),
   home: () => request<HomeFigures>("/api/organisation/delivery/home"),
+  /** Waiting for me: the approvals across the three parts this person may give. */
+  waiting: () => request<Waiting>("/api/organisation/delivery/home/waiting"),
+  /** First steps: what an organisation does first, each ticked from what is recorded. */
+  firstSteps: () => request<FirstSteps>("/api/organisation/delivery/home/start"),
+  /** My work: open items assigned to this person, and what Home shows first for them. */
+  myWork: () => request<MyWork>("/api/organisation/delivery/home/mywork"),
   portfolio: () => request<{ projects: Row[]; by_business_unit: Row[]; by_client: Row[]; by_vendor: Row[] }>("/api/organisation/delivery/portfolio"),
   orgIntegrations: () => request<{ integrations: Row[] }>("/api/organisation/delivery/integrations"),
   orgRates: () => request<{ rates: Row[] }>("/api/organisation/delivery/rates"),
@@ -394,3 +402,20 @@ export type HomeCase = { id: string; key: string; title: string; result: string;
   item_id: string | null; item_key: string | null; defect_id: string | null; defect_key: string | null };
 /** An open bug (home page). */
 export type HomeBug = { id: string; key: string; title: string; priority: string; status: string; assignee: string };
+export type WaitingItem = { project_id: string; project: string; kind: "requirements" | "documentation" | "decision" | "doc_update"; part: string;
+  title: string; detail: string; since: string | null; risk: string | null; href: string };
+export type Waiting = { count: number; by_part: Record<string, number>; items: WaitingItem[] };
+export type FirstSteps = { done: number; total: number; steps: { key: string; title: string; detail: string; done: boolean; href: string }[] };
+export type MyWork = { count: number; lead: "approvals" | "work"; items: { project_id: string; project: string; key: string; title: string; kind: string;
+  status: string; sprint: string | null; running: boolean; due_on: string | null; overdue: boolean; remaining_hours: number | null; href: string }[] };
+export type TraceRow = { id: string; key: string; title: string; kind: string; status: string; sprint: string | null;
+  requirement: { id: string; statement?: string; type?: string; run_id?: string; documents: { code: string; title: string; approved: boolean }[] } | null;
+  designs: { tool: string; name: string; url: string }[];
+  code: { pull_requests: number; merged: number; commits: number; latest: { kind: string; ref: string; title: string; status: string; repo: string }[] };
+  builds: { total: number; succeeded: number; failed: number; latest: { status: string; url: string; pipeline: string } | null };
+  tests: { cases: number; passed?: number; failed?: number; blocked?: number; skipped?: number; "not run"?: number };
+  deployments: { environment: string; status: string; version: string; at: string }[];
+  incidents: { key: string; title: string; severity: string; status: string }[];
+  reached: string | null; gaps: string[] };
+export type TraceHubData = { steps: string[]; rows: TraceRow[]; requirements_without_story: { id: string; statement: string; type: string }[];
+  summary: { items: number; with_gaps: number; requirements: number; requirements_without_story: string[] } & Record<string, any> };

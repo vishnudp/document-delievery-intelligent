@@ -1,7 +1,7 @@
 import type { MenuKey } from "./projectMenu";
 import type { ProjectMenusState, AddedModel, NewModel, PlatformModels, Connection, ConnectionKind, Limits, Organisation, OrganisationEvent, Platform, PlatformOrganisation, OcrState, LangfuseState, Usage, ConfluenceState, SiteRule, SiteVersions, Account, Me, PublicSite, RolesState, RoleName, AccountList, FeaturePrompts, AgainPreview, WritePlan, JiraCheck, JiraFeature, MasterPrompt, OwnSettings, ProjectSettings, Site, SiteHit, LibraryDoc, MasterFeature, QuickRequest, QuickResult, QuickRun, MeetingSources, RunKind, RunSummary, SourceRow,
   AnalysisRow, ChangeEvent, DocFull, DocMeta, GapLive, GapOverview, GapResult, SimilarTicket, TicketDraft, TicketProject, TicketSettings, SignInAct, SignInState, SignInView, UiConfig, UiFeature, UiLive, UiOverview, UiPages, PublicationInfo,
-  Approval, DocType, ExtractedDoc, Feature, FeatureRequirements, FeatureSources, Member, Postman, Repo, Snippet,
+  Approval, DocType, ExtractedDoc, Feature, FeatureRequirements, Clarifications, ClarifyBody, FeatureSources, Member, Postman, Repo, Snippet,
   BrowseItem, BrowseResult, FeaturesByRelease, IssueSearch, ImportBatch, ImportBatchSummary, ImportPreview, IntegrationInfo, ModelsResponse, Run,
   StageDef, StageEvent, Workspace,
   CheckKind, DocCheck, DocCheckFull, DocGraph, DocImpact, DocopsOverview, DocProposal, EngTemplate, ProposalStatus, Traceability,
@@ -95,7 +95,7 @@ export const api = {
   removeLogo: (platformId?: string) => request<unknown>(platformId ? `/api/platform/organisations/${platformId}/logo` : "/api/organisation/logo", send("DELETE")),
   projectMenus: () => request<ProjectMenusState>("/api/organisation/menu"),
   /** ids null: every project. */
-  switchMenu: (ids: string[] | null, item: MenuKey, on: boolean) => request<ProjectMenusState>("/api/organisation/menu", send("PUT", { project_ids: ids, item, on })),
+  switchMenu: (ids: string[] | null, item: MenuKey | `delivery.${string}`, on: boolean) => request<ProjectMenusState>("/api/organisation/menu", send("PUT", { project_ids: ids, item, on })),
   saveConnection: (kind: ConnectionKind, v: Record<string, string | null>) => request<{ connections: Connection[] }>(`/api/organisation/connections/${kind}`, send("PUT", v)),
   dropConnection: (kind: ConnectionKind) => request<{ connections: Connection[] }>(`/api/organisation/connections/${kind}`, send("DELETE")),
   checkConnection: (kind: ConnectionKind) => request<{ ok: boolean; mode: string; detail: string }>(`/api/organisation/connections/${kind}/check`, send("POST")),
@@ -339,6 +339,10 @@ export const api = {
     request<unknown>(`/api/runs/${runId}/requirements`, { method: "PATCH", body: JSON.stringify(body) }),
   decideConflict: (runId: string, fid: string, index: number, body: { resolution: string; prefer?: string; note?: string }) =>
     request<unknown>(`/api/runs/${runId}/features/${fid}/conflicts/${index}`, { method: "POST", body: JSON.stringify(body) }),
+  clarifications: (runId: string) => request<Clarifications>(`/api/runs/${runId}/clarifications`),
+  clarify: (runId: string, fid: string, body: ClarifyBody) =>
+    request<{ id: string; req_id: string | null; source: string }>(`/api/runs/${runId}/features/${fid}/clarifications`, { method: "POST", body: JSON.stringify(body) }),
+  reopenQuestion: (runId: string, id: string) => request<unknown>(`/api/runs/${runId}/clarifications/${id}`, { method: "DELETE" }),
 
   // steps 11-19
   analysis: (runId: string) => request<{ features: AnalysisRow[] }>(`/api/runs/${runId}/analysis`),

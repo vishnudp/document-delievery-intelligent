@@ -1,4 +1,7 @@
 import { Dashboard } from "./Dashboard";
+import { Term } from "../glossary";
+import { showsTab } from "../projectMenu";
+import { CompactToggle, useCompact } from "../compact";
 import { TestProgressCard } from "./TestProgress";
 import { InsightTab } from "./Insight";
 import { extrasFor } from "./intel";
@@ -31,8 +34,8 @@ export const DELIVERY_TABS: [string, string][] = [["overview", "Overview"], ["re
 
 /** The tabs for the menu: Finance only with the right to see it; with Delivery Intelligence off only Overview (which says it is off) and Settings.
  * `on` not known yet (still loading) counts as on, so a project where it is on never loses its tabs. */
-export function deliveryMenuTabs(m: { finance: boolean; on?: boolean }): [string, string][] {
-  return DELIVERY_TABS.filter(([k]) => (k !== "finance" || m.finance) && (m.on !== false || k === "overview" || k === "settings"));
+export function deliveryMenuTabs(m: { finance: boolean; on?: boolean }, project?: Pick<Workspace, "menu_off"> | null): [string, string][] {
+  return DELIVERY_TABS.filter(([k]) => (k !== "finance" || m.finance) && (m.on !== false || k === "overview" || k === "settings") && showsTab(project, k));
 }
 
 /** Delivery Intelligence of one project (backend/app/delivery). */
@@ -41,7 +44,9 @@ export function DeliveryPage({ project, tab, onTab, onMeta }: { project: Workspa
   const can = useMemo(() => new Set(data?.can ?? []), [data]);
   const open = data?.decisions.open ?? 0;
   const mods = useMemo(() => new Set((data?.modules ?? []).filter((m) => m.on).map((m) => m.key)), [data]);
-  const tabs = DELIVERY_TABS.filter(([k]) => k !== "finance" || can.has("finance_view"));
+  const tabs = DELIVERY_TABS.filter(([k]) => (k !== "finance" || can.has("finance_view")) && showsTab(project, k));
+  // a tab hidden for this project (Organisation → Menu) opens the overview instead
+  useEffect(() => { if (!showsTab(project, tab)) onTab("overview"); }, [project, tab]); // eslint-disable-line react-hooks/exhaustive-deps
   const toSettings = () => onTab("settings");
   useEffect(() => { if (data) onMeta?.({ finance: can.has("finance_view"), open, on: data.on }); }, [data, can, open]); // eslint-disable-line react-hooks/exhaustive-deps
   const title = tabs.find(([k]) => k === tab)?.[1];
@@ -54,7 +59,7 @@ export function DeliveryPage({ project, tab, onTab, onMeta }: { project: Workspa
       {error && <div className="notice notice--error" role="alert">{error}</div>}
       {data && !data.on && tab !== "settings" ? <Off data={data} can={can} onSettings={() => onTab("settings")} />
         : data && tab === "overview" ? <OverviewTab ws={project.id} data={data} can={can} reload={reload} onTab={onTab} />
-        : data && tab === "plan" ? <><Plan ws={project.id} can={can} /><Insights ws={project.id} tab="plan" can={can} title="Before and during the sprint: dependencies" closed /></>
+        : data && tab === "plan" ? <PlanTab>{<><Plan ws={project.id} can={can} /><div className="compact-hide"><Insights ws={project.id} tab="plan" can={can} title="Before and during the sprint: dependencies" closed /></div></>}</PlanTab>
         : data && tab === "work" ? <Work ws={project.id} can={can} onChanged={reload} onDecisions={() => onTab("decisions")} />
         : data && tab === "import" ? <Import ws={project.id} can={can} on={!!data.modules.find((m) => m.key === "spreadsheets")?.on} jira={mods.has("ticketing")} onDecisions={() => onTab("decisions")} onSettings={() => onTab("settings")} />
         : data && tab === "team" ? <><Team ws={project.id} can={can} /><Insights ws={project.id} tab="team" can={can} title="Skills and capacity" /></>
@@ -141,7 +146,7 @@ function OverviewTab({ ws, data, can, reload, onTab }: { ws: string; data: Overv
         <button type="button" className="link" onClick={() => onTab("work")}>Open the work</button>
       </section>
       <section className="panel">
-        <h2>Decisions</h2>
+        <h2><Term k="decision">Decisions</Term></h2>
         <p className="di-big">{data.decisions.open} <span className="muted">waiting for a person</span></p>
         <ul className="plain-list">{Object.entries(data.decisions.by_outcome).map(([o, n]) => <li key={o}>{o}: {n}</li>)}</ul>
         <button type="button" className="link" onClick={() => onTab("decisions")}>Open the register</button>
@@ -240,5 +245,16 @@ function ProfileForm({ ws, profile, units, change, onSaved }: { ws: string; prof
       </fieldset>
       {change && <div className="settings__save"><button type="submit" className="primary">Save</button> {note}</div>}
     </form>
+  );
+}
+
+/** The Plan tab, with the compact view of Home (compact.tsx): explanations and the dependencies section hidden, the plan itself stays. */
+function PlanTab({ children }: { children: ReactNode }) {
+  const [compact, setCompact] = useCompact();
+  return (
+    <div className={compact ? "is-compact" : undefined}>
+      <div className="compact-bar"><CompactToggle on={compact} set={setCompact} /></div>
+      {children}
+    </div>
   );
 }

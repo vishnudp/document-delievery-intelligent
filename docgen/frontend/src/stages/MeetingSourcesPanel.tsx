@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import type { MeetingSources } from "../types";
+import { NotesPreview } from "../components/FullScreen";
+import { di } from "../delivery/client";
 
 const day = (s: string) => new Date(s).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 
@@ -58,6 +60,7 @@ export function MeetingSourcesPanel({ workspaceId, runId, requirements, onChange
                 <span><strong>{m.title}</strong> <span className="muted small">{day(m.held_on)} · {m.kind} · {m.requirements} requirement {m.requirements === 1 ? "line" : "lines"}, {m.questions} {m.questions === 1 ? "question" : "questions"}
                   {!feature && !m.all_features && m.feature_ids.length ? ` · chosen for ${m.feature_ids.length} ${m.feature_ids.length === 1 ? "feature" : "features"}` : ""}</span></span>
               </label>
+              <span className="small"><NotesPreview title={m.title} load={async () => (await di.meeting(workspaceId, m.id)).notes ?? ""} /></span>
             </li>
           ))}
         </ul>

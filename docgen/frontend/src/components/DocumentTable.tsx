@@ -9,6 +9,7 @@ import { Regenerate } from "./Regenerate";
 import { useWriting } from "./writing";
 import { WritingLine } from "./WritingLine";
 import { STATUS_TEXT } from "../status";
+import { PreviewLabel } from "./FullScreen";
 
 const uniq = <T, >(xs: T[]) => [...new Set(xs)];
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
@@ -127,7 +128,7 @@ export function DocumentTable({ docs, showFeature, onChanged, onRun }: {
                     <td className="small nowrap">{new Date(d.created_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</td>
                     {workspaces.length > 1 && <td className="small">{d.workspace}</td>}
                     <td><span className="file-links">
-                      <button type="button" className="link" aria-label={`Preview ${name}`} onClick={() => setPreview(d)}>Preview</button>
+                      <button type="button" className="preview-cta" aria-label={`Preview ${name}`} onClick={() => setPreview(d)}><PreviewLabel text="Preview" /></button>
                       {d.on_site && d.master_id && <a href={`#ws-${d.workspace_id}/docs/${d.master_id}/${d.doc_key}`} target="_blank" rel="noreferrer" aria-label={`Open ${name} in the docs site`}>Docs site</a>}
                       {!d.on_site && d.master_id && <button type="button" className="link" aria-label={`Show ${name} in the docs site`} onClick={() => setShowing([d])}>Show in docs site</button>}
                       <button type="button" className="link" aria-label={`Download ${name} as HTML`} onClick={() => attempt(() => saveAsHtml(d))}>HTML</button>

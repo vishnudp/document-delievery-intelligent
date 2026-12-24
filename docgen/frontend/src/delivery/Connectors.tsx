@@ -57,7 +57,7 @@ export function Connectors({ ws, may, onRun }: { ws: string; may: boolean; onRun
   return (
     <section>
       <h2 className="settings__h">Connectors</h2>
-      <p className="muted small">Read only. SonarQube brings quality measures, and CI/CD (GitHub Actions, Jenkins, GitLab) brings deployments straight away. The HR system brings approved leave, which lowers sprint capacity. GitHub Issues, Azure DevOps and ServiceNow bring work items, which are previewed like a spreadsheet and applied only after approval. A schedule pulls on its own; a scheduled pull of work items only prepares the preview.</p>
+      <p className="muted small">Read only. SonarQube brings quality measures, and CI/CD (GitHub Actions, Jenkins, GitLab) brings deployments straight away. The HR system brings approved leave, which lowers sprint capacity. Xray and Zephyr Scale bring test cases and their latest results; Figma and Miro link design frames and board items to the stories they name. GitHub Issues, Azure DevOps and ServiceNow bring work items, which are previewed like a spreadsheet and applied only after approval. A schedule pulls on its own; a scheduled pull of work items only prepares the preview.</p>
       {banner}
       {kinds.length > 0 && <p className="small">{kinds.map((k) => <span key={k.kind} className={`pill ${k.mode === "live" ? "pill--ok" : ""}`} title={k.mode === "live" ? "Connected" : "No credentials on the server: demonstration data"}>{k.title}: {k.mode}</span>)}</p>}
       {rows.length > 0 && <table className="small"><thead><tr><th>Name</th><th>System</th><th>Settings</th><th>Schedule</th><th>Last pull</th><th>Next</th><th /></tr></thead>
@@ -71,7 +71,7 @@ export function Connectors({ ws, may, onRun }: { ws: string; may: boolean; onRun
             <button type="button" disabled={busy} title="Check the credentials and that reading works, without bringing anything in" onClick={() => test(c)}>Test</button>{" "}
             {c.kind !== "jira" && <><button type="button" className="di-editbtn" onClick={() => edit(c)}>Edit</button>{" "}
             <button type="button" className="link" onClick={() => { if (confirm(`Delete the connector ${c.name}? What it brought stays.`)) void act(() => di.deleteConnector(ws, c.id), "Deleted."); }}>Delete</button></>}</>}</td></tr>)}</tbody></table>}
-      {rows.length === 0 && <p className="muted small">No connector yet.</p>}
+      {rows.length === 0 && <p className="muted small">No connector yet. Add one to bring work, builds, deployments, code quality or leave from Jira, Azure DevOps, GitHub, SonarQube, Jenkins and others. It only reads: what it brings is previewed and applied after approval.</p>}
       {may && !f && <button type="button" onClick={() => setF(empty())}>Add a connector</button>}
       {may && f && <form className="panel" onSubmit={(e) => { e.preventDefault(); const { id, ...body } = f;
         void act(() => (id ? di.changeConnector(ws, id, body) : di.addConnector(ws, body)), "Connector saved. Press Pull now, or wait for its schedule.").then((r) => r && setF(null)); }}>

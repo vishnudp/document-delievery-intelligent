@@ -13,6 +13,8 @@ import "./docs.css";
 import { offers } from "./projectMenu";
 import { has, need, terms } from "./publicSearch";
 import type { ShownVersion, Site, SiteDoc, SiteFeature, SiteHit, Workspace } from "./types";
+import { CtaLabel, FullViewButton } from "./components/FullScreen";
+import { DiscussionLog, FROM_REQUIREMENTS } from "./components/DiscussionLog";
 
 export type DocsProject = Pick<Workspace, "id" | "name" | "platform" | "description"> & { menu_off?: string[] };
 /** Part of the address after #ws-…/docs: nothing (home), "all", or a feature with an optional document and heading. */
@@ -187,7 +189,7 @@ export function DocsSites({ projects }: { projects: DocsProject[] }) {
         {projects.length > 0 && <SearchBox value={q} onChange={setQ} label="Search docs sites" placeholder="Search by project" found={found.length} total={projects.length} />}
       </header>
       {overview.error && <div className="notice notice--error" role="alert">{overview.error}</div>}
-      {projects.length === 0 && <p className="muted">No projects yet.</p>}
+      {projects.length === 0 && <p className="muted">No project has published documents yet. Documents appear here after a documentation run publishes them.</p>}
       <ul className="site__cards">
         {page.rows.map((p) => {
           const o = overview.data?.[p.id];
@@ -257,7 +259,7 @@ function Picture() {
 const READERS: { who: string; asks: string; icon: SiteIconName; keys: string[] }[] = [
   { who: "New to the platform", asks: "What does a feature do, and how did it come about?", icon: "book", keys: ["overview"] },
   { who: "Architect / engineer", asks: "Which services, stores and flows are involved?", icon: "tree", keys: ["hld", "lld", "context", "api", "sdd"] },
-  { who: "Product / feature owner", asks: "What are the requirements, and how is it designed?", icon: "page", keys: ["srs", "overview"] },
+  { who: "Product / feature owner", asks: "What are the requirements, and how is it designed?", icon: "page", keys: ["brd", "prd", "frs", "srs", "overview"] },
   { who: "User / administrator", asks: "How do I use it, step by step?", icon: "user", keys: ["user_manual"] },
 ];
 /** For each kind of reader, the pages that answer the usual questions. Only pages that exist. */
@@ -452,8 +454,11 @@ function FeaturePage({ site, f, doc: onSite, root, anchor, onShown }: { site: Si
               </select>
             </label>
               : <span>Version {doc.version}, {source.markdownUrl && <><span className={`status--doc-${doc.status}`}>{STATUS_TEXT[doc.status].toLowerCase()}</span>, </>}{day(doc.updated_at)}</span>}
-            <button type="button" className="link" disabled={!shown} onClick={save}>Download HTML</button>
-            {source.markdownUrl && <a href={source.markdownUrl(doc)} download>Download Markdown</a>}
+            <span className="cta-row">
+            <button type="button" className="cta-pill" disabled={!shown} onClick={save} aria-label="Download HTML"><CtaLabel icon="download" text="HTML" /></button>
+            {shown && <FullViewButton label="Open in side panel" title={heading ?? `${f.name} – ${doc.title}`}>{() => <MarkdownView markdown={markdown} diagramBase={diagrams} />}</FullViewButton>}
+            {source.markdownUrl && <a className="cta-pill" href={source.markdownUrl(doc)} download aria-label="Download Markdown"><CtaLabel icon="download" text="Markdown" /></a>}
+            </span>
           </p>
           {outline.length > 3 && (
             <details className="site__outline">
@@ -465,6 +470,7 @@ function FeaturePage({ site, f, doc: onSite, root, anchor, onShown }: { site: Si
             {versions?.may && <button type="button" className="primary" disabled={showing} onClick={() => void showOnSite()}>{showing ? "Showing…" : `Show version ${other.version} on the site`}</button>}{" "}
             <button type="button" className="link" onClick={() => setPicked(null)}>Back to version {onSite.version}</button></div>}
           {error && <div className="notice notice--error" role="alert">{error}</div>}
+          {shown && FROM_REQUIREMENTS.includes(doc.code) && <DiscussionLog runId={doc.run_id} />}
           {shown ? <div ref={body} onClick={follow}><MarkdownView markdown={markdown} diagramBase={diagrams} /></div> : !error && <p className="muted">Loading…</p>}
         </article>
       </div>

@@ -32,7 +32,7 @@ export function Workflows({ ws, can, onDecisions }: { ws: string; can: Set<strin
           <button type="button" disabled={busy === t.key || (!!t.asks && !pick[t.key])} onClick={() => void start(t.key)}>{busy === t.key ? "Running…" : "Start"}</button></div>}
       </li>)}</ul>
       <h2 className="settings__h">Runs</h2>
-      {data && data.runs.length === 0 && <p className="muted">None yet.</p>}
+      {data && data.runs.length === 0 && <p className="muted">No workflow has run yet. Choose a workflow above and press Start; each step that needs a person waits in Decisions.</p>}
       <ul className="di-decisions">{data?.runs.map((r) => <li key={r.id} className="di-decision">
         <div><strong>{titles.get(r.workflow) ?? r.workflow}</strong>{r.context?.period && <span className="muted"> · {r.context.period}</span>} <span className={`pill ${r.status === "succeeded" ? "pill--ok" : r.status === "waiting" ? "pill--warn" : ""}`}>{r.status}</span>
           <span className="muted small"> started by {r.started_by} · {when(r.started_at)}</span>

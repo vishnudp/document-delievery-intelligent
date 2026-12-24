@@ -1126,6 +1126,13 @@ dialog.sign-in-live { width: min(1080px, calc(100vw - 2rem)); max-height: calc(1
 .feature-source .add-docs__row { margin: 0; }
 .role-table--edit.menu-table th { min-width: 6.5rem; white-space: normal; }
 .role-table--edit.menu-table th:first-child { min-width: 9rem; }
+/* Delivery tabs, one project at a time (components/ProjectMenus.tsx) */
+.menu-tabs { margin-top: 1.75rem; padding: 1rem 1.2rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
+.menu-tabs h3 { margin: 0 0 0.25rem; }
+.menu-tabs__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; margin: 0.75rem 0; }
+.menu-tabs__bar select { margin-left: 0.35rem; }
+.menu-tabs__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.4rem 1rem; }
+.menu-tabs__list label { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); cursor: pointer; }
 .menu-table .role-table__about { line-height: 1.35; }
 
 /* delivery QA fixes */
@@ -1200,3 +1207,87 @@ dialog.sign-in-live { width: min(1080px, calc(100vw - 2rem)); max-height: calc(1
 .step--ready .step__status { color: var(--primary); font-weight: 600; }
 .step--running .step__status, .step--awaiting_review .step__status { color: var(--gate, #b45309); font-weight: 600; }
 .step-part:last-child::before { bottom: 50%; }
+.progress__tell { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--muted); }
+
+/* Clarify open questions (requirement runs, between steps 9 and 10) */
+.clarify__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0 0.75rem; }
+.clarify__list { list-style: decimal; padding-left: 1.4rem; margin: 0.5rem 0 0.25rem; }
+.clarify__q { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+.clarify__q:last-child { border-bottom: 0; }
+.clarify__text { margin: 0 0 0.35rem; font-weight: 500; }
+.clarify__q.is-answered .clarify__text { font-weight: 400; color: var(--muted, inherit); }
+.clarify__answer p { margin: 0.2rem 0; }
+.clarify__answer .chip-static { margin-right: 0.35rem; }
+.clarify__form { display: flex; flex-direction: column; gap: 0.25rem; max-width: 46rem; }
+.clarify__form .field { margin-top: 0.4rem; }
+.clarify__who { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.clarify__who .field { flex: 1 1 10rem; }
+.clarify__who .clarify__stmt { flex: 3 1 20rem; }
+.clarify__adds { margin-top: 0.5rem; }
+.step--clarify .step__marker span { font-weight: 700; }
+.clarify__form .seg { align-self: flex-start; }
+
+/* changed or added after a discussion (requirement review, Clarify open questions, documents): yellow */
+tr.is-discussed > td, .md tr.md-discussed > td { background: #fff6bf; }
+li.is-discussed, .md li.md-discussed { background: #fff6bf; border-radius: 4px; padding-left: 0.4rem; padding-right: 0.4rem; }
+@media (prefers-color-scheme: dark) {
+  tr.is-discussed > td, .md tr.md-discussed > td, li.is-discussed, .md li.md-discussed { background: #4a4215; }
+}
+
+/* previews in a side panel from the right (components/FullScreen.tsx) */
+dialog.sidepanel { position: fixed; inset: 0 0 0 auto; margin: 0; height: 100vh; max-height: 100vh; width: min(56rem, 94vw); max-width: 100vw;
+  padding: 0; border: 0; border-left: 1px solid var(--rule); background: var(--paper); color: var(--ink); text-align: left; font-size: 1rem; box-shadow: -12px 0 32px rgba(0, 0, 0, 0.18);
+  display: flex; flex-direction: column; transition: width 0.2s ease; }
+dialog.sidepanel:not([open]) { display: none; }
+dialog.sidepanel::backdrop { background: rgba(10, 14, 22, 0.45); }
+.sidepanel__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0.9rem 1.5rem;
+  border-bottom: 1px solid var(--rule); background: var(--paper); position: sticky; top: 0; z-index: 1; }
+.sidepanel__title h1 { font-size: 1.25rem; margin: 0; }
+.sidepanel__title p { margin: 0.15rem 0 0; }
+.sidepanel__tools { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.sidepanel__body { flex: 1; overflow: auto; padding: 1.25rem 1.5rem 2rem; }
+.reader__full { margin: 0.25rem 0; text-align: right; }
+.notes-preview__lines { font-family: var(--mono, ui-monospace, monospace); font-size: 0.9rem; line-height: 1.6; padding-left: 3rem; white-space: pre-wrap; }
+.notes-preview__lines li::marker { color: var(--muted); font-size: 0.8rem; }
+
+/* the preview buttons (components/FullScreen.tsx PreviewLabel): a pill with an eye */
+.preview-cta, .cta-pill { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.28rem 0.75rem 0.28rem 0.6rem; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); background: color-mix(in srgb, var(--primary) 9%, var(--paper));
+  color: var(--primary); font-size: 0.82rem; font-weight: 600; line-height: 1.2; cursor: pointer; white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease; }
+.preview-cta:hover, .cta-pill:hover:not(:disabled) { background: var(--primary); color: var(--primary-ink, #fff); box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 35%, transparent); transform: translateY(-1px); }
+.preview-cta:active, .cta-pill:active { transform: none; box-shadow: none; }
+.preview-cta:focus-visible, .cta-pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.preview-cta__icon { flex: none; }
+.cta-pill { text-decoration: none; }
+.cta-pill:disabled { opacity: 0.5; cursor: default; }
+.cta-pill--quiet { border-color: var(--rule); background: var(--paper); color: var(--ink); }
+.cta-pill--quiet:hover:not(:disabled) { background: var(--ink); color: var(--paper); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+.file-links { display: inline-flex; gap: 0.4rem; flex-wrap: nowrap; white-space: nowrap; vertical-align: middle; }
+.reader__dl { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+/* the buttons of a preview stay on one line: the title beside them wraps instead */
+.reader__tools { flex-wrap: nowrap; align-items: center; flex: none; }
+.reader__head > div:first-child { min-width: 0; }
+.sidepanel__tools { flex-wrap: nowrap; flex: none; }
+.sidepanel__title { min-width: 0; flex: 1; }
+.sidepanel__head { flex-wrap: nowrap; }
+.cta-row { display: inline-flex; align-items: center; gap: 0.4rem; flex-wrap: nowrap; white-space: nowrap; }
+
+/* What changed after discussion (components/DiscussionLog.tsx), above documents written from requirements */
+.discussion { margin: 0.75rem 0 1.25rem; padding: 0.6rem 0.9rem; border: 1px solid #e6d36a; border-radius: 8px; background: #fffbe0; text-align: left; }
+.discussion summary { cursor: pointer; }
+.discussion__list { margin: 0.5rem 0 0; padding-left: 1.3rem; }
+.discussion__item { margin: 0.55rem 0; padding: 0.45rem 0.6rem; background: #fff6bf; border-radius: 6px; }
+.discussion__item p { margin: 0.15rem 0; }
+@media (prefers-color-scheme: dark) {
+  .discussion { background: #2f2a0e; border-color: #6b5f1c; }
+  .discussion__item { background: #4a4215; }
+}
+
+/* Hand over to Delivery (Stage18Complete): the main button and the report on one line */
+.handover__actions { align-items: center; flex-wrap: nowrap; }
+a.primary.btn-link.handover__cta { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1.1rem; border-radius: var(--radius);
+  background: var(--primary); color: var(--primary-ink, #fff); font-weight: 600; text-decoration: none; white-space: nowrap; border: 1px solid var(--primary); }
+a.primary.btn-link.handover__cta:hover { filter: brightness(1.08); box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 35%, transparent); }
+a.primary.btn-link.handover__cta:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.doclink { font-weight: 600; text-align: left; }

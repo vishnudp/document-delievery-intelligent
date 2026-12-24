@@ -75,7 +75,7 @@ export function RequirementsHome({ projects, focus, canCreate, onOpen, onCreate,
                 <p className="small muted">{p.platform}{p.description && `. ${p.description}`}</p>
                 {list === undefined ? <p className="small muted">Loading the requirement runs…</p>
                   : list === null ? <p className="small muted">The runs could not be loaded.</p>
-                  : !list.length ? <p className="small muted">No requirement run yet.</p>
+                  : !list.length ? <p className="small muted">No requirement run yet. Press New requirement run to start one: it reads Jira, Confluence, files and meeting notes and writes the BRD, PRD and FRS for approval.</p>
                   : <ul className="req-runs small">{list.slice(0, focus ? 50 : 4).map((r) => (
                     <li key={r.id}><a href={`#ws-${p.id}/requirements/${r.id}`} onClick={inApp(() => onOpen(p.id, r.id))}>Run {r.number}</a>
                       <span className="muted">{day(r.created_at)}{r.first_feature ? ` · ${r.first_feature}${r.features > 1 ? ` and ${r.features - 1} more` : ""}` : ""}{r.status ? ` · ${r.status}` : ""}</span></li>))}

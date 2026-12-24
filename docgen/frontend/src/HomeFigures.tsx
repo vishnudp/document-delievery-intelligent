@@ -738,10 +738,10 @@ export function HomeFigures() {
             <Legend keys={RUN} />
             <Bars label="Requirement runs (BRD, PRD, FRS)" max={100}
               rows={runRows("requirements")} />
-          </> : <Empty>No requirement runs (brd, prd, frs) yet.</Empty>}
+          </> : <Empty>No requirement run yet. Start one in <a href="#requirements">Requirement Intelligence</a> → New requirement run: it turns Jira, Confluence, files and meeting notes into the BRD, PRD and FRS.</Empty>}
         </HomeCard>
         <HomeCard kicker="2 · Plan: the quarter" title={by === "quarter" ? "Quarters" : by === "project" ? `Quarters${byP}` : `Quarter ${one?.q?.name ?? ""}`}
-          headline={behind(running(qList).map(({ x, q }) => ({ name: by === "project" ? `${x.p.name} · ${q.name}` : q.name, x: q })), "quarter") ?? <>No quarter is running.</>}
+          headline={behind(running(qList).map(({ x, q }) => ({ name: by === "project" ? `${x.p.name} · ${q.name}` : q.name, x: q })), "quarter") ?? <>No quarter is running. Add a quarter with its dates on a project's Delivery → Plan page.</>}
           sub={by === "quarter" ? "Each quarter of the project: the share of its estimate that is finished, the running one first." : by === "project" ? "Each project's quarters, the running one first: the share of each quarter's estimate that is finished." : "Share of the quarter's estimate that is finished."}
           table={<Table head={[...(by === "project" ? ["Project"] : []), "Quarter", "Status", "Finished (h)", "Estimate (h)", "Finished", "Days left"]} rows={qList.map(({ x, q }) =>
             [...(by === "project" ? [x.p.name] : []), label(q), q.status, fmt(q.done_h), fmt(q.estimate_h), pct(q.progress), q.days_left ?? "–"])} hrefs={qList.map(({ x }) => link(x.p, "plan"))} groups={by === "project" ? qList.map((r) => r.group) : undefined} />}>
@@ -750,7 +750,7 @@ export function HomeFigures() {
             : <Empty>{by === "project" ? "No quarter is running." : "This project has no quarters."}</Empty>}
         </HomeCard>
         <HomeCard kicker="3 · Deliver: the sprint" title={by === "quarter" ? "Sprints, by quarter" : by === "sprint" ? `Sprints of ${one?.q?.name ?? "the quarter"}` : by === "one" ? `Sprint ${one?.s?.name ?? ""}` : `Sprints of the running quarter${byP}`}
-          headline={behind(running(sList).map(({ x, q, group }) => ({ name: by === "project" ? `${x.p.name} · ${q.name}` : group ? `${group} · ${q.name}` : q.name, x: q })), "sprint") ?? <>No sprint is running.</>}
+          headline={behind(running(sList).map(({ x, q, group }) => ({ name: by === "project" ? `${x.p.name} · ${q.name}` : group ? `${group} · ${q.name}` : q.name, x: q })), "sprint") ?? <>No sprint is running. Add a sprint inside a quarter on a project's Delivery → Plan page.</>}
           sub={by === "quarter" ? "Every sprint of the project under its quarter: the share of its estimate that is finished." : by === "project" ? "Each project's sprints in its running quarter, the running one first: the share of each sprint's estimate that is finished." : "Share of the sprint's estimate that is finished."}
           table={<Table head={[by === "project" ? "Project" : "Quarter", "Sprint", "Status", "Finished (h)", "Estimate (h)", "Finished", "Days left"]} rows={sList.map(({ x, q, group }) =>
             [by === "project" ? x.p.name : group ?? one?.q?.name ?? "–", label(q), q.status, fmt(q.done_h), fmt(q.estimate_h), pct(q.progress), q.days_left ?? "–"])} hrefs={sList.map(({ x }) => link(x.p, "plan"))} groups={by === "quarter" || by === "project" ? sList.map((r) => r.group) : undefined} />}>
@@ -799,7 +799,7 @@ export function HomeFigures() {
             ...(tests.blocked ? [{ n: tests.blocked, label: "blocked", tone: "warn" as const, onClick: () => setList({ what: "tests", start: "blocked" }) }] : []),
             { n: tests.not_run, label: "not run yet", tone: "none", onClick: () => setList({ what: "tests", start: "not_run" }) },
             { n: allBugs, label: allBugs === 1 ? "bug open" : "bugs open", tone: "warn", onClick: () => setList({ what: "bugs", start: "all" }) },
-            { n: bugs.critical + bugs.high, label: "critical or high", tone: "bad", onClick: () => setList({ what: "bugs", start: "high" }) }]} /> : <>No test cases or open bugs yet.</>}
+            { n: bugs.critical + bugs.high, label: "critical or high", tone: "bad", onClick: () => setList({ what: "bugs", start: "high" }) }]} /> : <>No test cases or open bugs yet. Add test cases, or upload JUnit results, under a project's Delivery → Quality and testing.</>}
           sub={`Each ${unitHead.toLowerCase()}: its test cases by latest result (the figure is the pass rate), and its open bugs by priority (the figure is how many).${by === "quarter" ? " UAT sign-offs are for the whole project." : by === "project" ? " Each project: the whole project, then each quarter with tests or bugs." : ""}`}
           table={<Table head={[...tHead, ...TESTS.map((t) => t.label), "Pass rate", ...BUGS.map((b) => `${b.label} bugs`)]} groups={tGroups} rows={tUnits.map(({ scope: c, ...u }) =>
             [...tCols({ ...u, scope: c }), ...TESTS.map((t) => c.qa.tests[t.key as keyof HomeScope["qa"]["tests"]]), pct(c.qa.pass_rate), ...BUGS.map((b) => c.qa.open_bugs[b.key as keyof HomeScope["qa"]["open_bugs"]])])} hrefs={tUnits.map(({ p }) => link(p, "quality"))} />}>
@@ -830,7 +830,7 @@ export function HomeFigures() {
             <Legend keys={RUN} />
             <Bars label="Documentation runs" max={100}
               rows={runRows("documentation")} />
-          </> : <Empty>No documentation runs yet.</Empty>}
+          </> : <Empty>No documentation run yet. Start one in the <a href="#projects">Documentation Pipeline</a>: choose a project, then its Pipeline.</Empty>}
         </HomeCard>
       </div>
       {list && (() => {

@@ -1,4 +1,5 @@
 import { Fragment, useState } from "react";
+import { Term } from "../glossary";
 import type { StageDef, StageRun, StageStatus } from "../types";
 
 const STATUS_TEXT: Record<StageStatus, string> = {
@@ -17,6 +18,8 @@ export const GAP_VIEW = 100;
 export const MANUAL_VIEW = 101;
 /** Continuous documentation (ContinuousDocs.tsx): change detection and update proposals for the published documents. */
 export const CONTINUOUS_VIEW = 102;
+/** Requirement runs: Clarify open questions (ClarifyQuestions.tsx), shown between steps 9 and 10. Not an engine step. */
+export const CLARIFY_VIEW = 103;
 
 interface Props {
   stages: StageDef[];
@@ -24,9 +27,11 @@ interface Props {
   selected: number;
   onSelect: (no: number) => void;
   /** Pages beside the steps that are switched off for the project. */ hide?: ("gap" | "manual" | "continuous")[];
+  /** Requirement runs: the open questions after step 9, answered or not; null while unknown. Shows Clarify open questions. */
+  clarify?: { open: number; answered: number } | null;
 }
 
-export function Stepper({ stages, runs, selected, onSelect, hide = [] }: Props) {
+export function Stepper({ stages, runs, selected, onSelect, hide = [], clarify }: Props) {
   const run = (no: number) => runs?.find((r) => r.stage_no === no);
   const statusOf = (no: number): StageStatus =>
     runs?.find((r) => r.stage_no === no)?.status ?? (no === 1 ? "ready" : "locked");
@@ -79,13 +84,31 @@ export function Stepper({ stages, runs, selected, onSelect, hide = [] }: Props) 
                 <span className="step__text">
                   <span className="step__title">{s.title}</span>
                   <span className="step__status">
-                    {status === "completed" && run(s.no)?.output?.skipped ? "Not needed" : STATUS_TEXT[status]}
+                    {status === "completed" && run(s.no)?.output?.skipped ? "Not needed"
+                      : status === "awaiting_review" ? <Term k="gate">{STATUS_TEXT[status]}</Term> : status === "stale" ? <Term k="stale">{STATUS_TEXT[status]}</Term> : STATUS_TEXT[status]}
                     {status === "running" && run(s.no)?.progress?.pct != null ? ` ${Math.round(run(s.no)!.progress!.pct!)}%` : ""}
                     {!s.implemented && status !== "locked" ? ", not built yet" : ""}
                   </span>
                 </span>
               </button>
-            </li></Fragment>
+            </li>
+            {s.no === 9 && clarify !== undefined && (() => {
+              const ready = status === "completed", st = !ready || !clarify ? "locked" : clarify.open ? "ready" : "completed";
+              return (
+                <li className={`step step--${st} step--stage step--clarify${selected === CLARIFY_VIEW ? " is-selected" : ""}`}>
+                  <button type="button" className="step__btn" aria-current={selected === CLARIFY_VIEW ? "step" : undefined} onClick={() => onSelect(CLARIFY_VIEW)}
+                    title="Record the answers to the open questions, who gave them, when and how. Before the requirements are approved.">
+                    <span className="step__marker" aria-hidden="true"><span>?</span></span>
+                    <span className="step__text">
+                      <span className="step__title">Clarify open questions</span>
+                      <span className="step__status">{!ready ? `After step ${shown(s)}` : !clarify ? "…"
+                        : clarify.open ? `${clarify.open} open, ${clarify.answered} answered` : clarify.answered ? `All ${clarify.answered} answered` : "No open questions"}</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })()}
+            </Fragment>
           );
         })}
         {runs && !hide.includes("gap") && (

@@ -150,7 +150,7 @@ Step 11 then reads the code. In step 12, a technical person approves what was fo
 
 ![You are at step 7 of 10](img/flow-7.svg)
 
-After Gate C, step 13 opens but does not start by itself: choose the **Model** that writes and press **Generate documents**. This can take hours with a local model. You can close the page, but do not restart the backend: a restart stops the writing, and the step must then be run again. To end it early, press **Stop this step** while it runs: the documents that are finished are kept, and running the step again writes only the rest.
+After Gate C, step 13 opens but does not start by itself: choose the **Model** that writes and press **Generate documents**. This can take hours with a local model. You can close the page, but do not restart the backend: a restart stops the writing, and the step must then be run again. To end it early, press **Stop this step** while it runs: the documents that are finished are kept, and running the step again writes only the rest. While a step runs, its progress shows the time so far, the share done and, once it can be judged, about how many minutes are left. **Tell me when it's done** shows a notice from the browser and a ✓ in the tab title when the step ends, so you do not need to watch the page.
 
 When it has finished:
 
@@ -180,7 +180,7 @@ Step 14 then draws the diagrams and checks the documents.
 
 ![Step 15, with Preview, Edit and Approve marked in the row of a document](img/08a-review.webp)
 
-1. **Preview** opens the document. Read it.
+1. **Preview** opens the document in a panel on the right, over the page. Read it there; **HTML** and **Markdown** download it, **Close** (or Esc) closes the panel. In the document reader of a step and on the docs site, **Open in side panel** opens the same panel.
 2. **Edit** lets you correct it yourself, without a model.
 3. **Approve** it when it is right.
 
@@ -357,6 +357,14 @@ The menu below belongs to the level you are on:
 
 **After logging in**, the **Home** dashboard opens. On top, **Parts of the platform**: Requirement Intelligence (step 1, define the product), Delivery Intelligence (step 2, plan and deliver) and the Documentation Pipeline (step 3, document what was built), with how many projects you can open, the Assistant and the Help centre.
 
+Under the welcome:
+
+* **First steps** (one short line once all are done): connect Jira, add people, create a project, start a requirement run and a documentation run, plan the first sprint. Each is ticked by itself from what is recorded; **Next** (at the top right) opens the page for the next one. **Hide** removes the list in this browser.
+* **My work**: the open items assigned to you in Delivery Intelligence, blocked items and those of a running sprint first. Home starts with what matters to you: people who approve see **Waiting for me** first, people who do the work see **My work** first.
+* **Waiting for me**: every approval across the three parts that your roles allow you to give, the oldest first: run steps at an approval gate, Delivery decisions (not your own proposals) and documentation update proposals. **Open** goes to the page where you decide.
+* **Compact view** (top right of the welcome, and on the Plan page) hides the explanations and secondary sections and keeps every figure, for example on a projector; **Show details** brings them back. The choice is kept in this browser.
+* Words with a dotted underline show their meaning when you point at them; all of them are in the **Glossary** (Help centre, Platform). For showing the platform to others, see the **Demo walkthrough** in the same place.
+
 Below them, **Across your projects** shows the state of every project you may see, read from the records by fixed rules (no model):
 
 ```mermaid
@@ -380,6 +388,8 @@ flowchart TB
 ```
 
 *The eight cards follow the life of a project. Every figure is computed from the records when the page opens; each one links to the page that details it.*
+
+![Across your projects on Home: the Project, Quarter and Sprint filters, the tiles, and the cards 1 Define to 4 Deliver effort](img/home-figures.webp)
 
 * **Project**, **Quarter** and **Sprint** narrow the figures. Quarter and Sprint can be chosen once a project is: Quarter lists that project's quarters (or the running one), and Sprint the sprints of the chosen quarter. **Clear** shows every project again.
 * The tiles: open work items, effort logged against the estimate, **Blockers** (share of open items that are blocked, or that wait on an item not finished), **At risk** (share of open items past their due date, or left in a sprint that has ended), deployments succeeded and decisions waiting. A green, amber or red edge shows how the share stands.
@@ -853,6 +863,7 @@ For administrators of the organisation, under **Organisation**, **Menu**. Each p
 - **Switch something off:** untick it. It disappears for everybody in that project, also for administrators. Nothing is deleted.
 - **For every project:** use the line **All projects**.
 - **Pipeline** takes **GAP analysis** and **User Manual and Gap Analysis with Playwright** with it, because they are opened there.
+- **Delivery tabs** (below the table): choose a project and untick the Delivery Intelligence tabs it does not use, such as Finance, Workflows or Import for a demo. Overview and Settings always stay. **Use these tabs in all projects** copies the choice to every project. A link to a hidden tab opens the Overview.
 - **Docs site** is the one inside the app. The public site stays as it is.
 - A link to a page that is off says so, and offers administrators the way back.
 

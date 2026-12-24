@@ -220,3 +220,16 @@
 .di-viz__hbar.di-viz__s2 { background: var(--viz-s2); }
 .di-viz__htrack .di-viz__hbar:first-of-type { border-radius: 0; }
 .di-viz__htrack .di-viz__hbar:only-of-type, .di-viz__htrack .di-viz__hbar:last-of-type { border-radius: 0 4px 4px 0; }
+
+/* Traceability hub (TraceHub.tsx) */
+.trace__funnel { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.4rem; margin: 0.75rem 0; padding: 0; }
+.trace__funnel li { display: flex; flex-direction: column; align-items: center; padding: 0.5rem 0.25rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); position: relative; }
+.trace__funnel li + li::before { content: "›"; position: absolute; left: -0.55rem; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.trace__funnel strong { font-size: 1.3rem; }
+.trace__funnel span { font-size: 0.78rem; color: var(--muted); text-align: center; }
+.trace__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.5rem 0; }
+.trace__tools input[type="search"] { min-width: 16rem; }
+.trace__cell { white-space: nowrap; }
+.trace__gap { display: inline-block; margin: 0 0.25rem 0.25rem 0; white-space: nowrap; }
+.trace__table td { vertical-align: top; }
+@media (max-width: 900px) { .trace__funnel { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

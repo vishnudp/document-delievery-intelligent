@@ -4,6 +4,7 @@ import { writeStored } from "../draft";
 import type { Workspace } from "../types";
 import { useAct } from "./common";
 import { day, di, type BacklogProposal, type ReqRun } from "./client";
+import { TraceHub } from "./TraceHub";
 import "./insight.css";
 
 const TYPES: [string, string][] = [["functional", "Functional"], ["business", "Business"], ["non_functional", "Non-functional"]];
@@ -104,6 +105,7 @@ export function RequirementsTab({ ws, project, can, insights }: { ws: string; pr
       )}
 
       {!!runs.length && <Propose ws={ws} runs={runs} can={can} />}
+      <TraceHub ws={ws} project={project.id} />
       {insights}
     </div>
   );

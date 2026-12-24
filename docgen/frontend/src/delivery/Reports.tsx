@@ -75,7 +75,7 @@ function Trends({ ws }: { ws: string }) {
   return (
     <section>
       <h2 className="settings__h">Trends across quarters</h2>
-      {data.quarters.length === 0 ? <p className="muted">No quarters yet.</p> : <div className="table-wrap"><table>
+      {data.quarters.length === 0 ? <p className="muted">No quarters yet. Trends need quarters: add them on the <a href={`#ws-${ws}/delivery/plan`}>Plan</a> page.</p> : <div className="table-wrap"><table>
         <thead><tr><th>Quarter</th><th>Committed</th><th>Delivered</th><th>Say/do</th><th>Effort vs estimate</th><th>Velocity per sprint</th><th>Items done</th></tr></thead>
         <tbody>{data.quarters.map((q) => <tr key={q.quarter_id}><td>{q.quarter} <span className="muted small">{q.status}</span></td><td>{q.committed_h} h <span className="muted small">({q.committed_from})</span></td>
           <td>{q.delivered_h} h</td><td>{pct(q.say_do)}</td><td>{q.effort_vs_estimate === null ? "–" : `${Math.round(q.effort_vs_estimate * 100)}%`}</td>

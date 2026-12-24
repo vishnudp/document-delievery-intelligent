@@ -7,6 +7,7 @@ import { offers } from "./projectMenu";
 import type { Workspace } from "./types";
 import "./delivery/insight.css";
 import "./delivery/delivery.css";
+import { NotesPreview } from "./components/FullScreen";
 
 const PRIORITY: Record<string, [string, string]> = {
   must: ["Must", "pill--bad"], should: ["Should", "pill--warn"], could: ["Could", ""], wont: ["Won't", ""],
@@ -64,20 +65,21 @@ export function RequirementMeetings({ project, onRuns, onDecisions }: { project:
       )}
 
       {list.data && !meetings.length && <p className="muted">No meetings yet.{recordable ? " Record the first one: paste the notes or upload a Teams transcript (.vtt)." : ""}</p>}
-      <div>{page.rows.map((m) => <MeetingCard key={m.id} m={m} />)}</div>
+      <div>{page.rows.map((m) => <MeetingCard key={m.id} m={m} ws={ws} />)}</div>
       {page.pager}
     </main>
   );
 }
 
-function MeetingCard({ m }: { m: ReqMeeting }) {
+function MeetingCard({ m, ws }: { m: ReqMeeting; ws: string }) {
   const reqs = m.requirement_lines ?? [];
   const qs = m.question_lines ?? [];
   return (
     <section className="panel" style={{ display: "block" }}>
       <h2 className="settings__h" style={{ overflowWrap: "anywhere" }}>{m.title}</h2>
       <p className="muted small">{day(m.held_on)} · {m.kind}{m.attendees.length ? ` · ${m.attendees.join(", ")}` : ""}{m.source ? ` · ${m.source}` : ""} ·{" "}
-        {m.requirements} {m.requirements === 1 ? "requirement" : "requirements"}, {m.questions} {m.questions === 1 ? "open question" : "open questions"}</p>
+        {m.requirements} {m.requirements === 1 ? "requirement" : "requirements"}, {m.questions} {m.questions === 1 ? "open question" : "open questions"}
+        {" · "}<NotesPreview title={m.title} load={async () => (await di.meeting(ws, m.id)).notes ?? ""} /></p>
       {!reqs.length && !qs.length && <p className="muted small">No requirement lines or questions found in the notes.</p>}
       {!!reqs.length && <ul className="ins-findings">
         {reqs.map((r) => {

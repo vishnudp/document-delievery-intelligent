@@ -3,6 +3,7 @@ import { useLoad } from "../components/useLoad";
 import { usePaged } from "../components/Listing";
 import { day, di, type Meeting, type Suggested } from "./client";
 import { confirmThen, fileToText, useAct } from "./common";
+import { NotesPreview } from "../components/FullScreen";
 
 const today = () => new Date().toISOString().slice(0, 10);
 const many = (n: number | undefined, word: string) => `${n ?? 0} ${word}${n === 1 ? "" : "s"}`;
@@ -47,11 +48,12 @@ export function Meetings({ ws, can, onDecisions, defaultKinds, onSaved }: { ws: 
       <h2 className="settings__h">Meetings</h2>
       <p className="muted small">Write lines such as <code>Action: … @person by 2027-01-15</code>, <code>Decision: …</code>, <code>Risk: …</code>; they are found by fixed rules, with their line.
         Action items become work items only when somebody approves the proposal in Decisions.</p>
-      {(list.data?.meetings ?? []).length === 0 ? <p className="muted">None yet.</p> : <div className="table-wrap"><table>
+      {(list.data?.meetings ?? []).length === 0 ? <p className="muted">No meeting yet. Use Add a meeting below to paste the notes, or upload a Teams transcript (.vtt).</p> : <div className="table-wrap"><table>
         <thead><tr><th>Held</th><th>Meeting</th><th>Kind</th><th>Found</th><th>Source</th><th /></tr></thead>
         <tbody>{page.rows.map((m) => <>
           <tr key={m.id}><td className="nowrap">{day(m.held_on)}</td><td>{m.title}</td><td>{m.kind}</td><td className="small">{many(m.counts.actions, "action")} · {many(m.counts.decisions, "decision")} · {many(m.counts.risks, "risk")}</td><td>{m.source}</td>
             <td className="nowrap"><button type="button" className="link" onClick={() => setOpen(open === m.id ? null : m.id)}>{open === m.id ? "Close" : "View"}</button>{" "}
+              <NotesPreview title={m.title} label="Preview" load={async () => (await di.meeting(ws, m.id)).notes ?? ""} />{" "}
               {work && <><button type="button" className="di-editbtn" onClick={() => void startEdit(m.id)}>Edit</button>{" "}
                 <button type="button" className="link bad" onClick={() => confirmThen(`Delete the notes of ${m.title}? Work items made from them stay.`, () => void act(() => di.deleteMeeting(ws, m.id), "Deleted."))}>Delete</button></>}</td></tr>
           {open === m.id && <tr key={`${m.id}-v`} className="row-open"><td colSpan={6}><MeetingView ws={ws} id={m.id} work={work} busy={busy} act={act} onDecisions={onDecisions} /></td></tr>}

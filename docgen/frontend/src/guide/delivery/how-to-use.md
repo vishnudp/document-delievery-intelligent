@@ -195,6 +195,8 @@ These answers show later how good the recommendations were. The app does not lea
 
 ## The plan: quarters, sprints, epics, stories and tasks
 
+**Compact view** (top right of the Plan page) hides the explanations and the dependencies section and keeps the plan itself; **Show details** brings them back. It is the same choice as on Home.
+
 The **Plan** tab shows the whole plan as a hierarchy, with the estimate, capacity and effort at every level. It follows the way Scrum and SAFe-style teams work:
 
 ```mermaid
@@ -547,6 +549,15 @@ The capacity of a sprint now subtracts the holidays of each person's location: t
 
 When a change of scope is proposed, Decisions shows its impact: hours added and removed, and the load of the sprint after the change.
 
+### Test management, design tools, Slack and automation
+
+More connectors under **Import** → **Connectors**, all read only, with demonstration data until the server has their credentials:
+
+- **Xray** (setting *jql*, for example `project = DDMD AND issuetype = Test`; server settings `XRAY_CLIENT_ID`, `XRAY_CLIENT_SECRET`) and **Zephyr Scale** (setting *project*, the Jira project key; server setting `ZEPHYR_TOKEN`) bring test cases and the result of their latest run. They are recorded like a JUnit upload: a new case goes under the story it names, a result is added only when it changed, so **Quality and testing**, the daily test progress and Home show them.
+- **Figma** (setting *file*: the file's address) and **Miro** (setting *board*: the board's address) link each frame or board item that names a story key (`DDMD-12`) or a requirement id (`REQ-PAY-F-003`) to that story. Nothing is changed in the design tools or in the work items. Server settings `FIGMA_TOKEN`, `MIRO_TOKEN`.
+- **Slack**: put a Slack incoming-webhook address in the setting **notify.slack_webhook** (Settings, *Notifications*). Decisions that wait and the daily test digest then go to Slack as they go to Teams (`notify.teams_webhook`).
+- **n8n, Temporal and other workflow engines**: put the engine's webhook address in **automation.webhook_url** (Settings, *Automation*) and a secret in the server setting `AUTOMATION_WEBHOOK_SECRET`. Each event of a decision (proposed, approved, carried out, rejected, deferred, failed; choose them in **automation.events**) is posted as JSON, signed in the header `X-Docgen-Signature` (`sha256=` HMAC of the body), after it is saved. For Temporal, point the address at a small bridge that starts or signals the workflow. The engine only hears what happened: to change something it calls the API, and its changes go through Decisions like everybody's.
+
 ## Quality and testing
 
 Delivery → **Quality and testing** (modules *QA*, *Automation testing*, *SonarQube*). Release readiness, UAT sign-off and deployments are on **DevOps and release** (modules *Release*, *UAT*, *CI/CD*).
@@ -598,6 +609,15 @@ Delivery → **DevOps and release**, at the top.
 2. **Check and propose the release**: when every gate passes, approving the release is proposed in Decisions. It always needs a person. If the results change before approval, the decision is stale and must be proposed again.
 3. **UAT sign-off**: add a stakeholder (a member of the project). Each stakeholder approves or rejects for themselves; a rejection needs a note.
 4. **Deployments**: record a deployment per environment, with version, status and build. The list shows ten at a time; the arrows below it page through the rest.
+
+## Traceability hub
+
+Delivery → **Requirements** → **Traceability hub**: one line per story and bug, from its requirement to production.
+
+- The row of boxes on top counts the stories that reached each step: **Requirement**, **Design**, **Code**, **Build**, **Tested**, **Deployed**, **In production**.
+- Each line shows the requirement id (point at it for the statement) and its BRD, PRD and FRS; the Figma and Miro links; pull requests and commits; builds; tests passed; where it is deployed; incidents; and **what is missing**: no requirement, no code names it, no test case, failing or blocked tests, done but not deployed, an open incident.
+- **Only with something missing** narrows the list to the gaps; search finds a key, a title or a requirement id.
+- A link exists only when a record names the other one: the requirement id on the story, the story key in a pull request, commit, design item or incident. Nothing is guessed.
 
 ## Engineering and operations
 
@@ -746,7 +766,7 @@ Each of the twenty-nine is also an agent with the same name (Help → Platform �
 
 ## Meetings
 
-Delivery → **Meetings**. Record a meeting with its notes, or upload a Teams transcript (`.vtt`).
+Delivery → **Meetings**. Record a meeting with its notes, or upload a Teams transcript (`.vtt`). **Preview** on each meeting opens its notes in a panel on the right, as they were recorded, with line numbers; the same is under Requirement Intelligence → Meetings (**Preview notes**) and in step 4 of a requirement run.
 
 ![A meeting with the items found in its notes](img/d24-meeting.webp)
 

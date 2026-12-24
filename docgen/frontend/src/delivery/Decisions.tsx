@@ -22,7 +22,8 @@ export function Decisions({ ws, can, onChanged }: { ws: string; can: Set<string>
       <div className="seg seg--tabs" role="tablist">{[["open", "Open"], ["executed", "Carried out"], ["rejected", "Rejected"], ["all", "All"]].map(([k, t]) =>
         <button key={k} type="button" role="tab" aria-selected={filter === k} className={filter === k ? "is-on" : ""} onClick={() => setFilter(k)}>{t}</button>)}</div>
       {error && <div className="notice notice--error" role="alert">{error}</div>}
-      {data && data.decisions.length === 0 && <p className="muted">Nothing here.</p>}
+      {data && data.decisions.length === 0 && <p className="muted">{filter === "open" ? "Nothing waits for a decision. A proposal appears here when someone changes a sprint's scope, imports work, closes a period or asks to approve a release, and when an agent recommends a change."
+        : filter === "executed" ? "No decision was carried out yet." : filter === "rejected" ? "No decision was rejected." : "No decision yet: proposals and recommendations appear here."}</p>}
       <ul className="di-decisions">{page.rows.map((d) => <li key={d.id} className={`di-decision di-decision--${d.status}`}>
         <button type="button" className="di-decision__head" aria-expanded={open === d.id} onClick={() => setOpen(open === d.id ? null : d.id)}>
           <span className="muted">#{d.number}</span> <strong>{decisionTitle(d.title)}</strong>
