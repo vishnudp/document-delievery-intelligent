@@ -1,0 +1,12 @@
+# Add to mkdocs.yml nav (not changed automatically):
+- Features:
+    - AI Tutor:
+        - API documentation: features/ai-tutor/api.md
+        - Context diagrams: features/ai-tutor/context-diagrams.md
+        - HLD: features/ai-tutor/hld.md
+        - Key links: features/ai-tutor/key-links.md
+        - LLD: features/ai-tutor/lld.md
+        - Overview summary: features/ai-tutor/overview.md
+        - SDD: features/ai-tutor/sdd.md
+        - SRS: features/ai-tutor/srs.md
+        - User manual: features/ai-tutor/user-manual.md

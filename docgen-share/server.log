@@ -1,0 +1,363 @@
+INFO:     Started server process [11865]
+INFO:     Waiting for application startup.
+2026-12-27 13:37:52,035 INFO alembic.runtime.migration [-]: Context impl SQLiteImpl.
+2026-12-27 13:37:52,035 INFO alembic.runtime.migration [-]: Will assume non-transactional DDL.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8200 (Press CTRL+C to quit)
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET / HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /docs/ HTTP/1.1" 404 Not Found
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /public/ HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET / HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/index-CywJljPz.css HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/index-C7FDv96x.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/assistant/public/state HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/organisation/delivery/home/start HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/assistant/state?page=projects HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/organisation/delivery/home/mywork HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/organisation/delivery/home/waiting HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET / HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/index-CywJljPz.css HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/index-C7FDv96x.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/assistant/state?page=home HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/organisation/delivery/home/mywork HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/organisation/delivery/home/waiting HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/organisation HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d12-account-Q91tOI3c.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d01b-switch-Cbk3tJE2.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d02-profile-DX6j5UHb.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d16e-deviation-items-8wxfysGU.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d16d-deviation-BEGehoKG.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d14b-sprint-BfSk5c5-.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d01a-off-Bo0rRO5J.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d03a-periods-BIh47Mxp.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d06-health-DlXZKnvp.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/mermaid.core-DyVCjejZ.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d16c-history-BPVFHgnx.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d07b-decision-E90LevSd.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d08-outcome-DajPQEM6.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d07a-register-D1EppDpu.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d16-estimation-CNEB8L3r.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d14a-plan-CPTtTW8k.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d07c-modify-BXYmTT6O.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d16a-edit-D5DSNyi3.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d04-items-CTYpyink.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d16b-item-history-CSW_mgnY.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d03b-scope-BWh3X1mi.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d05-effort-CTZgiFxa.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d15-epics-gK4__mBK.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d09b-runs-DWoznYfv.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d19b-connector-form-DfvpuNK3.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d18-import-q5q35aps.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d17b-sprint-tooltip-BHvWScud.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d30-write-back-CwcKwxTp.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d17-calibrate-Do_ChwlM.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d09-workflows-DzEfYKE4.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d22-burndown-DXv7WvGn.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d24-what-if-people-BabceW1x.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d17a-dashboard-Bb1ri7sX.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d19-connectors-CKwMx5W_.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d28-similar-DjrQ6yAx.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d17c-status-deploys-Myccg94k.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d23-monte-carlo-CZhsPMfm.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d22b-burnup-DDccFqSc.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d29-connectors-more-BwbOJuoV.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d21-holidays-DS55CiQc.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d19-forecast-CyP2KGKW.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d30-import-more-CfYYX2x5.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d27-leave-Dz_xtrk9.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d32-designer-Crsk3eAO.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d26-report-summary-D2V3l1B3.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d24-meeting-B6o9zIQL.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d23-codequality-Cja0hc1u.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d18-what-if-C52y6d5G.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d28b-sizing-F6C70uYP.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d20-team-kTkgl5Kp.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d25-report-Dy1cvrNL.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d22-readiness-Czhz-JGP.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d33-test-progress-KFk2YuHM.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d13-platform-DXmHAT7O.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d31-maturity-compare-vZhKm082.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d31-portfolio-r9ZHjnee.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d29-finance-BEKbYyrO.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d10-settings-MfMmyGAH.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d11-organisation-zkllCVXh.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d25-meeting-model-DyxYieAS.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d27-baselines-1NwUuxJy.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d21-tests--O6uODBd.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d20-report-published-DzX-uFPu.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d26-trends-BVWRQp2C.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/d28-maturity-V0MO23HB.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/chunk-POPQ4Y6H-C6mRjBWm.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/flowDiagram-HODETNUW-DBJdA_Cn.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/chunk-5VM5RSS4-CnI8xaOg.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/chunk-XXDRQBXY-C7LBuo_O.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/chunk-F27PBJKO-DxhM1zEA.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/channel-BmaQKJdV.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/layout-BJPWVReI.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /assets/dagre-GXQ25YYZ-I02shBwa.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/projects/fd75bd39-5adf-4b0b-b05f-bb514d869b1a/delivery HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/projects/fcd2d5e6-e560-43ac-8ebb-570eee9dfae0/delivery HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/projects/0933dd49-be05-45e7-9ac4-fa1b97b09488/delivery HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/library/workspaces/fd75bd39-5adf-4b0b-b05f-bb514d869b1a/runs?kind=requirements HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/library/workspaces/fcd2d5e6-e560-43ac-8ebb-570eee9dfae0/runs?kind=requirements HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/library/workspaces/0933dd49-be05-45e7-9ac4-fa1b97b09488/runs?kind=requirements HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/platform HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/platform HTTP/1.1" 200 OK
+2026-12-27 14:09:28,434 INFO httpx [995f1ed2f7384d03]: HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/platform/models HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/platform HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/platform/delivery HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/platform HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:dc11:9e8b:8d8d:d1bd:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET / HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/index-CywJljPz.css HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/index-C7FDv96x.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/public/state HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET / HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/public/state HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/start HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/mywork HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/state?page=projects HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/waiting HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/start HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/mywork HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/state?page=home HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/waiting HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET / HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/start HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/mywork HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/state?page=projects HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/waiting HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/index-CywJljPz.css HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/index-C7FDv96x.js HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/start HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/mywork HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/state?page=projects HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/waiting HTTP/1.1" 200 OK
+INFO:     192.178.14.2:0 - "GET / HTTP/1.1" 200 OK
+INFO:     192.178.14.4:0 - "GET / HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/index-CywJljPz.css HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/index-C7FDv96x.js HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/start HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/mywork HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/state?page=projects HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/waiting HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     192.178.8.34:0 - "GET / HTTP/1.1" 200 OK
+INFO:     192.178.8.34:0 - "GET / HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/index-CywJljPz.css HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/index-C7FDv96x.js HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/start HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/mywork HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/start HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/mywork HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/state?page=projects HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/state?page=home HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/waiting HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/organisation/delivery/home/waiting HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:4671:7cc6:2e51:d353:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET / HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/index-CywJljPz.css HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/index-C7FDv96x.js HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/platform HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/state?page=platform%2Forganisations HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:4671:7cc6:2e51:d353:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+2026-12-27 14:47:35,090 INFO httpx [21a1621ce73c42a1]: HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/platform/models HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:4671:7cc6:2e51:d353:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "PATCH /api/platform/organisations/default HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/platform HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/platform HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/state?page=platform%2Forganisations HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/platform HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/state?page=platform%2Forganisations HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/platform HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/state?page=platform%2Forganisations HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/platform HTTP/1.1" 200 OK
+2026-12-27 14:48:25,265 INFO httpx [ac561ecfe4664865]: HTTP Request: GET http://localhost:11434/api/tags "HTTP/1.1 200 OK"
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/platform/models HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/platform HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/platform HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/platform/delivery HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d12-account-Q91tOI3c.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d01a-off-Bo0rRO5J.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d07a-register-D1EppDpu.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d03a-periods-BIh47Mxp.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d07b-decision-E90LevSd.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d02-profile-DX6j5UHb.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d07c-modify-BXYmTT6O.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d03b-scope-BWh3X1mi.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d06-health-DlXZKnvp.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d01b-switch-Cbk3tJE2.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d05-effort-CTZgiFxa.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d04-items-CTYpyink.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d16b-item-history-CSW_mgnY.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d16a-edit-D5DSNyi3.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d16c-history-BPVFHgnx.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d15-epics-gK4__mBK.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d17-calibrate-Do_ChwlM.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d16-estimation-CNEB8L3r.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d28-similar-DjrQ6yAx.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d14b-sprint-BfSk5c5-.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d16d-deviation-BEGehoKG.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d08-outcome-DajPQEM6.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d16e-deviation-items-8wxfysGU.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d14a-plan-CPTtTW8k.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/mermaid.core-DyVCjejZ.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d09-workflows-DzEfYKE4.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d19-connectors-CKwMx5W_.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d09b-runs-DWoznYfv.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d17c-status-deploys-Myccg94k.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d29-connectors-more-BwbOJuoV.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d19-forecast-CyP2KGKW.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d22-burndown-DXv7WvGn.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d30-import-more-CfYYX2x5.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d30-write-back-CwcKwxTp.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d19b-connector-form-DfvpuNK3.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d18-import-q5q35aps.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d24-what-if-people-BabceW1x.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d17a-dashboard-Bb1ri7sX.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d31-portfolio-r9ZHjnee.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d21-tests--O6uODBd.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d21-holidays-DS55CiQc.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d25-meeting-model-DyxYieAS.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d23-monte-carlo-CZhsPMfm.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d28b-sizing-F6C70uYP.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d25-report-Dy1cvrNL.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d23-codequality-Cja0hc1u.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d22b-burnup-DDccFqSc.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d17b-sprint-tooltip-BHvWScud.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d18-what-if-C52y6d5G.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d33-test-progress-KFk2YuHM.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d27-baselines-1NwUuxJy.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d29-finance-BEKbYyrO.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d24-meeting-B6o9zIQL.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d13-platform-DXmHAT7O.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d22-readiness-Czhz-JGP.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d27-leave-Dz_xtrk9.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d20-report-published-DzX-uFPu.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d26-trends-BVWRQp2C.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d26-report-summary-D2V3l1B3.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d11-organisation-zkllCVXh.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d31-maturity-compare-vZhKm082.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d32-designer-Crsk3eAO.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d28-maturity-V0MO23HB.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d20-team-kTkgl5Kp.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/d10-settings-MfMmyGAH.webp HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/channel-BmaQKJdV.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/chunk-POPQ4Y6H-C6mRjBWm.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/flowDiagram-HODETNUW-DBJdA_Cn.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/chunk-5VM5RSS4-CnI8xaOg.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/chunk-XXDRQBXY-C7LBuo_O.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/chunk-F27PBJKO-DxhM1zEA.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/dagre-GXQ25YYZ-I02shBwa.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /assets/layout-BJPWVReI.js HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/library/workspaces/fcd2d5e6-e560-43ac-8ebb-570eee9dfae0/runs?kind=requirements HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/library/workspaces/0933dd49-be05-45e7-9ac4-fa1b97b09488/runs?kind=requirements HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/library/workspaces/fd75bd39-5adf-4b0b-b05f-bb514d869b1a/runs?kind=requirements HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/stages HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/workspaces HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/assistant/state?page=requirements HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/library/workspaces/fd75bd39-5adf-4b0b-b05f-bb514d869b1a/runs?kind=requirements HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/library/workspaces/0933dd49-be05-45e7-9ac4-fa1b97b09488/runs?kind=requirements HTTP/1.1" 200 OK
+INFO:     2405:201:4018:520d:7c38:2a63:8494:f02d:0 - "GET /api/library/workspaces/fcd2d5e6-e560-43ac-8ebb-570eee9dfae0/runs?kind=requirements HTTP/1.1" 200 OK
+INFO:     192.178.8.36:0 - "GET / HTTP/1.1" 200 OK
+INFO:     192.178.14.7:0 - "GET / HTTP/1.1" 200 OK
+INFO:     192.178.8.34:0 - "GET / HTTP/1.1" 200 OK
+INFO:     192.178.14.7:0 - "GET / HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [11865]
